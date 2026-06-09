@@ -124,20 +124,7 @@ export default function Home() {
       </section>
 
       {/* <LumyChat /> */}
-      
 
-      {/* CTA Section */}
-      <section className={styles.cta}>
-        <div className={styles.ctaContent}>
-          <h2 className={styles.ctaTitle}>Si conectaste con lo que hago, me encantaría saber de vos.</h2>
-          <p className={styles.ctaText}>
-            Podés escribirme por cualquier consulta, idea o proyecto en el que creas que puedo aportar.
-          </p>
-          <Link href="/contact" className={styles.ctaButton}>
-            Escribime
-          </Link>
-        </div>
-      </section>
     </div>
 
   );
