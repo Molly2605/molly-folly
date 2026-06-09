@@ -1,0 +1,341 @@
+.developer {
+  padding-top: 80px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6rem;
+  overflow: hidden;
+}
+
+.heroImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.image {
+  transition: transform 0.6s ease;
+}
+
+.hero:hover .image {
+  transform: scale(1.05);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #fafafa;
+  padding: 0 2rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  opacity: 0.95;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Introduction */
+.intro {
+  margin-bottom: 8rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.introContent {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.introText {
+  font-size: 1.4rem;
+  line-height: 1.9;
+  color: #404040;
+  font-weight: 300;
+}
+
+/* Skills Section */
+.skills {
+  margin-bottom: 8rem;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 400;
+  margin-bottom: 4rem;
+  text-align: center;
+  color: #171717;
+}
+
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.skillItem {
+  text-align: center;
+}
+
+.skillTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: #171717;
+}
+
+.skillText {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #525252;
+}
+
+/* Process Section */
+.process {
+  margin-bottom: 8rem;
+}
+
+.processSteps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.step {
+  animation: slideUp 0.8s ease-out;
+}
+
+.stepNumber {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: #d4d4d4;
+  margin-bottom: 1rem;
+  font-weight: 300;
+}
+
+.stepTitle {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: #171717;
+}
+
+.stepText {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #525252;
+}
+
+/* Technologies Section */
+.technologies {
+  margin-bottom: 8rem;
+  padding: 6rem 0;
+  background: #fafafa;
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.techItem {
+  text-align: center;
+}
+
+.techTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: #171717;
+}
+
+.techText {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #525252;
+}
+
+/* Visual Block */
+.visualBlock {
+  margin-bottom: 8rem;
+}
+
+.visualImage {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+.visualImage img {
+  transition: transform 0.6s ease;
+}
+
+.visualImage:hover img {
+  transform: scale(1.05);
+}
+
+/* Outcomes Section */
+.outcomes {
+  margin-bottom: 8rem;
+}
+
+.outcomesList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.outcomeItem {
+  text-align: center;
+}
+
+.outcomeTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: #171717;
+}
+
+.outcomeText {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #525252;
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+  padding: 6rem 0;
+  background: #f5f3f0;
+  margin: 0 -2rem;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.ctaContent {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: #171717;
+}
+
+.ctaText {
+  font-size: 1.1rem;
+  color: #525252;
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+.ctaButton {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: #171717;
+  color: #fafafa;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.ctaButton:hover {
+  background: #404040;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 968px) {
+  .skillsGrid,
+  .processSteps,
+  .techGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .outcomesList {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 60vh;
+    min-height: 400px;
+    margin-bottom: 4rem;
+  }
+
+  .intro {
+    margin-bottom: 4rem;
+  }
+
+  .introText {
+    font-size: 1.2rem;
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+  .skills,
+  .process,
+  .technologies,
+  .outcomes {
+    margin-bottom: 4rem;
+  }
+
+  .visualImage {
+    height: 400px;
+  }
+
+  .ctaTitle {
+    font-size: 2rem;
+  }
+}

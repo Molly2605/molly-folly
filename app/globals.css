@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   🎨 CHAT THEME (n8n chat)
+========================= */
+/*#n8n-chat {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999; 
+
+  --chat--window-bg: #f7e9e2;
+  --chat--body--background: #f7e9e2;
+  --chat--header--background: #f7e9e2;
+  --chat--header--color: #171717;
+  --chat--message--user--background: #171717;
+  --chat--message--user--color: #fafafa;
+  --chat--message--bot--background: #fff6f2;
+  --chat--message--bot--color: #171717;
+  --chat--color-primary: #a78bfa;
+  --chat--color-primary-shade-50: #c4b5fd;
+  --chat--color-primary-shade-100: #ddd6fe;
+  --chat--toggle--background: #a78bfa;
+  --chat--toggle--color: #ffffff;
+  --chat--border-radius: 18px;
+}*/
+
+/*
+#n8n-chat button:hover {
+  background: #c4b5fd !important;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}*/
+
+/*
+.lumy-bubble {
+  position: fixed;
+  right: 100px;
+  bottom: 30px;
+
+  background: #ffffff;
+  color: #171717;
+
+  padding: 10px 14px;
+  border-radius: 999px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  animation: fadeIn 0.3s ease;
+  white-space: nowrap;
+}
+
+.lumy-bubble::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  background: white;
+  rotate: 45deg;
+}*/
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   🧠 FONTS
+========================= */
+:root {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* =========================
+   RESET BASE
+========================= */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #171717;
+  background: #fafafa;
+}
+
+/* =========================
+   UTILITIES
+========================= */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

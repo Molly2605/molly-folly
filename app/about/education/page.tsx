@@ -1,0 +1,96 @@
+import Image from 'next/image';
+import styles from './page.module.css';
+
+const certificates = [
+    {
+        id: 1,
+        title: 'Diplomatura en programación Fullstack',
+        institution: 'UNIVERSIDAD TECNOLÓGICA NACIONAL',
+        year: '2020-2021',
+        image: '/images/utn-certificate-fullstack.jpg',
+    },
+    {
+        id: 2,
+        title: 'Advertising Essentials',
+        institution: 'PINTEREST',
+        year: '2024',
+        image: '/images/pinterest-certificate-1.jpg',
+    },
+    {
+        id: 3,
+        title: 'Diseño UX/UI',
+        institution: 'ADA IT WOMEN',
+        year: '2024',
+        image: '/images/adaitw-certificate-ux-ui.jpg',
+    },
+    {
+        id: 4,
+        title: 'Desarrollo Frontend',
+        institution: 'ADA IT WOMEN',
+        year: '2024-2025',
+        image: '/images/adaitw-certificate-frontend.jpg',
+    },
+    {
+        id: 5,
+        title: 'Admin CRM Salesforce',
+        institution: 'SALESFORCE',
+        year: '2023',
+        image: '/images/usal-certificate-salesforce.jpg',
+    },
+    {
+        id: 6,
+        title: 'Formación Análisis de datos',
+        institution: 'UNICORN ACADEMY',
+        year: '2023',
+        image: '/images/unicorn-academy-data-analysis.png',
+    },
+     {
+        id: 7,
+        title: 'SEO Para IA y Google',
+        institution: 'BIG SCHOOL',
+        year: '2026',
+        image: '/images/certificado-milagros-lasschar-seo.jpg',
+    },
+];
+
+export default function Education() {
+    return (
+        <div className={styles.education}>
+            <div className={styles.container}>
+
+                {/* Header */}
+                <section className={styles.header}>
+                    <h1 className={styles.title}>Educación</h1>
+                    <p className={styles.subtitle}>
+                        Formación y certificaciones que construyen mi perfil profesional
+                    </p>
+                </section>
+
+                {/* Grid */}
+                <section className={styles.grid}>
+                    {certificates.map((cert) => (
+                        <div key={cert.id} className={styles.card}>
+                            <div className={styles.imageWrapper}>
+                                <Image
+                                    src={cert.image}
+                                    alt={cert.title}
+                                    fill
+                                    className={styles.image}
+                                    style={{ objectFit: 'cover' }}
+                                />
+                            </div>
+
+                            <div className={styles.info}>
+                                <h3 className={styles.cardTitle}>{cert.title}</h3>
+                                <p className={styles.cardMeta}>
+                                    {cert.institution} — {cert.year}
+                                </p>
+                            </div>
+                        </div>
+                    ))}
+                </section>
+
+            </div>
+        </div>
+    );
+}

@@ -1,0 +1,28 @@
+.privacy {
+  padding-top: 120px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  font-weight: 400;
+  margin-bottom: 3rem;
+  color: #171717;
+}
+
+.content {
+  line-height: 1.8;
+}
+
+.text {
+  font-size: 1.1rem;
+  color: #525252;
+  margin-bottom: 1.5rem;
+}

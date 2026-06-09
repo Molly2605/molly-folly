@@ -1,0 +1,174 @@
+.about {
+  padding-top: 100px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 4rem 0 6rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 5rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: #171717;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: #525252;
+  font-weight: 300;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Main Content */
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 6rem;
+  margin-bottom: 8rem;
+  align-items: start;
+}
+
+.imageSection {
+  position: sticky;
+  top: 120px;
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+}
+
+.portraitImage {
+  transition: transform 0.6s ease;
+}
+
+.portrait:hover .portraitImage {
+  transform: scale(1.05);
+}
+
+.textSection {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.textBlock {
+  animation: slideUp 0.8s ease-out;
+}
+
+.heading {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: #171717;
+}
+
+.paragraph {
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: #404040;
+  margin-bottom: 1.5rem;
+}
+
+.paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* 🔥 clave */
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Values Section */
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4rem;
+  padding: 6rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 4rem;
+}
+
+.valueItem {
+  text-align: center;
+}
+
+.valueTitle {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: #171717;
+}
+
+.valueText {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #525252;
+}
+
+@media (max-width: 968px) {
+  .content {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .imageSection {
+    position: relative;
+    top: 0;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding-top: 80px;
+  }
+
+  .hero {
+    padding: 2rem 0 4rem;
+  }
+
+  .textSection {
+    gap: 3rem;
+  }
+
+  .heading {
+    font-size: 1.75rem;
+  }
+
+  .paragraph {
+    font-size: 1rem;
+  }
+}

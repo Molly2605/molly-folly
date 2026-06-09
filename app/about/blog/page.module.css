@@ -1,0 +1,106 @@
+.blog {
+  padding-top: 100px;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 900px; /* 🔥 más angosto = más lectura */
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 4rem 0 5rem;
+  animation: fadeIn 0.8s ease-out;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  color: #171717;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  color: #525252;
+  font-weight: 300;
+}
+
+/* Lista */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* Card */
+.post {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  cursor: pointer;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.image {
+  transition: transform 0.6s ease;
+}
+
+.post:hover .image {
+  transform: scale(1.05);
+}
+
+/* Content */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.postTitle {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: #171717;
+}
+
+.postExcerpt {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #404040;
+}
+
+.postMeta {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* Divider sutil */
+.post {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  padding-bottom: 3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .blog {
+    padding-top: 80px;
+  }
+
+  .header {
+    padding: 2rem 0 3rem;
+  }
+
+  .postTitle {
+    font-size: 1.5rem;
+  }
+}
