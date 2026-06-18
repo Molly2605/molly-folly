@@ -97,7 +97,7 @@ Replace placeholder images with your own. Update image URLs in:
 - `app/page.tsx` (Home page)
 - `app/about/page.tsx` (About page)
 - `app/ux-ui/page.tsx` (UX/UI page)
-- `app/developer/page.tsx` (Fullstack Developer page)
+- `app/developer/page.tsx` (Front end Developer page)
 - `app/portfolio/page.tsx` (Portfolio page)
 
 ## License

@@ -1,6 +1,6 @@
 .footer {
-  background: #fafafa;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: #4B1523;
+  border-top: 1px solid rgba(245, 226, 212, 0.1);
   padding: 4rem 0 2rem;
   margin-top: 8rem;
 }
@@ -26,25 +26,26 @@
 .title {
   font-family: var(--font-serif);
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 700;
   margin-bottom: 1rem;
-  color: #171717;
+  color: #F5E2D4;
 }
 
 .description {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #525252;
+  color: #F29FA9;
   max-width: 300px;
+  font-weight: 300;
 }
 
 .sectionTitle {
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
-  color: #171717;
+  color: #F5E2D4;
 }
 
 .links {
@@ -55,13 +56,16 @@
 
 .links a {
   text-decoration: none;
-  color: #525252;
+  color: #F29FA9;
   font-size: 0.9rem;
   transition: color 0.3s ease;
+  font-weight: 300;
 }
 
 .links a:hover {
-  color: #171717;
+  color: #F5E2D4;
+  border-left: 1px solid #F29FA9;
+  padding-left: 0.5rem;
 }
 
 .social {
@@ -72,13 +76,14 @@
 
 .socialLink {
   text-decoration: none;
-  color: #525252;
+  color: #F29FA9;
   font-size: 0.9rem;
   transition: color 0.3s ease;
+  font-weight: 300;
 }
 
 .socialLink:hover {
-  color: #171717;
+  color: #F5E2D4;
 }
 
 .bottom {
@@ -86,12 +91,13 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 2rem;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(245, 226, 212, 0.1);
 }
 
 .copyright {
   font-size: 0.85rem;
-  color: #737373;
+  color: #F29FA9;
+  font-weight: 300;
 }
 
 .legal {
@@ -101,13 +107,14 @@
 
 .legal a {
   text-decoration: none;
-  color: #737373;
+  color: #F29FA9;
   font-size: 0.85rem;
   transition: color 0.3s ease;
+  font-weight: 300;
 }
 
 .legal a:hover {
-  color: #171717;
+  color: #F5E2D4;
 }
 
 @media (max-width: 968px) {

@@ -81,6 +81,8 @@
 /* =========================
    🧠 FONTS
 ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@300;400;500&display=swap');
+
 :root {
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
@@ -100,8 +102,8 @@ html {
 }
 
 body {
-  color: #171717;
-  background: #fafafa;
+  color: #F5E2D4;
+  background: #4B1523;
 }
 
 /* =========================

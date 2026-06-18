@@ -78,44 +78,6 @@ export default function Branding() {
           </div>
         </section>
 
-        {/* Benefits Section */}
-        <section className={styles.benefits}>
-          <div className={styles.benefitsGrid}>
-
-            <div className={styles.benefitItem}>
-              <h3 className={styles.benefitTitle}>Diseño de interfaces</h3>
-              <p className={styles.benefitText}>
-                Creo pantallas digitales claras, intuitivas y visualmente cuidadas,
-                enfocadas en la experiencia del usuario.
-              </p>
-            </div>
-
-            <div className={styles.benefitItem}>
-              <h3 className={styles.benefitTitle}>Wireframes y prototipos</h3>
-              <p className={styles.benefitText}>
-                Estructuro ideas y desarrollo prototipos interactivos para definir
-                flujos y validar experiencias.
-              </p>
-            </div>
-
-            <div className={styles.benefitItem}>
-              <h3 className={styles.benefitTitle}>Sistemas de diseño</h3>
-              <p className={styles.benefitText}>
-                Organizo componentes, estilos y guías visuales para mantener coherencia
-                en productos digitales.
-              </p>
-            </div>
-
-            <div className={styles.benefitItem}>
-              <h3 className={styles.benefitTitle}>Assets digitales</h3>
-              <p className={styles.benefitText}>
-                Desarrollo recursos visuales listos para implementar en productos web
-                y plataformas digitales.
-              </p>
-            </div>
-
-          </div>
-        </section>
 
         {/* Visual Block */}
         <section className={styles.visualBlock}>

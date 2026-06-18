@@ -1,6 +1,7 @@
 .blog {
   padding-top: 100px;
   min-height: 100vh;
+  background: #4B1523;
 }
 
 .container {
@@ -19,14 +20,14 @@
 .title {
   font-family: var(--font-serif);
   font-size: clamp(3rem, 8vw, 4.5rem);
-  font-weight: 400;
+  font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #171717;
+  color: #F5E2D4;
 }
 
 .subtitle {
   font-size: 1.2rem;
-  color: #525252;
+  color: #F29FA9;
   font-weight: 300;
 }
 
@@ -70,23 +71,26 @@
 .postTitle {
   font-family: var(--font-serif);
   font-size: 1.8rem;
-  color: #171717;
+  font-weight: 700;
+  color: #F5E2D4;
 }
 
 .postExcerpt {
   font-size: 1rem;
   line-height: 1.7;
-  color: #404040;
+  color: #F5E2D4;
+  font-weight: 300;
 }
 
 .postMeta {
   font-size: 0.85rem;
-  color: #888;
+  color: #F29FA9;
+  font-weight: 300;
 }
 
 /* Divider sutil */
 .post {
-  border-bottom: 1px solid rgba(0,0,0,0.08);
+  border-bottom: 1px solid rgba(245, 226, 212, 0.1);
   padding-bottom: 3rem;
 }
 

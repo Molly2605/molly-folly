@@ -3,11 +3,13 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import styles from './Navbar.module.css';
+import Image from 'next/image';
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,14 +22,20 @@ export default function Navbar() {
   return (
     <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.container}>
-        
+
         {/* Logo */}
         <Link href="/" className={styles.logo}>
-          <span className="font-serif text-2xl">Milagros Lasschar</span>
+          <Image
+            src="/images/personal/mollyfolly-logo-ver2.png"
+            alt="Milagros Lasschar"
+            width={80}
+            height={80}
+            priority
+          />
         </Link>
 
         {/* Menu */}
-        <div className={styles.menu}>
+        <div className={`${styles.menu} ${isMobileMenuOpen ? styles.mobileOpen : ''}`}>
 
           {/* Servicios */}
           <div
@@ -35,7 +43,7 @@ export default function Navbar() {
             onMouseEnter={() => setIsServicesOpen(true)}
             onMouseLeave={() => setIsServicesOpen(false)}
           >
-            <button className={styles.menuItem}>
+            <button className={styles.menuItem} onClick={() => setIsServicesOpen(!isServicesOpen)}>
               Servicios
               <svg
                 className={`${styles.arrow} ${isServicesOpen ? styles.open : ''}`}
@@ -58,7 +66,10 @@ export default function Navbar() {
               <Link
                 href="/ux-ui"
                 className={styles.dropdownItem}
-                onClick={() => setIsServicesOpen(false)}
+                onClick={() => {
+                  setIsServicesOpen(false);
+                  setIsMobileMenuOpen(false);
+                }}
               >
                 Diseño UX/UI
               </Link>
@@ -66,7 +77,10 @@ export default function Navbar() {
               <Link
                 href="/developer"
                 className={styles.dropdownItem}
-                onClick={() => setIsServicesOpen(false)}
+                onClick={() => {
+                  setIsServicesOpen(false);
+                  setIsMobileMenuOpen(false);
+                }}
               >
                 Desarrollo Web
               </Link>
@@ -79,7 +93,7 @@ export default function Navbar() {
             onMouseEnter={() => setIsAboutOpen(true)}
             onMouseLeave={() => setIsAboutOpen(false)}
           >
-            <button className={styles.menuItem}>
+            <button className={styles.menuItem} onClick={() => setIsAboutOpen(!isAboutOpen)}>
               Sobre Mí
               <svg
                 className={`${styles.arrow} ${isAboutOpen ? styles.open : ''}`}
@@ -102,7 +116,10 @@ export default function Navbar() {
               <Link
                 href="/about"
                 className={styles.dropdownItem}
-                onClick={() => setIsAboutOpen(false)}
+                onClick={() => {
+                  setIsAboutOpen(false);
+                  setIsMobileMenuOpen(false);
+                }}
               >
                 Sobre mí
               </Link>
@@ -110,7 +127,10 @@ export default function Navbar() {
               <Link
                 href="/about/education"
                 className={styles.dropdownItem}
-                onClick={() => setIsAboutOpen(false)}
+                onClick={() => {
+                  setIsAboutOpen(false);
+                  setIsMobileMenuOpen(false);
+                }}
               >
                 Educación
               </Link>
@@ -118,7 +138,10 @@ export default function Navbar() {
               <Link
                 href="/about/blog"
                 className={styles.dropdownItem}
-                onClick={() => setIsAboutOpen(false)}
+                onClick={() => {
+                  setIsAboutOpen(false);
+                  setIsMobileMenuOpen(false);
+                }}
               >
                 Blog
               </Link>
@@ -126,15 +149,34 @@ export default function Navbar() {
           </div>
 
           {/* Links normales */}
-          <Link href="/portfolio" className={styles.menuItem}>
+          <Link
+            href="/portfolio"
+            className={styles.menuItem}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             Portfolio
           </Link>
 
-          <Link href="/contact" className={styles.menuItem}>
+          <Link
+            href="/contact"
+            className={styles.menuItem}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             Contacto
           </Link>
 
         </div>
+
+        {/* Hamburger Menu Button */}
+        <button
+          className={`${styles.hamburger} ${isMobileMenuOpen ? styles.active : ''}`}
+          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </nav>
   );

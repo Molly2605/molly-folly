@@ -25,8 +25,16 @@ export default function Home() {
             <span className={styles.italic}>Lasschar.</span>
           </h1>
           <p className={styles.heroSubtitle}>
-            Fullstack Developer & UX/UI Designer
+            Frontend Developer & UX/UI Designer
           </p>
+          <div className={styles.cvButtons}>
+            <a href="/cv/cv-frontend-milagros-lasschar-ats.pdf" className={styles.cvButton} download="cv-frontend-milagros-lasschar-ats.pdf">
+              Descargar CV Frontend
+            </a>
+            <a href="/cv/cv-graphic-design-milagros-lasschar-ats.pdf" className={styles.cvButton} download="cv-graphic-design-milagros-lasschar-ats.pdf">
+              Descargar CV UX/UI
+            </a>
+          </div>
         </div>
       </section>
 

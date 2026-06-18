@@ -103,39 +103,6 @@ export default function Developer() {
           </div>
         </section>
 
-        {/* Technologies Section */}
-        <section className={styles.technologies}>
-          <div className={styles.techGrid}>
-            <div className={styles.techItem}>
-              <h3 className={styles.techTitle}>Frontend</h3>
-              <p className={styles.techText}>
-                React, Next.js, Vue.js, TypeScript, JavaScript (ES6+), HTML5, CSS3
-              </p>
-              <p className={styles.techSubtext}>
-                Tailwind CSS, Chakra UI, Framer Motion, React Hook Form
-              </p>
-            </div>
-            <div className={styles.techItem}>
-              <h3 className={styles.techTitle}>Backend & Base de datos</h3>
-              <p className={styles.techText}>
-                Firebase (Auth, Firestore, Hosting), MySQL, Node.js (básico)
-              </p>
-            </div>
-            <div className={styles.techItem}>
-              <h3 className={styles.techTitle}>Herramientas</h3>
-              <p className={styles.techText}>
-                Git, GitHub, Vite, npm/yarn
-              </p>
-            </div>
-            <div className={styles.techItem}>
-              <h3 className={styles.techTitle}>Otros</h3>
-              <p className={styles.techText}>
-                REST APIs, GraphQL, Responsive Design (mobile-first), Accesibilidad (WCAG)
-              </p>
-            </div>
-          </div>
-        </section>
-
         {/* Visual Block */}
         <section className={styles.visualBlock}>
           <div className={styles.visualImage}>

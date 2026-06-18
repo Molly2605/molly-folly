@@ -11,56 +11,63 @@ const portfolioItems = [
     slug: 'latitud-sur',
     title: 'Latitud Sur',
     category: 'Development',
-    image: '/images/latitud-img.png',
+    image: '/images/work/latitud-sur/latitud-sur-preview.png',
+  },
+  {
+    id: 10,
+    slug: 'ikigai',
+    title: 'Ikigai',
+    category: 'ux/ui',
+    image: '/images/work/ikigai/ikigai-preview.png',
   },
   {
     id: 2,
     slug: 'mi-primer-portfolio-web',
     title: 'Mi primer PORTFOLIO WEB',
     category: 'Development',
-    image: '/images/portfolio-img.png',
+    image: '/images/personal/portfolio-img.png',
   },
   {
     id: 3,
     slug: 'e-commerce',
     title: 'E-COMMERCE',
     category: 'Development',
-    image: '/images/shop-img.png',
+    image: '/images/work/e-shop/shop-img.png',
   },
   {
     id: 4,
     slug: 'keynova',
     title: 'KEYNOVA',
     category: 'Development',
-    image: '/images/keynova-img.png',
+    image: '/images/work/keynova/keynova-img.png',
   },
   {
     id: 5,
     slug: 'ia-maev',
     title: 'IA:maev',
     category: 'UX/UI',
-    image: '/images/maev-img.png',
+    image: '/images/work/maev-ia/maev-img.png',
   },
   {
     id: 6,
     slug: 'vesper',
     title: 'Vesper',
     category: 'Development',
-    image: '/images/latitud-img.png',
+    image: '/images/work/latitud-sur/latitud-img.png',
   },
   {
     id: 7,
     slug: 'atlas',
     title: 'Atlas',
     category: 'UX/UI',
-    image: '/images/latitud-img.png',
+    image: '/images/work/latitud-sur/latitud-img.png',
   },
   {
     id: 8,
     slug: 'zenith',
     title: 'Zenith',
     category: 'Development',
-    image: '/images/latitud-img.png',
+    image: '/images/work/latitud-img.png',
   },
   {
     id: 9,
@@ -132,7 +139,7 @@ export default function Portfolio() {
                   fill
                   className={styles.image}
                   style={{
-                    objectFit: 'cover',
+                    objectFit: 'contain'
                   }}
                 />
 

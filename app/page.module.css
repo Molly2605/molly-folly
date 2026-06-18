@@ -11,6 +11,24 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #4B1523;
+}
+
+.hero::before {
+  content: 'ML';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(20rem, 60vw, 40rem);
+  font-weight: 900;
+  color: #F29FA9;
+  opacity: 0.15;
+  line-height: 1;
+  white-space: nowrap;
+  z-index: 0;
+  letter-spacing: -0.05em;
 }
 
 .heroImage {
@@ -19,6 +37,23 @@
   left: 0;
   width: 100%;
   height: 100%;
+  z-index: 0;
+  display: none;
+}
+
+.heroImage::before {
+  content: 'MF';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-size: clamp(15rem, 40vw, 30rem);
+  font-weight: 900;
+  color: #F29FA9;
+  opacity: 0.15;
+  line-height: 1;
+  white-space: nowrap;
   z-index: 0;
 }
 
@@ -42,14 +77,16 @@
 .heroTitle {
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 8vw, 5.5rem);
-  font-weight: 400;
+  font-weight: 800;
   line-height: 1.1;
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
+  color: #F5E2D4;
 }
 
 .italic {
   font-style: italic;
+  color: #F29FA9;
 }
 
 .heroSubtitle {
@@ -57,6 +94,42 @@
   font-weight: 300;
   letter-spacing: 0.05em;
   opacity: 0.9;
+}
+
+.cvButtons {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cvButton {
+  display: inline-block;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: #F29FA9;
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1.5px solid #F29FA9;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.cvButton:hover {
+  background: #F29FA9;
+  color: #4B1523;
+  border-color: #F29FA9;
+}
+
+.heroSubtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+  margin-bottom: 3rem;
 }
 
 /* Services Preview */
@@ -119,15 +192,15 @@
 .serviceTitle {
   font-family: var(--font-serif);
   font-size: 3rem;
-  font-weight: 400;
+  font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #171717;
+  color:#F5E2D4;
 }
 
 .serviceDescription {
   font-size: 1.1rem;
   line-height: 1.8;
-  color: #525252;
+  color: #F5E2D4;
   margin-bottom: 2rem;
   max-width: 500px;
 }
@@ -135,7 +208,7 @@
 .serviceLinkText {
   font-size: 0.95rem;
   letter-spacing: 0.05em;
-  color: #171717;
+  color: #4B1523;
   text-transform: uppercase;
   font-weight: 400;
 }
@@ -157,13 +230,13 @@
 .sectionTitle {
   font-family: var(--font-serif);
   font-size: 3rem;
-  font-weight: 400;
-  color: #171717;
+  font-weight: 800;
+  color: #F5E2D4;
 }
 
 .viewAll {
   text-decoration: none;
-  color: #171717;
+  color: #F29FA9;
   font-size: 0.95rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -209,9 +282,9 @@
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
-  color: #fafafa;
+  padding: 1.0rem;
+  background: rgba(75, 21, 35, 0.95);
+  color: #F5E2D4;
   transform: translateY(20px);
   opacity: 0;
   transition: all 0.4s ease;
@@ -241,7 +314,7 @@
   margin: 8rem auto;
   padding: 6rem 2rem;
   text-align: center;
-  background: #f5f3f0;
+  background: #F5E2D4;
 }
 
 .ctaContent {
@@ -252,14 +325,14 @@
 .ctaTitle {
   font-family: var(--font-serif);
   font-size: 3rem;
-  font-weight: 400;
+  font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #171717;
+  color: #4B1523;
 }
 
 .ctaText {
   font-size: 1.1rem;
-  color: #525252;
+  color: #6B3D4F;
   margin-bottom: 2.5rem;
   line-height: 1.6;
 }
@@ -267,18 +340,20 @@
 .ctaButton {
   display: inline-block;
   padding: 1rem 2.5rem;
-  background: #171717;
-  color: #fafafa;
+  background: #4B1523;
+  color: #F5E2D4;
   text-decoration: none;
-  font-size: 0.95rem;
-  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   transition: all 0.3s ease;
+  border: 1.5px solid #4B1523;
+  font-weight: 500;
 }
 
 .ctaButton:hover {
-  background: #404040;
-  transform: translateY(-2px);
+  background: transparent;
+  color: #4B1523;
 }
 
 @media (max-width: 968px) {
