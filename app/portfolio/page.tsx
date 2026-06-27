@@ -10,20 +10,20 @@ const portfolioItems = [
     id: 1,
     slug: 'latitud-sur',
     title: 'Latitud Sur',
-    category: 'Development',
+    category: 'UX/UI',
     image: '/images/work/latitud-sur/latitud-sur-preview.png',
   },
   {
     id: 10,
     slug: 'ikigai',
     title: 'Ikigai',
-    category: 'ux/ui',
+    category: 'UX/UI',
     image: '/images/work/ikigai/ikigai-preview.png',
   },
   {
     id: 2,
     slug: 'mi-primer-portfolio-web',
-    title: 'Mi primer PORTFOLIO WEB',
+    title: 'Mi primer PORTFOLIO WEB 2023',
     category: 'Development',
     image: '/images/personal/portfolio-img.png',
   },
@@ -39,14 +39,14 @@ const portfolioItems = [
     slug: 'keynova',
     title: 'KEYNOVA',
     category: 'Development',
-    image: '/images/work/keynova/keynova-img.png',
+    image: '/images/work/keynova/keynova-preview.png',
   },
   {
     id: 5,
     slug: 'ia-maev',
     title: 'IA:maev',
     category: 'UX/UI',
-    image: '/images/work/maev-ia/maev-img.png',
+    image: '/images/work/maev-ia/maev-ia-preview.png',
   },
   {
     id: 6,
@@ -68,14 +68,6 @@ const portfolioItems = [
     title: 'Zenith',
     category: 'Development',
     image: '/images/work/latitud-img.png',
-  },
-  {
-    id: 9,
-    slug: 'zenith-2',
-    title: 'Zenith',
-    category: 'Development',
-    image:
-      'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800',
   },
 ];
 

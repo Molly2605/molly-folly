@@ -32,7 +32,7 @@ export default function Contact() {
       setIsSubmitting(false);
       setSubmitStatus('success');
       setFormData({ name: '', email: '', company: '', message: '' });
-      
+
       setTimeout(() => {
         setSubmitStatus('idle');
       }, 5000);
@@ -44,35 +44,34 @@ export default function Contact() {
       <div className={styles.container}>
         {/* Header */}
         <section className={styles.header}>
-          <h1 className={styles.title}>Contact</h1>
+          <h1 className={styles.title}>Contacto</h1>
           <p className={styles.subtitle}>
-            Let's discuss your project and create something extraordinary together
+            ¿Tenés un proyecto en mente?
           </p>
+          <p className={styles.subtitle}>Contame tu idea y creemos algo que haga destacar a tu marca.</p>
         </section>
 
         {/* Contact Content */}
         <section className={styles.content}>
           <div className={styles.info}>
             <div className={styles.infoBlock}>
-              <h2 className={styles.infoTitle}>Get in Touch</h2>
+              <h2 className={styles.infoTitle}>Hablemos</h2>
               <p className={styles.infoText}>
-                Whether you're launching a new brand or refreshing an existing one,
-                I'd love to hear about your vision and explore how we can bring it
-                to life.
+                Ya sea que estés empezando un proyecto desde cero, quieras renovar la identidad de tu marca o mejorar la experiencia de un producto digital, me encantaría conocer tu idea y ayudarte a convertirla en algo memorable.
               </p>
             </div>
 
             <div className={styles.infoBlock}>
               <h3 className={styles.infoSubtitle}>Email</h3>
-              <a href="mailto:hello@mollyfolly.com" className={styles.infoLink}>
-                hello@mollyfolly.com
+              <a href="mailto:mililasschar@gmail.com" className={styles.infoLink}>
+                mililasschar@gmail.com
               </a>
             </div>
 
             <div className={styles.infoBlock}>
-              <h3 className={styles.infoSubtitle}>Response Time</h3>
+              <h3 className={styles.infoSubtitle}>Tiempo de respuesta</h3>
               <p className={styles.infoText}>
-                I typically respond within 24-48 hours
+                Suelo responder dentro de las 24 a 48 horas hábiles.
               </p>
             </div>
           </div>
@@ -81,7 +80,7 @@ export default function Contact() {
             <form className={styles.form} onSubmit={handleSubmit}>
               <div className={styles.formGroup}>
                 <label htmlFor="name" className={styles.label}>
-                  Name
+                  Nombre
                 </label>
                 <input
                   type="text"
@@ -111,7 +110,7 @@ export default function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="company" className={styles.label}>
-                  Company (Optional)
+                  Empresa (Optional)
                 </label>
                 <input
                   type="text"
@@ -125,7 +124,7 @@ export default function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="message" className={styles.label}>
-                  Message
+                  Contame sobre tu proyecto
                 </label>
                 <textarea
                   id="message"
@@ -143,18 +142,18 @@ export default function Contact() {
                 className={styles.submitButton}
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Sending...' : 'Send Message'}
+                {isSubmitting ? 'Sending...' : 'Enviar Mensaje'}
               </button>
 
               {submitStatus === 'success' && (
                 <div className={styles.successMessage}>
-                  Thank you! Your message has been sent. I'll get back to you soon.
+                  ¡Gracias! Tu mensaje fue enviado correctamente. Te voy a responder lo antes posible.
                 </div>
               )}
 
               {submitStatus === 'error' && (
                 <div className={styles.errorMessage}>
-                  Something went wrong. Please try again or email directly.
+                  Ocurrió un error al enviar el mensaje. Intentá nuevamente o escribime directamente por email.
                 </div>
               )}
             </form>
