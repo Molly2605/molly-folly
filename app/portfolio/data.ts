@@ -1,0 +1,220 @@
+export const portfolioItems = [
+    {
+        id: 1,
+        slug: 'latitud-sur',
+        title: 'Latitud Sur',
+        category: ['UX/UI', 'Development'],
+
+        // Imagen de la grilla
+        previewImage:
+            '/images/work/latitud-sur/latitud-sur-preview.png',
+
+        // Imagen grande de la portada
+        heroImage:
+            '/images/work/latitud-sur/latitud-sur-show-1.png',
+
+        // Galería
+        gallery: [
+            '/images/work/latitud-sur/latitud-sur-show-2.png',
+            '/images/work/latitud-sur/latitud-sur-show-3.png',
+            '/images/work/latitud-sur/latitud-sur-show-branding.png',
+        ],
+
+        description:
+            'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo frontend y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
+
+        role: [
+            'UX/UI Designer', 'Frontend Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
+        ],
+
+        timeline: '2 meses',
+
+        tools: [
+            'Figma',
+            'Illustrator',
+            'Photoshop',
+            'FigJam',
+            'Salesforce CRM',
+            'Lightning Experience',
+            'Salesforce Flows',
+            'Custom Objects',
+            'HTML',
+            'CSS',
+            'JavaScript',
+            'Trello',
+            'Scrum',
+            'Google Workspace',
+        ],
+
+        live: 'https://molly2605.github.io/Latitud-Sur/',
+
+        github: 'https://github.com/Molly2605/Latitud-Sur',
+    },
+
+    {
+        id: 10,
+        slug: 'ikigai',
+        title: 'Ikigai',
+        category: 'UX/UI',
+
+        previewImage:
+            '/images/work/ikigai/ikigai-preview.png',
+
+        heroImage:
+            '/images/work/ikigai/ikigai-preview.png',
+
+        gallery: [
+            '/images/work/ikigai/ikigai-preview.png',
+            '/images/work/ikigai/ikigai-preview.png',
+            '/images/work/ikigai/ikigai-show-branding.png',
+        ],
+
+        description:
+            'Desarrollé el rebranding completo de la identidad visual de la marca, creando un nuevo sistema gráfico, variantes del logotipo, packaging y piezas para redes sociales. El proyecto permitió modernizar la imagen de la tienda, mejorar la coherencia visual de la marca y fortalecer su presencia tanto en medios digitales como impresos.',
+
+        role: ['UX/UI Designer', 'Brand Designer', 'Graphic Designer', 'Visual Identity Designer'],
+
+        timeline: '1 semana',
+
+        tools: [
+            'Corel Draw',
+            'Adobe Illustrator',
+            'Adobe Photoshop',
+            'Adobe InDesign',
+            'Mockups',
+            'Packaging Design',
+            'CMYK Print Preparation',
+        ],
+    },
+
+    {
+        id: 2,
+        slug: 'mi-primer-portfolio-web',
+        title: 'Mi primer PORTFOLIO WEB 2023',
+        category: 'Development',
+
+        previewImage:
+            '/images/personal/portfolio-img.png',
+
+        heroImage:
+            '/images/personal/portfolio-img.png',
+
+        gallery: [
+            '/images/personal/portfolio-img.png',
+            '/images/personal/portfolio-img.png',
+            '/images/personal/portfolio-show-branding.png',
+        ],
+
+        description:
+            'Diseñé y desarrollé mi primer portfolio profesional para presentar mis proyectos, habilidades y experiencia de forma clara y atractiva. Me encargué de la identidad visual, la experiencia de usuario y la implementación frontend, creando una plataforma responsive que fortaleció mi marca personal y mejoró la presentación de mi perfil ante recruiters y clientes.',
+
+        role: ['Frontend Developer', 'UX/UI Designer', 'Brand Designer'],
+
+        timeline: '2 semanas',
+
+        tools: [
+            'HTML',
+            'Tailwind CSS',
+            'React',
+            'Next.js',
+            'JavaScript',
+            'Framer Motion',
+            'Git',
+            'Github',
+            'Netlify',
+            'GitHub Copilot',
+            'Responsive Design',
+        ],
+
+        live: 'https://mililasschar-portfolio.netlify.app/',
+
+        github: 'https://github.com/Molly2605/demo-portfolio',
+    },
+
+    {
+        id: 3,
+        slug: 'e-commerce',
+        title: 'E-COMMERCE',
+        category: 'Development',
+
+        previewImage:
+            '/images/work/e-shop/shop-img.png',
+
+        heroImage:
+            '/images/work/e-shop/shop-img.png',
+
+        gallery: [
+            '/images/work/e-shop/shop-img.png',
+            '/images/work/e-shop/shop-img.png',
+            '/images/work/e-shop/shop-show-branding.png',
+        ],
+
+        description:
+            'Desarrollé una aplicación de e-commerce completamente funcional con autenticación de usuarios, carrito de compras y gestión de productos. El proyecto simuló un flujo real de compra, permitiéndome aplicar buenas prácticas de desarrollo frontend y crear una experiencia de usuario intuitiva, responsive y orientada a la conversión.',
+
+        role: ['Frontend Developer', 'UX/UI Designer',],
+
+        timeline: '1 meses',
+
+        tools: [
+            'React',
+            'React Hooks',
+            'Chakra UI',
+            'Firebase',
+            'Firestore',
+            'Firebase Authentication',
+            'Next.js',
+            'JavaScript',
+            'Tailwind CSS',
+            'React Router DOM',
+            'Context API',
+            'GitHub',
+            'Responsive Design',
+        ],
+
+        live: 'https://e-commerce-molly.netlify.app/',
+
+        github: 'https://github.com/Molly2605/e-commerce-ada',
+    },
+
+    {
+        id: 4,
+        slug: 'keynova',
+        title: 'KEYNOVA',
+        category: 'Development',
+
+        previewImage:
+            '/images/work/keynova/keynova-preview.png',
+
+        heroImage:
+            '/images/work/keynova/keynova-preview.png',
+
+        gallery: [
+            '/images/work/keynova/keynova-preview.png',
+            '/images/work/keynova/keynova-preview.png',
+            '/images/work/keynova/keynova-show-branding.png',
+        ],
+
+        description:
+            'Diseñé y desarrollé un sitio web responsive priorizando una experiencia de usuario simple e intuitiva. Organicé la información de forma estratégica e incorporé accesos directos a WhatsApp y un formulario de contacto para facilitar la comunicación con el vendedor, mejorando la accesibilidad a los canales de contacto y favoreciendo la conversión de visitantes en potenciales clientes.',
+
+        role: ['Frontend Developer', 'UX/UI Designer', 'Web Designer'],
+
+        timeline: '2 meses',
+
+        tools: [
+            'Next.js',
+            'TypeScript',
+            'HTML',
+            'JavaScript',
+            'Adobe Illustrator',
+            'Git',
+            'GitHub',
+            'Responsive Design',
+        ],
+
+        live: '#',
+
+        github: 'https://github.com/Molly2605/keynova',
+    },
+];

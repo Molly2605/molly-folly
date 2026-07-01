@@ -129,6 +129,12 @@
   aspect-ratio: 16/9;
 }
 
+.galleryItem:last-child {
+  aspect-ratio: 4 / 5;
+  width: 70%;
+  justify-self: center;
+}
+
 .cta {
   display: flex;
   gap: 1rem;

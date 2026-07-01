@@ -1,5 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
+
+import { portfolioItems } from '../data';
+
 import styles from './project.module.css';
 
 export default function ProjectPage({
@@ -7,11 +11,18 @@ export default function ProjectPage({
 }: {
   params: { slug: string };
 }) {
+  const project = portfolioItems.find(
+    (item) => item.slug === params.slug
+  );
+
+  if (!project) {
+    notFound();
+  }
+
   return (
     <main className={styles.project}>
       <div className={styles.container}>
-        
-        {/* Back button */}
+
         <Link
           href="/portfolio"
           className={styles.backButton}
@@ -19,57 +30,53 @@ export default function ProjectPage({
           ← Volver al portfolio
         </Link>
 
-        {/* Hero */}
         <section className={styles.hero}>
           <div className={styles.heroContent}>
             <p className={styles.category}>
-              Development
+              {project.category}
             </p>
 
             <h1 className={styles.title}>
-              {params.slug
-                .replace(/-/g, ' ')
-                .toUpperCase()}
+              {project.title}
             </h1>
 
             <p className={styles.description}>
-              Proyecto enfocado en una
-              experiencia digital moderna,
-              responsive y funcional.
+              {project.description}
             </p>
           </div>
 
           <div className={styles.heroImage}>
             <Image
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1600&q=80"
-              alt="Hero project image"
+              src={project.heroImage}
+              alt={project.title}
               fill
               className={styles.image}
             />
           </div>
         </section>
 
-        {/* Overview */}
         <section className={styles.overview}>
           <div className={styles.sidebar}>
             <div>
               <span>Role</span>
-              <p>Frontend Developer</p>
+              <p>{project.role}</p>
             </div>
 
             <div>
               <span>Timeline</span>
-              <p>2 meses</p>
+              <p>{project.timeline}</p>
             </div>
 
             <div>
               <span>Tools</span>
+
               <p>
-                Next.js
-                <br />
-                TypeScript
-                <br />
-                Figma
+                {project.tools.map(tool => (
+                  <span key={tool}>
+                    {tool}
+                    <br />
+                  </span>
+                ))}
               </p>
             </div>
           </div>
@@ -77,86 +84,48 @@ export default function ProjectPage({
           <div className={styles.content}>
             <h2>Sobre el proyecto</h2>
 
-            <p>
-              Este proyecto fue diseñado
-              con el objetivo de crear una
-              experiencia intuitiva,
-              moderna y optimizada para
-              múltiples dispositivos.
-            </p>
-
-            <p>
-              El enfoque principal estuvo
-              en performance, UX y diseño
-              responsive.
-            </p>
+            <p>{project.description}</p>
           </div>
         </section>
 
-        {/* Challenge */}
         <section className={styles.section}>
-          <h2>El desafío</h2>
+          <h2>Galería</h2>
 
-          <p>
-            El principal reto fue crear una
-            experiencia clara y atractiva
-            manteniendo buena performance
-            y escalabilidad.
-          </p>
-        </section>
-
-        {/* Process */}
-        <section className={styles.section}>
-          <h2>Proceso</h2>
-
-          <div className={styles.process}>
-            <div>Research</div>
-            <div>Wireframes</div>
-            <div>UI Design</div>
-            <div>Development</div>
+          <div className={styles.gallery}>
+            {project.gallery.map((image, index) => (
+              <div
+                key={index}
+                className={styles.galleryItem}
+              >
+                <Image
+                  src={image}
+                  alt={`${project.title} ${index + 1}`}
+                  fill
+                  className={styles.image}
+                />
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Gallery */}
-        <section className={styles.gallery}>
-          <div className={styles.galleryItem}>
-            <Image
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80"
-              alt="Dashboard preview"
-              fill
-              className={styles.image}
-            />
-          </div>
-
-          <div className={styles.galleryItem}>
-            <Image
-              src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=1200&q=80"
-              alt="Mobile preview"
-              fill
-              className={styles.image}
-            />
-          </div>
-
-          <div className={styles.galleryItem}>
-            <Image
-              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&q=80"
-              alt="Development process"
-              fill
-              className={styles.image}
-            />
-          </div>
-        </section>
-
-        {/* CTA */}
         <section className={styles.cta}>
-          <a href="#">
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Ver proyecto live
           </a>
 
-          <a href="#">
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             Github
           </a>
         </section>
+
       </div>
     </main>
   );
