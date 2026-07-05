@@ -61,11 +61,11 @@ export const portfolioItems = [
             '/images/work/ikigai/ikigai-preview.png',
 
         heroImage:
-            '/images/work/ikigai/ikigai-preview.png',
+            '/images/work/ikigai/ikigai-show-1.png',
 
         gallery: [
-            '/images/work/ikigai/ikigai-preview.png',
-            '/images/work/ikigai/ikigai-preview.png',
+            
+            '/images/work/ikigai/ikigai-show-2.png',
             '/images/work/ikigai/ikigai-show-branding.png',
         ],
 
@@ -97,11 +97,11 @@ export const portfolioItems = [
             '/images/personal/portfolio-img.png',
 
         heroImage:
-            '/images/personal/portfolio-img.png',
+            '/images/personal/portfolio-show-1.png',
 
         gallery: [
-            '/images/personal/portfolio-img.png',
-            '/images/personal/portfolio-img.png',
+            '/images/personal/portfolio-show-2.png',
+            '/images/personal/portfolio-show-3.png',
             '/images/personal/portfolio-show-branding.png',
         ],
 
@@ -141,10 +141,10 @@ export const portfolioItems = [
             '/images/work/e-shop/shop-img.png',
 
         heroImage:
-            '/images/work/e-shop/shop-img.png',
+            '/images/work/e-shop/shop-preview-1.png',
 
         gallery: [
-            '/images/work/e-shop/shop-img.png',
+            '/images/work/e-shop/shop-preview-2.png',
             '/images/work/e-shop/shop-img.png',
             '/images/work/e-shop/shop-show-branding.png',
         ],
