@@ -19,7 +19,7 @@ export default function Branding() {
             />
           </div>
           <div className={styles.heroContent}>
-            <h1 className={styles.title}>Diseño UX/UI</h1>
+            <h1 className={styles.title}>Diseño</h1>
             <p className={styles.subtitle}>
               Diseño interfaces digitales claras, intuitivas y centradas en las personas.
             </p>
@@ -41,38 +41,34 @@ export default function Branding() {
 
         {/* Process Section */}
         <section className={styles.process}>
-          <h2 className={styles.sectionTitle}>El Proceso</h2>
+          <h2 className={styles.sectionTitle}>Servicios ⭐</h2>
           <div className={styles.processSteps}>
             <div className={styles.step}>
               <div className={styles.stepNumber}>01</div>
-              <h3 className={styles.stepTitle}>Exploración</h3>
+              <h3 className={styles.stepTitle}>Branding & Rebranding</h3>
               <p className={styles.stepText}>
-                Comienzo entendiendo el problema, el contexto y las necesidades del usuario.
-                Analizo ideas, objetivos y posibles soluciones desde una mirada estratégica.
+                Creo o renuevo la identidad visual de tu marca para que conecte con las personas correctas. Desde el concepto hasta el sistema gráfico, desarrollo una identidad coherente, memorable y preparada para crecer junto a tu negocio.
               </p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNumber}>02</div>
-              <h3 className={styles.stepTitle}>Definición</h3>
+              <h3 className={styles.stepTitle}>Naming</h3>
               <p className={styles.stepText}>
-                Organizo la información y defino la estructura de la interfaz.
-                Trabajo en flujos, arquitectura y primeras ideas que guían el diseño.
+                Encuentro el nombre ideal para tu marca o proyecto. Busco opciones estratégicas, originales y fáciles de recordar, alineadas con la personalidad, el público y los objetivos de tu emprendimiento.
               </p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNumber}>03</div>
-              <h3 className={styles.stepTitle}>Diseño</h3>
+              <h3 className={styles.stepTitle}>Packaging</h3>
               <p className={styles.stepText}>
-                Desarrollo interfaces visuales cuidando cada detalle: tipografía, color,
-                jerarquía y consistencia, siempre con foco en la experiencia del usuario.
+                Diseño envases que comunican el valor de tu producto desde el primer vistazo. Combino funcionalidad y estética para crear experiencias que destacan en el punto de venta y fortalecen la identidad de la marca.
               </p>
             </div>
             <div className={styles.step}>
               <div className={styles.stepNumber}>04</div>
-              <h3 className={styles.stepTitle}>Prototipo y validación</h3>
+              <h3 className={styles.stepTitle}>Ilustración</h3>
               <p className={styles.stepText}>
-                Creo prototipos interactivos que permiten visualizar y probar la experiencia.
-                Busco que el producto final sea claro, usable y coherente.
+                Desarrollo ilustraciones personalizadas para darle una identidad única a tu proyecto. Ya sea para marcas, productos, redes sociales o material editorial, creo piezas originales que comunican de forma creativa y diferencial.
               </p>
             </div>
           </div>
@@ -83,7 +79,7 @@ export default function Branding() {
         <section className={styles.visualBlock}>
           <div className={styles.visualImage}>
             <Image
-              src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200"
+              src="/images/work/ikigai/ikigai-show-1.png"
               alt="ux-ui work"
               fill
               className={styles.image}

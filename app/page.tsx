@@ -3,6 +3,13 @@ import Image from "next/image";
 import styles from "./page.module.css";
 /*import LumyChat from "@/components/LumyChat";*/
 
+const portfolioImages = [
+  "/images/work/latitud-sur/latitud-sur-preview.png",
+  "/images/work/ikigai/ikigai-preview.png",
+  "/images/personal/portfolio-img.png",
+  "/images/work/maev-ia/maev-ia-preview.png",
+];
+
 export default function Home() {
   return (
     <div className={styles.home}>
@@ -10,8 +17,8 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={styles.heroImage}>
           <Image
-            src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1600"
-            alt="Editorial hero image"
+            src="/images/personal/portada-desarrollo-web.png"
+            alt="portada-desarrollo"
             fill
             priority
             className={styles.image}
@@ -44,15 +51,16 @@ export default function Home() {
           <Link href="/ux-ui" className={styles.serviceLink}>
             <div className={styles.serviceImage}>
               <Image
-                src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800"
-                alt="ux-ui"
+                src="/images/personal/portada-diseño.png"
+                alt="portada-desarrollo"
                 fill
+                priority
                 className={styles.image}
                 style={{ objectFit: "cover" }}
               />
             </div>
             <div className={styles.serviceContent}>
-              <h2 className={styles.serviceTitle}>UX/UI</h2>
+              <h2 className={styles.serviceTitle}>Diseño</h2>
               <p className={styles.serviceDescription}>
                 Diseño interfaces digitales con Figma, Adobe Illustrator, Photoshop y CorelDRAW.
                 Me enfoco en crear experiencias que se sientan naturales, claras y visualmente cuidadas,
@@ -67,9 +75,10 @@ export default function Home() {
           <Link href="/developer" className={styles.serviceLink}>
             <div className={styles.serviceImage}>
               <Image
-                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800"
-                alt="Fullstack Developer"
+                src="/images/personal/portada-desarrollo-web.png"
+                alt="portada-desarrollo"
                 fill
+                priority
                 className={styles.image}
                 style={{ objectFit: "cover" }}
               />
@@ -95,21 +104,22 @@ export default function Home() {
             todos →
           </Link>
         </div>
+
         <div className={styles.portfolioGrid}>
-          {[1, 2, 3, 4].map((item) => (
-            <Link key={item} href="/portfolio" className={styles.portfolioItem}>
+          {portfolioImages.map((image, index) => (
+            <Link
+              key={index}
+              href="/portfolio"
+              className={styles.portfolioItem}
+            >
               <div className={styles.portfolioImage}>
                 <Image
-                  src={`https://images.unsplash.com/photo-${item === 1 ? "1467232004584-a241de8bcf5d" : item === 2 ? "1561070791-2526d30994b5" : item === 3 ? "1467232004584-a241de8bcf5d" : "1498050108023-c5249f4df085"}?w=600`}
-                  alt={`Portfolio item ${item}`}
+                  src={image}
+                  alt={`Proyecto ${index + 1}`}
                   fill
                   className={styles.image}
                   style={{ objectFit: "cover" }}
                 />
-              </div>
-              <div className={styles.portfolioOverlay}>
-                <h3 className={styles.portfolioTitle}>Proyecto {item}</h3>
-                <p className={styles.portfolioCategory}>Brand Identity</p>
               </div>
             </Link>
           ))}

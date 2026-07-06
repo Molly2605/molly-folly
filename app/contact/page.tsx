@@ -10,8 +10,12 @@ export default function Contact() {
     company: '',
     message: '',
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+
+  const [submitStatus, setSubmitStatus] = useState<
+    'idle' | 'success' | 'error'
+  >('idle');
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -24,19 +28,41 @@ export default function Contact() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (!response.ok) {
+        throw new Error('Error al enviar el formulario');
+      }
+
       setSubmitStatus('success');
-      setFormData({ name: '', email: '', company: '', message: '' });
+
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        message: '',
+      });
 
       setTimeout(() => {
         setSubmitStatus('idle');
       }, 5000);
-    }, 1000);
+    } catch (error) {
+      console.error(error);
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -45,10 +71,14 @@ export default function Contact() {
         {/* Header */}
         <section className={styles.header}>
           <h1 className={styles.title}>Contacto</h1>
+
           <p className={styles.subtitle}>
             ¿Tenés un proyecto en mente?
           </p>
-          <p className={styles.subtitle}>Contame tu idea y creemos algo que haga destacar a tu marca.</p>
+
+          <p className={styles.subtitle}>
+            Contame tu idea y creemos algo que haga destacar a tu marca.
+          </p>
         </section>
 
         {/* Contact Content */}
@@ -56,20 +86,29 @@ export default function Contact() {
           <div className={styles.info}>
             <div className={styles.infoBlock}>
               <h2 className={styles.infoTitle}>Hablemos</h2>
+
               <p className={styles.infoText}>
-                Ya sea que estés empezando un proyecto desde cero, quieras renovar la identidad de tu marca o mejorar la experiencia de un producto digital, me encantaría conocer tu idea y ayudarte a convertirla en algo memorable.
+                Ya sea que estés empezando un proyecto desde cero, quieras
+                renovar la identidad de tu marca o mejorar la experiencia de un
+                producto digital, me encantaría conocer tu idea y ayudarte a
+                convertirla en algo memorable.
               </p>
             </div>
 
             <div className={styles.infoBlock}>
               <h3 className={styles.infoSubtitle}>Email</h3>
-              <a href="mailto:mililasschar@gmail.com" className={styles.infoLink}>
+
+              <a
+                href="mailto:mililasschar@gmail.com"
+                className={styles.infoLink}
+              >
                 mililasschar@gmail.com
               </a>
             </div>
 
             <div className={styles.infoBlock}>
               <h3 className={styles.infoSubtitle}>Tiempo de respuesta</h3>
+
               <p className={styles.infoText}>
                 Suelo responder dentro de las 24 a 48 horas hábiles.
               </p>
@@ -82,6 +121,7 @@ export default function Contact() {
                 <label htmlFor="name" className={styles.label}>
                   Nombre
                 </label>
+
                 <input
                   type="text"
                   id="name"
@@ -97,6 +137,7 @@ export default function Contact() {
                 <label htmlFor="email" className={styles.label}>
                   Email
                 </label>
+
                 <input
                   type="email"
                   id="email"
@@ -110,8 +151,9 @@ export default function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="company" className={styles.label}>
-                  Empresa (Optional)
+                  Empresa (Opcional)
                 </label>
+
                 <input
                   type="text"
                   id="company"
@@ -126,6 +168,7 @@ export default function Contact() {
                 <label htmlFor="message" className={styles.label}>
                   Contame sobre tu proyecto
                 </label>
+
                 <textarea
                   id="message"
                   name="message"
@@ -142,18 +185,21 @@ export default function Contact() {
                 className={styles.submitButton}
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Sending...' : 'Enviar Mensaje'}
+                {isSubmitting ? 'Enviando...' : 'Enviar mensaje'}
               </button>
 
               {submitStatus === 'success' && (
                 <div className={styles.successMessage}>
-                  ¡Gracias! Tu mensaje fue enviado correctamente. Te voy a responder lo antes posible.
+                  ¡Gracias! Tu mensaje fue enviado correctamente. Me pondré en
+                  contacto con vos lo antes posible.
                 </div>
               )}
 
               {submitStatus === 'error' && (
                 <div className={styles.errorMessage}>
-                  Ocurrió un error al enviar el mensaje. Intentá nuevamente o escribime directamente por email.
+                  Ocurrió un error al enviar el mensaje. Intentá nuevamente o
+                  escribime directamente a{' '}
+                  <strong>mililasschar@gmail.com</strong>.
                 </div>
               )}
             </form>

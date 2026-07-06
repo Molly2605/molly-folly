@@ -17,7 +17,7 @@ export default function Footer() {
             <h4 className={styles.sectionTitle}>Páginas</h4>
             <nav className={styles.links}>
               <Link href="/about">Sobre Mí</Link>
-              <Link href="/ux-ui">Diseño UX/UI</Link>
+              <Link href="/ux-ui">Diseño</Link>
               <Link href="/developer">Desarrollo web</Link>
               <Link href="/portfolio">Portfolio</Link>
               <Link href="/contact">Contacto</Link>

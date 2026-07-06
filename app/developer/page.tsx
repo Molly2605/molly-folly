@@ -15,7 +15,7 @@ export default function Developer() {
               fill
               priority
               className={styles.image}
-              style={{ objectFit: 'cover'}}
+              style={{ objectFit: 'cover' }}
             />
           </div>
           <div className={styles.heroContent}>
@@ -37,7 +37,52 @@ export default function Developer() {
           </div>
         </section>
 
-        {/* Skills Section */}
+        {/* Process Section */}
+        <section className={styles.process}>
+          <h2 className={styles.sectionTitle}>Servicios ⭐</h2>
+          <div className={styles.processSteps}>
+            <div className={styles.step}>
+              <div className={styles.stepNumber}>01</div>
+              <h3 className={styles.stepTitle}>Sitios web</h3>
+              <p className={styles.stepText}>
+                Creo sitios web completos, modernos y optimizados para distintos tipos de negocios o marcas personales.
+                Incluye diseño responsive, buena performance y estructura clara para mejorar la experiencia del usuario.
+              </p>
+              <br></br>
+              <p>Ideal para: emprendedores, portfolios personales, marcas o proyectos que necesitan presencia online profesional.</p>
+            </div>
+            <div className={styles.step}>
+              <div className={styles.stepNumber}>02</div>
+              <h3 className={styles.stepTitle}>Landing pages</h3>
+              <p className={styles.stepText}>
+                Diseño y desarrollo landing pages enfocadas en un objetivo específico (ventas, captación de leads, presentación de producto).
+                Cuido la jerarquía visual, el copy y la experiencia para maximizar conversiones.
+              </p>
+              <br></br>
+              <p>Ideal para: campañas, productos digitales, servicios puntuales o lanzamientos.</p>
+            </div>
+            <div className={styles.step}>
+              <div className={styles.stepNumber}>03</div>
+              <h3 className={styles.stepTitle}>Frontend a medida</h3>
+              <p className={styles.stepText}>
+                Desarrollo interfaces personalizadas con React / Next.js, transformando diseños en experiencias funcionales, rápidas y escalables.
+              </p>
+              <br></br>
+              <p>Ideal para: startups, apps web o proyectos que ya tienen backend pero necesitan frontend sólido.</p>
+            </div>
+            <div className={styles.step}>
+              <div className={styles.stepNumber}>04</div>
+              <h3 className={styles.stepTitle}>Mantenimiento y mejoras</h3>
+              <p className={styles.stepText}>
+                Corrección de bugs, implementación de nuevas secciones, mejoras visuales o actualización de tecnologías.
+              </p>
+              <br></br>
+              <p>Ideal para: proyectos ya en producción que necesitan soporte continuo.</p>
+            </div>
+          </div>
+        </section>
+
+                {/* Skills Section */}
         <section className={styles.skills}>
           <h2 className={styles.sectionTitle}>Tecnologías</h2>
           <div className={styles.skillsGrid}>
@@ -63,41 +108,6 @@ export default function Developer() {
               <h3 className={styles.skillTitle}>Enfoque en UX/UI</h3>
               <p className={styles.skillText}>
                 Aplico buenas prácticas de diseño para crear interfaces claras, accesibles y pensadas para el usuario.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Process Section */}
-        <section className={styles.process}>
-          <h2 className={styles.sectionTitle}>El Proceso</h2>
-          <div className={styles.processSteps}>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>01</div>
-              <h3 className={styles.stepTitle}>Planificación</h3>
-              <p className={styles.stepText}>
-                Analizo los requerimientos y defino la mejor forma de abordar el desarrollo, priorizando claridad, rendimiento y escalabilidad.
-              </p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>02</div>
-              <h3 className={styles.stepTitle}>Desarrollo</h3>
-              <p className={styles.stepText}>
-                Construyo componentes reutilizables con código limpio y mantenible, siguiendo buenas prácticas modernas.
-              </p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>03</div>
-              <h3 className={styles.stepTitle}>Testing y optimización</h3>
-              <p className={styles.stepText}>
-                Verifico compatibilidad, mejoro el rendimiento y cuido los detalles para lograr una experiencia fluida.
-              </p>
-            </div>
-            <div className={styles.step}>
-              <div className={styles.stepNumber}>04</div>
-              <h3 className={styles.stepTitle}>Deploy</h3>
-              <p className={styles.stepText}>
-                Publico el proyecto y aseguro que funcione correctamente en entornos reales, con posibilidad de iterar y mejorar.
               </p>
             </div>
           </div>

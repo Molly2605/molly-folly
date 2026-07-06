@@ -187,11 +187,11 @@ export const portfolioItems = [
             '/images/work/keynova/keynova-preview.png',
 
         heroImage:
-            '/images/work/keynova/keynova-preview.png',
+            '/images/work/keynova/keynova-show-1.png',
 
         gallery: [
-            '/images/work/keynova/keynova-preview.png',
-            '/images/work/keynova/keynova-preview.png',
+            '/images/work/keynova/keynova-show-2.png',
+            '/images/work/keynova/keynova-show-3.png',
             '/images/work/keynova/keynova-show-branding.png',
         ],
 
@@ -213,7 +213,7 @@ export const portfolioItems = [
             'Responsive Design',
         ],
 
-        live: '#',
+        live: 'https://molly2605.github.io/keynova/',
 
         github: 'https://github.com/Molly2605/keynova',
     },

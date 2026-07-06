@@ -29,7 +29,7 @@ export default function Portfolio() {
           </h1>
 
           <p className={styles.subtitle}>
-            Proyectos de UX/UI y desarrollo web
+            Proyectos de diseño y desarrollo web
           </p>
         </section>
 

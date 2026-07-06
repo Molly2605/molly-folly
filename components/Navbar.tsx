@@ -71,7 +71,7 @@ export default function Navbar() {
                   setIsMobileMenuOpen(false);
                 }}
               >
-                Diseño UX/UI
+                Diseño
               </Link>
 
               <Link
