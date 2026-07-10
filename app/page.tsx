@@ -60,7 +60,7 @@ export default function Home() {
               />
             </div>
             <div className={styles.serviceContent}>
-              <h2 className={styles.serviceTitle}>Diseño</h2>
+              <h2 className={styles.serviceTitle}></h2>
               <p className={styles.serviceDescription}>
                 Diseño interfaces digitales con Figma, Adobe Illustrator, Photoshop y CorelDRAW.
                 Me enfoco en crear experiencias que se sientan naturales, claras y visualmente cuidadas,
@@ -84,7 +84,7 @@ export default function Home() {
               />
             </div>
             <div className={styles.serviceContent}>
-              <h2 className={styles.serviceTitle}>Desarrollo Web</h2>
+              <h2 className={styles.serviceTitle}></h2>
               <p className={styles.serviceDescription}>
                 Desarrollo experiencias digitales modernas con React, Next.js y TypeScript.
                 Busco que cada interfaz no solo se vea bien, sino que funcione de forma fluida, clara y eficiente.
