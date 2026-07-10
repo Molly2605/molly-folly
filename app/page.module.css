@@ -163,7 +163,7 @@
   direction: rtl;
 }
 
-.serviceLink:nth-child(even) > * {
+.serviceLink:nth-child(even)>* {
   direction: ltr;
 }
 
@@ -192,7 +192,7 @@
   font-size: 3rem;
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color:#F5E2D4;
+  color: #F5E2D4;
 }
 
 .serviceDescription {
@@ -253,7 +253,7 @@
 
 .portfolioItem {
   position: relative;
-  aspect-ratio: 16/10; 
+  aspect-ratio: 16/10;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -373,6 +373,15 @@
   .hero {
     height: 70vh;
     min-height: 500px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .hero::before {
+    font-size: clamp(12rem, 45vw, 20rem);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    letter-spacing: -0.08em;
   }
 
   .servicesPreview {
