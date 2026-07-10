@@ -83,7 +83,6 @@ export default function Branding() {
               alt="ux-ui work"
               fill
               className={styles.image}
-              style={{ objectFit: 'cover' }}
             />
           </div>
         </section>

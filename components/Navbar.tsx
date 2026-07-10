@@ -12,11 +12,18 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+    const handleResize = () => {
+      if (window.innerWidth > 768) {
+        setIsMobileMenuOpen(false);
+        setIsServicesOpen(false);
+        setIsAboutOpen(false);
+      }
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   return (
@@ -135,6 +142,7 @@ export default function Navbar() {
                 Formación
               </Link>
 
+              {/* click blog
               <Link
                 href="/about/blog"
                 className={styles.dropdownItem}
@@ -144,7 +152,8 @@ export default function Navbar() {
                 }}
               >
                 Blog
-              </Link>
+              </Link>*/}
+
             </div>
           </div>
 
@@ -152,7 +161,11 @@ export default function Navbar() {
           <Link
             href="/portfolio"
             className={styles.menuItem}
-            onClick={() => setIsMobileMenuOpen(false)}
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              setIsServicesOpen(false);
+              setIsAboutOpen(false);
+            }}
           >
             Portfolio
           </Link>
@@ -160,7 +173,11 @@ export default function Navbar() {
           <Link
             href="/contact"
             className={styles.menuItem}
-            onClick={() => setIsMobileMenuOpen(false)}
+            onClick={() => {
+              setIsMobileMenuOpen(false);
+              setIsServicesOpen(false);
+              setIsAboutOpen(false);
+            }}
           >
             Contacto
           </Link>
@@ -170,7 +187,11 @@ export default function Navbar() {
         {/* Hamburger Menu Button */}
         <button
           className={`${styles.hamburger} ${isMobileMenuOpen ? styles.active : ''}`}
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          onClick={() => {
+            setIsMobileMenuOpen(!isMobileMenuOpen);
+            setIsServicesOpen(false);
+            setIsAboutOpen(false);
+          }}
           aria-label="Toggle menu"
         >
           <span></span>

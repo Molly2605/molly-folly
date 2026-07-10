@@ -396,3 +396,82 @@
     font-size: 2rem;
   }
 }
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+  /* SERVICES */
+  .servicesPreview {
+    padding: 0 1.2rem;
+    margin: 3rem auto;
+    gap: 3rem;
+  }
+
+  .serviceLink {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Imagen completa en mobile */
+  .serviceImage {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .serviceImage img {
+    object-fit: contain !important;
+  }
+
+  .serviceContent {
+    padding: 0;
+  }
+
+  .serviceTitle {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .serviceDescription {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 100%;
+  }
+
+
+  /* PORTFOLIO */
+  .portfolioPreview {
+    padding: 0 1.2rem;
+    margin: 4rem auto;
+  }
+
+  .sectionHeader {
+    margin-bottom: 2rem;
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+
+  /* 4 proyectos uno debajo del otro */
+  .portfolioGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .portfolioItem {
+    aspect-ratio: 16 / 10;
+  }
+
+
+  /* CTA */
+  .cta {
+    margin: 4rem 1rem;
+  }
+
+}

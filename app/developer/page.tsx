@@ -82,7 +82,7 @@ export default function Developer() {
           </div>
         </section>
 
-                {/* Skills Section */}
+        {/* Skills Section */}
         <section className={styles.skills}>
           <h2 className={styles.sectionTitle}>Tecnologías</h2>
           <div className={styles.skillsGrid}>
@@ -117,11 +117,10 @@ export default function Developer() {
         <section className={styles.visualBlock}>
           <div className={styles.visualImage}>
             <Image
-              src="/images/work/latitud-sur/latitud-sur-show-4.png"
+              src="/images/work/latitud-sur/latitud-sur-show-2.png"
               alt="Code"
               fill
               className={styles.image}
-              style={{ objectFit: 'cover' }}
             />
           </div>
         </section>
