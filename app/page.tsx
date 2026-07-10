@@ -17,7 +17,7 @@ export default function Home() {
       <section className={styles.hero}>
         <div className={styles.heroImage}>
           <Image
-            src="/images/personal/portada-desarrollo-web.png"
+            src="/images/personal/portada-desarrollo-web-1.png"
             alt="portada-desarrollo"
             fill
             priority
@@ -51,7 +51,7 @@ export default function Home() {
           <Link href="/ux-ui" className={styles.serviceLink}>
             <div className={styles.serviceImage}>
               <Image
-                src="/images/personal/portada-diseño.png"
+                src="/images/personal/portada-diseño-1.png"
                 alt="portada-desarrollo"
                 fill
                 priority
@@ -75,7 +75,7 @@ export default function Home() {
           <Link href="/developer" className={styles.serviceLink}>
             <div className={styles.serviceImage}>
               <Image
-                src="/images/personal/portada-desarrollo-web.png"
+                src="/images/personal/portada-desarrollo-web-1.png"
                 alt="portada-desarrollo"
                 fill
                 priority

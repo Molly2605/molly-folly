@@ -117,7 +117,7 @@ export default function Developer() {
         <section className={styles.visualBlock}>
           <div className={styles.visualImage}>
             <Image
-              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200"
+              src="/images/work/latitud-sur/latitud-sur-show-4.png"
               alt="Code"
               fill
               className={styles.image}

@@ -19,9 +19,12 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Molly Folly | Portfolio Studio",
+  title: "Milagros Lasschar | Portfolio Studio",
   description:
-    "A high-end dev and ux/ui studio specializing in editorial and artistic brand identity",
+    "A high-end dev and design studio specializing in editorial and artistic brand identity",
+    icons: {
+    icon: "/images/personal/favicon.png",
+  },
 };
 
 export default function RootLayout({

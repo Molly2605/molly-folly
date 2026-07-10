@@ -19,10 +19,14 @@ export default function LumyChat() {
 
       initialMessages: ["Hola 👋 soy Lumy", "¿En qué te ayudo?"],
 
-      i18n: {
+            i18n: {
         en: {
           title: "",
           subtitle: "",
+          footer: "",
+          getStarted: "",
+          inputPlaceholder: "",
+          closeButtonTooltip: "",
         },
       },
 

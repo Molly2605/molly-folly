@@ -132,7 +132,7 @@ export default function Navbar() {
                   setIsMobileMenuOpen(false);
                 }}
               >
-                Educación
+                Formación
               </Link>
 
               <Link

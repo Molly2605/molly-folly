@@ -67,9 +67,9 @@ export default function Education() {
 
                 {/* Header */}
                 <section className={styles.header}>
-                    <h1 className={styles.title}>Educación</h1>
+                    <h1 className={styles.title}>Formación</h1>
                     <p className={styles.subtitle}>
-                        Formación y certificaciones que construyen mi perfil profesional
+                        Diplomaturas y Certificaciones que construyen mi perfil profesional
                     </p>
                 </section>
 
