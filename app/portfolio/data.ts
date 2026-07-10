@@ -218,44 +218,4 @@ export const portfolioItems = [
         github: 'https://github.com/Molly2605/keynova',
     },
 
-     {
-        id: 6,
-        slug: 'keynova',
-        title: 'Maev:IA',
-        category: 'Development',
-
-        previewImage:
-            '/images/work/maev-ia/maev-ia-preview.png',
-
-        heroImage:
-            '/images/work/keynova/keynova-show-1.png',
-
-        gallery: [
-            '/images/work/keynova/keynova-show-2.png',
-            '/images/work/keynova/keynova-show-3.png',
-            '/images/work/keynova/keynova-show-branding.png',
-        ],
-
-        description:
-            'Diseñé y desarrollé un sitio web responsive priorizando una experiencia de usuario simple e intuitiva. Organicé la información de forma estratégica e incorporé accesos directos a WhatsApp y un formulario de contacto para facilitar la comunicación con el vendedor, mejorando la accesibilidad a los canales de contacto y favoreciendo la conversión de visitantes en potenciales clientes.',
-
-        role: ['Frontend Developer', 'UX/UI Designer', 'Web Designer'],
-
-        timeline: '2 meses',
-
-        tools: [
-            'Next.js',
-            'TypeScript',
-            'HTML',
-            'JavaScript',
-            'Adobe Illustrator',
-            'Git',
-            'GitHub',
-            'Responsive Design',
-        ],
-
-        live: 'https://molly2605.github.io/keynova/',
-
-        github: 'https://github.com/Molly2605/keynova',
-    },
 ];
