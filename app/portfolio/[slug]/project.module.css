@@ -35,7 +35,7 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 8vw, 6rem);
+  font-size: clamp(2.75rem, 7vw, 5rem);
   font-weight: 800;
   line-height: 1;
   margin-bottom: 2rem;
@@ -56,6 +56,7 @@
   aspect-ratio: 16/9;
   margin-top: 4rem;
   overflow: hidden;
+  border-radius: var(--radius-lg);
 }
 
 .image {
@@ -79,9 +80,15 @@
   margin-bottom: 2rem;
 }
 
-.sidebar p {
+.sidebar p,
+.sidebar ul {
   margin-top: .5rem;
   color: #F5E2D4;
+  list-style: none;
+}
+
+.sidebar li + li {
+  margin-top: 0.35rem;
 }
 
 .content h2,
@@ -127,12 +134,15 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 .galleryItem:last-child {
   aspect-ratio: 4 / 5;
   width: 70%;
   justify-self: center;
+  border-radius: 0;
 }
 
 .cta {
@@ -146,6 +156,7 @@
   text-decoration: none;
   color: #F29FA9;
   transition: .3s;
+  border-radius: var(--radius-sm);
 }
 
 .cta a:hover {

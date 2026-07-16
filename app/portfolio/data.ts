@@ -1,4 +1,22 @@
-export const portfolioItems = [
+export type PortfolioCategory = 'UX/UI' | 'Development';
+
+export interface PortfolioItem {
+    id: number;
+    slug: string;
+    title: string;
+    category: PortfolioCategory | PortfolioCategory[];
+    previewImage: string;
+    heroImage: string;
+    gallery: string[];
+    description: string;
+    role: string[];
+    timeline: string;
+    tools: string[];
+    live?: string;
+    github?: string;
+}
+
+export const portfolioItems: PortfolioItem[] = [
     {
         id: 1,
         slug: 'latitud-sur',
@@ -21,10 +39,10 @@ export const portfolioItems = [
         ],
 
         description:
-            'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo frontend y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
+            'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo de desarrollo web y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
 
         role: [
-            'UX/UI Designer', 'Frontend Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
+            'UX/UI Designer', 'Web Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
         ],
 
         timeline: '2 meses',
@@ -106,9 +124,9 @@ export const portfolioItems = [
         ],
 
         description:
-            'Diseñé y desarrollé mi primer portfolio profesional para presentar mis proyectos, habilidades y experiencia de forma clara y atractiva. Me encargué de la identidad visual, la experiencia de usuario y la implementación frontend, creando una plataforma responsive que fortaleció mi marca personal y mejoró la presentación de mi perfil ante recruiters y clientes.',
+            'Diseñé y desarrollé mi primer portfolio profesional para presentar mis proyectos, habilidades y experiencia de forma clara y atractiva. Me encargué de la identidad visual, la experiencia de usuario y la implementación web, creando una plataforma responsive que fortaleció mi marca personal y mejoró la presentación de mi perfil ante recruiters y clientes.',
 
-        role: ['Frontend Developer', 'UX/UI Designer', 'Brand Designer'],
+        role: ['Web Developer', 'UX/UI Designer', 'Brand Designer'],
 
         timeline: '2 semanas',
 
@@ -150,9 +168,9 @@ export const portfolioItems = [
         ],
 
         description:
-            'Desarrollé una aplicación de e-commerce completamente funcional con autenticación de usuarios, carrito de compras y gestión de productos. El proyecto simuló un flujo real de compra, permitiéndome aplicar buenas prácticas de desarrollo frontend y crear una experiencia de usuario intuitiva, responsive y orientada a la conversión.',
+            'Desarrollé una aplicación de e-commerce completamente funcional con autenticación de usuarios, carrito de compras y gestión de productos. El proyecto simuló un flujo real de compra, permitiéndome aplicar buenas prácticas de desarrollo web y crear una experiencia de usuario intuitiva, responsive y orientada a la conversión.',
 
-        role: ['Frontend Developer', 'UX/UI Designer',],
+        role: ['Web Developer', 'UX/UI Designer',],
 
         timeline: '1 meses',
 
@@ -198,7 +216,7 @@ export const portfolioItems = [
         description:
             'Diseñé y desarrollé un sitio web responsive priorizando una experiencia de usuario simple e intuitiva. Organicé la información de forma estratégica e incorporé accesos directos a WhatsApp y un formulario de contacto para facilitar la comunicación con el vendedor, mejorando la accesibilidad a los canales de contacto y favoreciendo la conversión de visitantes en potenciales clientes.',
 
-        role: ['Frontend Developer', 'UX/UI Designer', 'Web Designer'],
+        role: ['Web Developer', 'UX/UI Designer', 'Web Designer'],
 
         timeline: '2 meses',
 

@@ -19,7 +19,7 @@
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(3rem, 8vw, 4.5rem);
+  font-size: clamp(2.75rem, 7vw, 4rem);
   font-weight: 800;
   margin-bottom: 1.5rem;
   color: #F5E2D4;
@@ -40,6 +40,8 @@
 
 /* Card */
 .post {
+  overflow: hidden;
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -51,9 +53,11 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
+  border-radius: var(--radius-sm);
 }
 
 .image {
+  object-fit: cover;
   transition: transform 0.6s ease;
 }
 
@@ -66,7 +70,23 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  padding: 0 0.25rem;
 }
+
+.tag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tagFormación { color: #0d4f35; background: #9ce0be; }
+.tagEventos { color: #40256f; background: #ccb5ff; }
+.tagTrabajos { color: #6e4800; background: #ffe18a; }
 
 .postTitle {
   font-family: var(--font-serif);

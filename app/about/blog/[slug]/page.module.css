@@ -1,0 +1,77 @@
+.postPage {
+  width: min(100% - 3rem, 800px);
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 10rem 0 5rem;
+}
+
+.backLink {
+  display: inline-flex;
+  margin-bottom: 2.5rem;
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
+.tag {
+  display: inline-flex;
+  width: fit-content;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tagFormación { color: #0d4f35; background: #9ce0be; }
+.tagEventos { color: #40256f; background: #ccb5ff; }
+.tagTrabajos { color: #6e4800; background: #ffe18a; }
+
+.postPage h1 {
+  margin-bottom: 2rem;
+  color: var(--color-text);
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  letter-spacing: -0.04em;
+}
+
+.postPage p {
+  color: var(--color-muted);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.linkedinButton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-background);
+  background: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.linkedinButton:hover {
+  background: var(--color-text);
+  transform: translateY(-2px);
+}

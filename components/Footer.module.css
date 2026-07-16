@@ -31,6 +31,11 @@
   color: #F5E2D4;
 }
 
+.surname {
+  color: #F29FA9;
+  font-style: italic;
+}
+
 .description {
   font-size: 0.9rem;
   line-height: 1.6;

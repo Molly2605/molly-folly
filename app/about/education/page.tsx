@@ -32,7 +32,7 @@ const certificates = [
     },
     {
         id: 4,
-        title: 'Desarrollo Frontend',
+        title: 'Desarrollo Web',
         institution: 'ADA IT WOMEN',
         year: '2024-2025',
         image: '/images/certificates/adaitw-certificate-frontend.jpg',
@@ -83,7 +83,7 @@ export default function Education() {
                                     alt={cert.title}
                                     fill
                                     className={styles.image}
-                                    style={{ objectFit: 'cover' }}
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1100px) 50vw, 33vw"
                                 />
                             </div>
 

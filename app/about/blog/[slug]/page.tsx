@@ -1,69 +1,30 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { blogPosts, getBlogCategory, getLinkedInUrl } from '../data';
+import styles from './page.module.css';
 
-/* Tipado */
-type Post = {
-  title: string;
-  content: string;
-};
+export function generateStaticParams() {
+  return blogPosts.map(({ slug }) => ({ slug }));
+}
 
-/* Data */
-const posts: Record<string, Post> = {
-  'diseno-a-frontend': {
-    title: 'De diseño a frontend',
-    content: `
-Empecé en el diseño sin imaginar que terminaría programando.
-Con el tiempo descubrí que el frontend es otra forma de diseñar,
-pero con lógica y estructura.
-    `,
-  },
-  'proceso-ux-ui': {
-    title: 'Mi proceso UX/UI',
-    content: `
-Siempre empiezo entendiendo el problema antes de pensar en la interfaz.
-El diseño no es lo primero, es una consecuencia.
-    `,
-  },
-};
+export default function PostPage({ params }: { params: { slug: string } }) {
+  const post = blogPosts.find((item) => item.slug === params.slug);
+  if (!post) notFound();
 
-/* Página dinámica */
-export default function PostPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const post = posts[params.slug];
-
-  if (!post) {
-    return notFound();
-  }
+  const category = getBlogCategory(post);
 
   return (
-    <div
-      style={{
-        padding: '120px 2rem',
-        maxWidth: '800px',
-        margin: '0 auto',
-      }}
-    >
-      <h1
-        style={{
-          fontSize: '3rem',
-          marginBottom: '2rem',
-        }}
-      >
-        {post.title}
-      </h1>
-
-      <p
-        style={{
-          fontSize: '1.1rem',
-          lineHeight: '1.8',
-          color: '#404040',
-          whiteSpace: 'pre-line',
-        }}
-      >
-        {post.content}
-      </p>
-    </div>
+    <article className={styles.postPage}>
+      <Link href="/about/blog" className={styles.backLink}>← Volver al blog</Link>
+      <div className={styles.meta}>
+        <span className={`${styles.tag} ${styles[`tag${category}`]}`}>{category}</span>
+        <span>{post.date}</span>
+      </div>
+      <h1>{post.title}</h1>
+      {post.content.split('\n\n').map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+      <a className={styles.linkedinButton} href={getLinkedInUrl(post)} target="_blank" rel="noopener noreferrer">
+        Ver en LinkedIn <span aria-hidden="true">↗</span>
+      </a>
+    </article>
   );
 }

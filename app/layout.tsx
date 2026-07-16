@@ -19,11 +19,21 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Milagros Lasschar | Portfolio Studio",
+  metadataBase: new URL("https://mollyfolly.com"),
+  title: {
+    default: "Milagros Belén Lasschar | Desarrolladora web y UX/UI Designer",
+    template: "%s | Milagros Belén Lasschar",
+  },
   description:
-    "A high-end dev and design studio specializing in editorial and artistic brand identity",
-    icons: {
+    "Portfolio de Milagros Belén Lasschar, Desarrolladora web y UX/UI Designer. Interfaces accesibles, rápidas y con intención.",
+  icons: {
     icon: "/images/personal/favicon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    title: "Milagros Belén Lasschar | Desarrolladora web y UX/UI Designer",
+    description: "Interfaces accesibles, rápidas y con intención.",
   },
 };
 
@@ -33,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
         <Navbar />
 

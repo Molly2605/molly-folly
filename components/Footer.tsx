@@ -7,7 +7,7 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={styles.section}>
-            <h3 className={styles.title}>Milagros Lasschar</h3>
+            <h3 className={styles.title}>Milagros Belén <span className={styles.surname}>Lasschar.</span></h3>
             <p className={styles.description}>
               Interfaces claras, funcionales y con intención.
             </p>
@@ -20,6 +20,7 @@ export default function Footer() {
               <Link href="/ux-ui">Diseño</Link>
               <Link href="/developer">Desarrollo web</Link>
               <Link href="/portfolio">Portfolio</Link>
+              <Link href="/about/blog">Blog</Link>
               <Link href="/contact">Contacto</Link>
             </nav>
           </div>

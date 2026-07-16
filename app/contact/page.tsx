@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, FormEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import styles from './page.module.css';
 
 export default function Contact() {
@@ -17,8 +17,14 @@ export default function Contact() {
     'idle' | 'success' | 'error'
   >('idle');
 
+  useEffect(() => {
+    if (submitStatus !== 'success') return;
+    const timeout = window.setTimeout(() => setSubmitStatus('idle'), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [submitStatus]);
+
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setFormData({
       ...formData,
@@ -54,9 +60,6 @@ export default function Contact() {
         message: '',
       });
 
-      setTimeout(() => {
-        setSubmitStatus('idle');
-      }, 5000);
     } catch (error) {
       console.error(error);
       setSubmitStatus('error');
@@ -116,7 +119,7 @@ export default function Contact() {
           </div>
 
           <div className={styles.formContainer}>
-            <form className={styles.form} onSubmit={handleSubmit}>
+            <form className={styles.form} onSubmit={handleSubmit} aria-describedby="form-status">
               <div className={styles.formGroup}>
                 <label htmlFor="name" className={styles.label}>
                   Nombre
@@ -130,6 +133,7 @@ export default function Contact() {
                   onChange={handleChange}
                   className={styles.input}
                   required
+                  autoComplete="name"
                 />
               </div>
 
@@ -146,6 +150,7 @@ export default function Contact() {
                   onChange={handleChange}
                   className={styles.input}
                   required
+                  autoComplete="email"
                 />
               </div>
 
@@ -161,6 +166,7 @@ export default function Contact() {
                   value={formData.company}
                   onChange={handleChange}
                   className={styles.input}
+                  autoComplete="organization"
                 />
               </div>
 
@@ -177,6 +183,7 @@ export default function Contact() {
                   className={styles.textarea}
                   rows={6}
                   required
+                  minLength={20}
                 />
               </div>
 
@@ -189,14 +196,14 @@ export default function Contact() {
               </button>
 
               {submitStatus === 'success' && (
-                <div className={styles.successMessage}>
+                <div id="form-status" className={styles.successMessage} role="status">
                   ¡Gracias! Tu mensaje fue enviado correctamente. Me pondré en
                   contacto con vos lo antes posible.
                 </div>
               )}
 
               {submitStatus === 'error' && (
-                <div className={styles.errorMessage}>
+                <div id="form-status" className={styles.errorMessage} role="alert">
                   Ocurrió un error al enviar el mensaje. Intentá nuevamente o
                   escribime directamente a{' '}
                   <strong>mililasschar@gmail.com</strong>.

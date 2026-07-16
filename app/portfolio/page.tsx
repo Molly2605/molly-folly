@@ -7,15 +7,15 @@ import styles from './page.module.css';
 import { portfolioItems } from './data';
 
 export default function Portfolio() {
-  const [filter, setFilter] = useState<string>('All');
+  const [filter, setFilter] = useState<'All' | 'UX/UI' | 'Development'>('All');
 
-  const categories = ['All', 'UX/UI', 'Development'];
+  const categories = ['All', 'UX/UI', 'Development'] as const;
 
   const filteredItems =
     filter === 'All'
       ? portfolioItems
       : portfolioItems.filter((item) =>
-        item.category.includes(filter)
+        (Array.isArray(item.category) ? item.category : [item.category]).includes(filter)
       );
 
   return (
@@ -43,6 +43,7 @@ export default function Portfolio() {
                   : ''
                 }`}
               onClick={() => setFilter(category)}
+              aria-pressed={filter === category}
             >
               {category}
             </button>
@@ -63,9 +64,7 @@ export default function Portfolio() {
                   alt={item.title}
                   fill
                   className={styles.image}
-                  style={{
-                    objectFit: 'contain',
-                  }}
+                  sizes="(max-width: 768px) 100vw, (max-width: 968px) 50vw, 33vw"
                 />
 
                 <div className={styles.overlay}>
