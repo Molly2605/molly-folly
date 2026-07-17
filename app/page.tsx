@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { href: '/ux-ui', image: '/images/personal/portada-diseño-1.png', title: 'Diseño UX/UI', description: 'Diseño interfaces claras y cuidadas que unen estética, accesibilidad y objetivos de negocio.' },
-  { href: '/developer', image: '/images/personal/portada-desarrollo-web-1.png', title: 'Desarrollo web', description: 'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.' },
+  { href: '/ux-ui', image: '/images/personal/portada-diseño-ux.png', title: 'Diseño UX/UI', description: 'Diseño interfaces claras y cuidadas que unen estética, accesibilidad y objetivos de negocio.' },
+  { href: '/developer', image: '/images/personal/portada-programacion-front.png', title: 'Desarrollo web', description: 'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.' },
 ];
 
 const projects = [
@@ -74,7 +74,7 @@ export default function Home() {
 
       <section className={styles.blogPreview} aria-labelledby="blog-title">
         <div className={styles.sectionHeader}>
-          <div><p className={styles.eyebrow}>Blog</p><h2 id="blog-title" className={styles.sectionTitle}>Ideas en proceso</h2></div>
+          <div><p className={styles.eyebrow}>Blog</p><h2 id="blog-title" className={styles.sectionTitle}>Eventos, formación y más</h2></div>
           <Link href="/about/blog" className={styles.viewAll}>Ver blog <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.blogGrid}>
@@ -82,7 +82,7 @@ export default function Home() {
             const category = getBlogCategory(post);
             return (
             <Link key={post.slug} href={`/about/blog/${post.slug}`} className={styles.blogPost}>
-              <span className={`${styles.blogTag} ${styles[`blogTag${category}`]}`}>{category}</span>
+              <span className={styles.blogTag} data-category={category}>{category}</span>
               <p className={styles.blogDate}>{post.date}</p><h3>{post.title}</h3><p>{post.excerpt}</p><span>Leer artículo <span aria-hidden="true">→</span></span>
             </Link>
             );

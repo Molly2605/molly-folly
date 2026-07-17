@@ -3,7 +3,7 @@ import ServicePage, { type ServicePageContent } from '@/components/ServicePage';
 const content: ServicePageContent = {
   title: 'Desarrollo web',
   subtitle: 'Experiencias de desarrollo web modernas, accesibles y rápidas con React, Next.js y TypeScript.',
-  heroImage: '/images/personal/portada-desarrollo-web-1.png',
+  heroImage: '/images/personal/portada-programacion-front.png',
   introduction: 'Transformo ideas y diseños en productos digitales claros, funcionales y mantenibles. Cuido el rendimiento, la accesibilidad y los detalles que hacen que una interfaz se sienta sólida.',
   services: [
     { title: 'Sitios web', description: 'Sitios responsivos y optimizados para marcas, emprendimientos y portfolios.', note: 'Ideal para una presencia online profesional.' },

@@ -311,9 +311,9 @@
   text-transform: uppercase;
 }
 
-.blogTagFormación { color: #0d4f35; background: #9ce0be; }
-.blogTagEventos { color: #40256f; background: #ccb5ff; }
-.blogTagTrabajos { color: #6e4800; background: #ffe18a; }
+.blogTag[data-category='Formación'] { color: #053a25 !important; background: #9ce0be; }
+.blogTag[data-category='Eventos'] { color: #2b0c5d !important; background: #ccb5ff; }
+.blogTag[data-category='Trabajos'] { color: #513400 !important; background: #ffe18a; }
 
 .blogPost h3 {
   margin: 1.25rem 0 0.75rem;

@@ -3,7 +3,7 @@ import ServicePage, { type ServicePageContent } from '@/components/ServicePage';
 const content: ServicePageContent = {
   title: 'Diseño UX/UI',
   subtitle: 'Interfaces digitales claras, intuitivas y centradas en las personas.',
-  heroImage: '/images/personal/portada-diseño-1.png',
+  heroImage: '/images/personal/portada-diseño-ux.png',
   introduction: 'El diseño no es solo cómo se ve: es cómo funciona y cómo se siente. Creo sistemas visuales e interfaces con propósito, accesibles y fáciles de usar.',
   services: [
     { title: 'Branding y rebranding', description: 'Identidades coherentes y memorables, preparadas para crecer con cada marca.' },
