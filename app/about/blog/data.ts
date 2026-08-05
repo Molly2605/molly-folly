@@ -12,14 +12,19 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
 
-    {
+  {
     slug: 'certificado-google-ux-design',
-    title: 'Evento: OpenAI Build Week',
-    excerpt: 'Una jornada para conocer las últimas novedades de OpenAI, compartir con la comunidad tecnológica y seguir aprendiendo sobre inteligencia artificial.',
-    content: ``,
+    title: 'Certificación: Google UX Design Foundations',
+    excerpt: 'Completé la certificación Foundations of User Experience (UX) Design de Google, fortaleciendo mis conocimientos en investigación de usuarios, design thinking y diseño centrado en las personas.',
+    content: `
+      Finalicé la certificación Foundations of User Experience (UX) Design de Google, donde profundicé en los fundamentos del diseño de experiencia de usuario y el proceso de diseño centrado en el usuario.
+  
+      Durante el curso reforcé conceptos como investigación de usuarios, empatía, design thinking, accesibilidad, wireframes, prototipos y el proceso de diseño para crear productos digitales útiles, intuitivos e inclusivos.
+
+      Esta certificación representa un nuevo paso en mi crecimiento profesional como UX/UI Designer y reafirma mi compromiso con el aprendizaje continuo y la creación de experiencias digitales que aporten valor a las personas.`,
     image: '/images/certificates/google-ux-design-formation.png',
     date: '2026',
-    linkedinUrl: 'https://www.coursera.org/account/accomplishments/verify/AD842XKDU2FL?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
+    linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7490844791149355008/',
   },
 
   {
