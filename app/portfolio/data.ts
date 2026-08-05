@@ -17,56 +17,50 @@ export interface PortfolioItem {
 }
 
 export const portfolioItems: PortfolioItem[] = [
-    {
-        id: 1,
-        slug: 'latitud-sur',
-        title: 'Latitud Sur',
-        category: ['UX/UI', 'Development'],
 
-        // Imagen de la grilla
+ {
+        id: 5,
+        slug: 'keynova',
+        title: 'KEYNOVA',
+        category: 'Development',
+
         previewImage:
-            '/images/work/latitud-sur/latitud-sur-preview.png',
+            '/images/work/keynova/keynova-preview.png',
 
-        // Imagen grande de la portada
         heroImage:
-            '/images/work/latitud-sur/latitud-sur-show-1.png',
+            '/images/work/keynova/keynova-show1.png',
 
-        // Galería
         gallery: [
-            '/images/work/latitud-sur/latitud-sur-show-2.png',
-            '/images/work/latitud-sur/latitud-sur-show-3.png',
-            '/images/work/latitud-sur/latitud-sur-show-branding.png',
+            '/images/work/keynova/keynova-show2.png',
+            '/images/work/keynova/keynova-show3.png',
+            '/images/work/keynova/keynova-showbranding.png',
         ],
 
         description:
-            'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo de desarrollo web y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
+            'Diseñé y desarrollé un sitio web responsive priorizando una experiencia de usuario simple e intuitiva. Organicé la información de forma estratégica e incorporé accesos directos a WhatsApp y un formulario de contacto para facilitar la comunicación con el vendedor, mejorando la accesibilidad a los canales de contacto y favoreciendo la conversión de visitantes en potenciales clientes.',
 
-        role: [
-            'UX/UI Designer', 'Web Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
-        ],
+        role: ['Web Developer', 'UX/UI Designer', 'Web Designer'],
 
         timeline: '2 meses',
 
         tools: [
-            'Figma',
-            'Illustrator',
-            'Photoshop',
-            'FigJam',
-            'Salesforce CRM',
-            'Lightning Experience',
-            'Salesforce Flows',
-            'Custom Objects',
-            'HTML',
-            'CSS',
-            'JavaScript',
-            'Trello',
-            'Scrum',
-            'Google Workspace',
+            'Next.js',
+            'React',
+            'TypeScript',
+            'Tailwind CSS 4 + PostCSS',
+            'Framer Motion',
+            'Lucide React',
+            'Next/Image y Next/Link',
+            'Corel Draw',
+            'Git',
+            'GitHub',
+            'Responsive Design',
+            'Netlify',
         ],
 
-        live: 'https://molly2605.github.io/Latitud-Sur/',
+        live: 'https://keynova-biometricas.netlify.app/',
 
-        github: 'https://github.com/Molly2605/Latitud-Sur',
+        github: 'https://github.com/Molly2605/keynova',
     },
 
     {
@@ -149,6 +143,58 @@ export const portfolioItems: PortfolioItem[] = [
         github: 'https://github.com/Molly2605/demo-portfolio',
     },
 
+  {
+        id: 1,
+        slug: 'latitud-sur',
+        title: 'Latitud Sur',
+        category: ['UX/UI', 'Development'],
+
+        // Imagen de la grilla
+        previewImage:
+            '/images/work/latitud-sur/latitud-sur-preview.png',
+
+        // Imagen grande de la portada
+        heroImage:
+            '/images/work/latitud-sur/latitud-sur-show-1.png',
+
+        // Galería
+        gallery: [
+            '/images/work/latitud-sur/latitud-sur-show-2.png',
+            '/images/work/latitud-sur/latitud-sur-show-3.png',
+            '/images/work/latitud-sur/latitud-sur-show-branding.png',
+        ],
+
+        description:
+            'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo de desarrollo web y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
+
+        role: [
+            'UX/UI Designer', 'Web Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
+        ],
+
+        timeline: '2 meses',
+
+        tools: [
+            'Figma',
+            'Illustrator',
+            'Photoshop',
+            'FigJam',
+            'Salesforce CRM',
+            'Lightning Experience',
+            'Salesforce Flows',
+            'Custom Objects',
+            'HTML',
+            'CSS',
+            'JavaScript',
+            'Trello',
+            'Scrum',
+            'Google Workspace',
+        ],
+
+        live: 'https://molly2605.github.io/Latitud-Sur/',
+
+        github: 'https://github.com/Molly2605/Latitud-Sur',
+    },
+
     {
         id: 4,
         slug: 'e-commerce',
@@ -195,45 +241,50 @@ export const portfolioItems: PortfolioItem[] = [
         github: 'https://github.com/Molly2605/e-commerce-ada',
     },
 
-    {
-        id: 5,
-        slug: 'keynova',
-        title: 'KEYNOVA',
+        {
+        id: 6,
+        slug: 'e-commerce',
+        title: 'E-COMMERCE',
         category: 'Development',
 
         previewImage:
-            '/images/work/keynova/keynova-preview.png',
+            '/images/work/e-shop/shop-img.png',
 
         heroImage:
-            '/images/work/keynova/keynova-show-1.png',
+            '/images/work/e-shop/shop-preview-1.png',
 
         gallery: [
-            '/images/work/keynova/keynova-show-2.png',
-            '/images/work/keynova/keynova-show-3.png',
-            '/images/work/keynova/keynova-show-branding.png',
+            '/images/work/e-shop/shop-preview-2.png',
+            '/images/work/e-shop/shop-img.png',
+            '/images/work/e-shop/shop-show-branding.png',
         ],
 
         description:
-            'Diseñé y desarrollé un sitio web responsive priorizando una experiencia de usuario simple e intuitiva. Organicé la información de forma estratégica e incorporé accesos directos a WhatsApp y un formulario de contacto para facilitar la comunicación con el vendedor, mejorando la accesibilidad a los canales de contacto y favoreciendo la conversión de visitantes en potenciales clientes.',
+            'Desarrollé una aplicación de e-commerce completamente funcional con autenticación de usuarios, carrito de compras y gestión de productos. El proyecto simuló un flujo real de compra, permitiéndome aplicar buenas prácticas de desarrollo web y crear una experiencia de usuario intuitiva, responsive y orientada a la conversión.',
 
-        role: ['Web Developer', 'UX/UI Designer', 'Web Designer'],
+        role: ['Web Developer', 'UX/UI Designer',],
 
-        timeline: '2 meses',
+        timeline: '1 meses',
 
         tools: [
+            'React',
+            'React Hooks',
+            'Chakra UI',
+            'Firebase',
+            'Firestore',
+            'Firebase Authentication',
             'Next.js',
-            'TypeScript',
-            'HTML',
             'JavaScript',
-            'Adobe Illustrator',
-            'Git',
+            'Tailwind CSS',
+            'React Router DOM',
+            'Context API',
             'GitHub',
             'Responsive Design',
         ],
 
-        live: 'https://molly2605.github.io/keynova/',
+        live: 'https://e-commerce-molly.netlify.app/',
 
-        github: 'https://github.com/Molly2605/keynova',
+        github: 'https://github.com/Molly2605/e-commerce-ada',
     },
 
 ];

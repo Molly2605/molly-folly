@@ -12,6 +12,16 @@ export type BlogPost = {
 
 export const blogPosts: BlogPost[] = [
 
+    {
+    slug: 'certificado-google-ux-design',
+    title: 'Evento: OpenAI Build Week',
+    excerpt: 'Una jornada para conocer las últimas novedades de OpenAI, compartir con la comunidad tecnológica y seguir aprendiendo sobre inteligencia artificial.',
+    content: ``,
+    image: '/images/certificates/google-ux-design-formation.png',
+    date: '2026',
+    linkedinUrl: 'https://www.coursera.org/account/accomplishments/verify/AD842XKDU2FL?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=course',
+  },
+
   {
     slug: 'encuentro-openai-agentes-ia-umet',
     title: 'Evento: OpenAI Build Week',
@@ -219,6 +229,7 @@ export const blogPosts: BlogPost[] = [
 ];
 
 const categoryBySlug: Record<string, BlogCategory> = {
+  'certificado-google-ux-design': 'Formación',
   'encuentro-openai-agentes-ia-umet': 'Eventos',
   'bootcamp-ai-hero-jump-ia': 'Formación',
   'laburatorio-fundacion-banco-nacion-ia-ux-ui': 'Eventos',
