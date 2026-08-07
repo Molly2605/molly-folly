@@ -14,11 +14,12 @@ export interface PortfolioItem {
     tools: string[];
     live?: string;
     github?: string;
+    lastGalleryImageIsBranding?: boolean;
 }
 
 export const portfolioItems: PortfolioItem[] = [
 
- {
+    {
         id: 5,
         slug: 'keynova',
         title: 'KEYNOVA',
@@ -76,7 +77,7 @@ export const portfolioItems: PortfolioItem[] = [
             '/images/work/ikigai/ikigai-show-1.png',
 
         gallery: [
-            
+
             '/images/work/ikigai/ikigai-show-2.png',
             '/images/work/ikigai/ikigai-show-branding.png',
         ],
@@ -143,7 +144,7 @@ export const portfolioItems: PortfolioItem[] = [
         github: 'https://github.com/Molly2605/demo-portfolio',
     },
 
-  {
+    {
         id: 1,
         slug: 'latitud-sur',
         title: 'Latitud Sur',
@@ -241,50 +242,62 @@ export const portfolioItems: PortfolioItem[] = [
         github: 'https://github.com/Molly2605/e-commerce-ada',
     },
 
-        {
+    {
         id: 6,
-        slug: 'e-commerce',
-        title: 'E-COMMERCE',
-        category: 'Development',
+        slug: 'ia-maev',
+        title: 'IA:Maev',
+        category: 'UX/UI',
 
         previewImage:
-            '/images/work/e-shop/shop-img.png',
+            '/images/work/maev-ia/maev-ia-preview.png',
 
         heroImage:
-            '/images/work/e-shop/shop-preview-1.png',
+            '/images/work/maev-ia/maev-show-1.png',
 
         gallery: [
-            '/images/work/e-shop/shop-preview-2.png',
-            '/images/work/e-shop/shop-img.png',
-            '/images/work/e-shop/shop-show-branding.png',
+            '/images/work/maev-ia/maev-show-2.png',
+            '/images/work/maev-ia/maev-show-3.png',
         ],
+
+        lastGalleryImageIsBranding: false,
 
         description:
-            'Desarrollé una aplicación de e-commerce completamente funcional con autenticación de usuarios, carrito de compras y gestión de productos. El proyecto simuló un flujo real de compra, permitiéndome aplicar buenas prácticas de desarrollo web y crear una experiencia de usuario intuitiva, responsive y orientada a la conversión.',
+            'IA:MÆV es un caso de estudio de UX/UI enfocado en el diseño de una aplicación móvil impulsada por inteligencia artificial para ayudar a los usuarios a elegir outfits personalizados según su estilo, ocasión y clima. El proyecto abarcó todo el proceso de diseño centrado en el usuario, desde la investigación y definición del problema hasta el prototipado, validación con usuarios y creación de un Design System.',
 
-        role: ['Web Developer', 'UX/UI Designer',],
 
-        timeline: '1 meses',
-
-        tools: [
-            'React',
-            'React Hooks',
-            'Chakra UI',
-            'Firebase',
-            'Firestore',
-            'Firebase Authentication',
-            'Next.js',
-            'JavaScript',
-            'Tailwind CSS',
-            'React Router DOM',
-            'Context API',
-            'GitHub',
-            'Responsive Design',
+        role: [
+            'UX Research',
+            'UX Designer',
+            'UI Designer',
+            'Product Designer',
         ],
 
-        live: 'https://e-commerce-molly.netlify.app/',
+        timeline: '2 meses',
 
-        github: 'https://github.com/Molly2605/e-commerce-ada',
+        tools: [
+            'Figma',
+            'FigJam',
+            'Design Thinking',
+            'Desk Research',
+            'Benchmarking',
+            'User Interviews',
+            'User Personas',
+            'Empathy Maps',
+            'Point of View (POV)',
+            'Information Architecture',
+            'Card Sorting',
+            'Optimal Workshop',
+            'User Flows',
+            'Wireframing',
+            'Interactive Prototyping',
+            'Usability Testing',
+            'Heuristic Evaluation',
+            'Atomic Design',
+            'Design System',
+            'UI Kit',
+        ],
+
+        live: 'https://www.behance.net/gallery/219542301/Asistente-de-moda-IAMAEV/',
     },
 
 ];

@@ -53,7 +53,10 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           <h2>Galería</h2>
           <div className={styles.gallery}>
             {project.gallery.map((image, index) => (
-              <div key={image} className={styles.galleryItem}>
+              <div
+                key={`${image}-${index}`}
+                className={`${styles.galleryItem} ${index === project.gallery.length - 1 && project.lastGalleryImageIsBranding !== false ? styles.brandingImage : ''}`}
+              >
                 <Image src={image} alt={`${project.title}: detalle ${index + 1}`} fill sizes="(max-width: 1200px) 100vw, 1200px" className={styles.image} />
               </div>
             ))}
