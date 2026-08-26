@@ -34,8 +34,8 @@ export default function Home() {
           <h1 id="hero-title" className={styles.heroTitle}>Milagros Belén <span className={styles.italic}>Lasschar.</span></h1>
           <p className={styles.heroSubtitle}>Construyo experiencias digitales accesibles, rápidas y con intención.</p>
           <div className={styles.cvButtons}>
-            <a href="/cv/cv-developer-milagros-lasschar-ats.pdf" className={styles.cvButton} download>Descargar CV dev</a>
-            <a href="/cv/cv-graphic-design-milagros-lasschar-ats.pdf" className={styles.cvButton} download>Descargar CV diseño</a>
+            <a href="/cv/cv-frontend-milagros-lasschar-ats.pdf" className={styles.cvButton} download>Descargar CV dev</a>
+            <a href="/cv/cv-ux-design-milagros-lasschar-ats.pdf" className={styles.cvButton} download>Descargar CV diseño</a>
           </div>
           <Link href="/portfolio" className={`${styles.primaryButton} ${styles.projectButton}`}>Ver proyectos</Link>
         </div>

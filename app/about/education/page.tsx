@@ -7,7 +7,7 @@ const certificates = [
     title: 'Foundations of User Experience (UX) Design',
     institution: 'GOOGLE | COURSERA',
     year: '2026',
-    image: '/images/certificates/google-ux-design.png',
+    image: '/images/certificates/google-ux-design-formation.png',
   },
   {
     id: 8,
