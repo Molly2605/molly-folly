@@ -47,7 +47,7 @@ export default function HomeReveal({ children, images }: HomeRevealProps) {
         <div className={`${styles.curtain} ${styles.curtainLeft}`} />
         <div className={`${styles.curtain} ${styles.curtainRight}`} />
         <div className={styles.loaderContent} role="status" aria-live="polite">
-          <p className={styles.name}>Milagros Belén <span>Lasschar.</span></p>
+          <p className={styles.name}><span className={styles.nameFirst}>Milagros Belén</span> <span className={styles.nameLast}>Lasschar.</span></p>
           <div className={styles.throbber} aria-label="Cargando inicio">
             <span />
             <span />

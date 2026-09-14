@@ -73,6 +73,7 @@ export default function Contact() {
       <div className={styles.container}>
         {/* Header */}
         <section className={styles.header}>
+          <p className={styles.eyebrow}>Trabajemos juntas/os</p>
           <h1 className={styles.title}>Contacto</h1>
 
           <p className={styles.subtitle}>

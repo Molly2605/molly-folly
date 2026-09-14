@@ -44,7 +44,7 @@ export default function Navbar() {
       <div className={styles.container}>
         <Link href="/" className={styles.logo} aria-label="Ir al inicio" onClick={closeAll}>
           <Image
-            src="/images/personal/mollyfolly-logo-ver2.png"
+            src="/images/personal/mollyfolly-logo-ver-pink.png"
             alt="Milagros Belén Lasschar"
             width={64}
             height={64}

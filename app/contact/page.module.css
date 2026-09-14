@@ -1,10 +1,18 @@
 .contact {
-  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+  padding-top: 6.5rem;
   min-height: 100vh;
-  background: #4B1523;
+  background:
+    radial-gradient(circle at 92% 35%, rgba(131, 153, 88, .18), transparent 27rem),
+    #0A3323;
 }
 
+.contact::before { position: absolute; right: 8%; bottom: 8%; width: 18rem; aspect-ratio: 1; border: 3px solid rgba(247, 244, 213, .12); border-radius: 50%; content: ''; }
+
 .container {
+  position: relative;
+  z-index: 1;
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 2rem;
@@ -12,26 +20,27 @@
 
 /* Header */
 .header {
-  text-align: center;
-  padding: 4rem 0 6rem;
-  animation: fadeIn 0.8s ease-out;
+  max-width: 780px;
+  padding: clamp(4rem, 9vw, 8rem) 0 clamp(3.5rem, 7vw, 6rem);
+  animation: reveal 700ms cubic-bezier(.2, .8, .2, 1) both;
 }
+
+.eyebrow { margin-bottom: 1rem; color: #D3968C; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 
 .title {
   font-family: var(--font-serif);
-  font-size: clamp(2.75rem, 7vw, 4.25rem);
+  font-size: clamp(3.75rem, 9vw, 7rem);
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
   letter-spacing: -0.02em;
 }
 
 .subtitle {
   font-size: 1.25rem;
-  color: #F29FA9;
+  color: #D3968C;
   font-weight: 300;
   max-width: 600px;
-  margin: 0 auto;
   line-height: 1.6;
 }
 
@@ -39,8 +48,8 @@
 .content {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: 6rem;
-  margin-bottom: 6rem;
+  gap: clamp(3rem, 8vw, 8rem);
+  margin-bottom: 8rem;
   align-items: start;
 }
 
@@ -57,16 +66,16 @@
 
 .infoTitle {
   font-family: var(--font-serif);
-  font-size: 2rem;
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: #F29FA9;
+  color: #D3968C;
 }
 
 .infoText {
   font-size: 1.05rem;
   line-height: 1.8;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .infoSubtitle {
@@ -75,12 +84,12 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .infoLink {
   font-size: 1.05rem;
-  color: #F29FA9;
+  color: #D3968C;
   text-decoration: none;
   transition: opacity 0.3s ease;
 }
@@ -92,6 +101,10 @@
 /* Form */
 .formContainer {
   animation: slideUp 0.8s ease-out;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: rgba(16, 86, 102, .38);
 }
 
 .form {
@@ -109,18 +122,18 @@
 .label {
   font-size: 0.9rem;
   font-weight: 400;
-  color: #F5E2D4;
+  color: #F7F4D5;
   letter-spacing: 0.02em;
 }
 
 .input,
 .textarea {
   padding: 1rem;
-  border: 1px solid rgba(242, 159, 169, 0.3);
-  background: rgba(75, 21, 35, 0.5);
+  border: 1px solid rgba(211, 150, 140, 0.3);
+  background: rgba(10, 51, 35, 0.75);
   font-size: 1rem;
   font-family: inherit;
-  color: #F5E2D4;
+  color: #F7F4D5;
   transition: all 0.3s ease;
   resize: vertical;
   border-radius: var(--radius-sm);
@@ -129,8 +142,8 @@
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #F29FA9;
-  background: rgba(75, 21, 35, 0.8);
+  border-color: #D3968C;
+  background: rgba(10, 51, 35, 0.8);
 }
 
 .textarea {
@@ -140,9 +153,9 @@
 
 .submitButton {
   padding: 1rem 2.5rem;
-  background: #F29FA9;
-  color: #4B1523;
-  border: 1.5px solid #F29FA9;
+  background: #D3968C;
+  color: #0A3323;
+  border: 1.5px solid #D3968C;
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -151,12 +164,12 @@
   font-family: inherit;
   align-self: flex-start;
   font-weight: 500;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
 }
 
 .submitButton:hover:not(:disabled) {
   background: transparent;
-  color: #F29FA9;
+  color: #D3968C;
 }
 
 .submitButton:disabled {
@@ -173,15 +186,15 @@
 }
 
 .successMessage {
-  background: #F29FA9;
-  color: #4B1523;
-  border: 1px solid rgba(242, 159, 169, 0.3);
+  background: #D3968C;
+  color: #0A3323;
+  border: 1px solid rgba(211, 150, 140, 0.3);
 }
 
 .errorMessage {
-  background: rgba(242, 159, 169, 0.2);
-  color: #F29FA9;
-  border: 1px solid rgba(242, 159, 169, 0.4);
+  background: rgba(211, 150, 140, 0.2);
+  color: #D3968C;
+  border: 1px solid rgba(211, 150, 140, 0.4);
 }
 
 @media (max-width: 968px) {
@@ -193,11 +206,11 @@
 
 @media (max-width: 768px) {
   .contact {
-    padding-top: 80px;
+    padding-top: 5rem;
   }
 
   .header {
-    padding: 2rem 0 4rem;
+    padding: 3rem 0 3.5rem;
   }
 
   .info {
@@ -212,3 +225,5 @@
     gap: 1.5rem;
   }
 }
+
+@keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

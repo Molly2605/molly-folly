@@ -29,15 +29,17 @@ export default function Home() {
     <HomeReveal images={homeImages}>
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
+        <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>Desarrollo web · UX/UI Designer</p>
-          <h1 id="hero-title" className={styles.heroTitle}>Milagros Belén <span className={styles.italic}>Lasschar.</span></h1>
-          <p className={styles.heroSubtitle}>Construyo experiencias digitales accesibles, rápidas y con intención.</p>
-          <div className={styles.cvButtons}>
-            <a href="/cv/cv-frontend-milagros-lasschar-ats.pdf" className={styles.cvButton} download>Descargar CV dev</a>
-            <a href="/cv/cv-ux-design-milagros-lasschar-ats.pdf" className={styles.cvButton} download>Descargar CV diseño</a>
+          <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Diseñadora gráfica UX/UI · Software Developer</p>
+            <h1 id="hero-title" className={styles.heroTitle}><span className={styles.nameFirst}>Milagros Belén</span> <span className={styles.italic}>Lasschar.</span></h1>
+            <p className={styles.heroSubtitle}>Soy Milagros Lasschar. Diseño y desarrollo experiencias digitales claras, memorables y pensadas para crecer.</p>
+            <div className={styles.heroActions}>
+              <Link href="/portfolio" className={styles.primaryButton}>Explorar proyectos <span aria-hidden="true">↗</span></Link>
+              <Link href="/contact" className={styles.textButton}>Hablemos <span aria-hidden="true">→</span></Link>
+            </div>
           </div>
-          <Link href="/portfolio" className={`${styles.primaryButton} ${styles.projectButton}`}>Ver proyectos</Link>
         </div>
       </section>
 

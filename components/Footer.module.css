@@ -1,6 +1,6 @@
 .footer {
-  background: #4B1523;
-  border-top: 1px solid rgba(245, 226, 212, 0.1);
+  background: #0A3323;
+  border-top: 1px solid rgba(247, 244, 213, 0.1);
   padding: 4rem 0 2rem;
   margin-top: 8rem;
 }
@@ -28,18 +28,18 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .surname {
-  color: #F29FA9;
+  color: #D3968C;
   font-style: italic;
 }
 
 .description {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #F29FA9;
+  color: #D3968C;
   max-width: 300px;
   font-weight: 300;
 }
@@ -50,7 +50,7 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .links {
@@ -61,15 +61,15 @@
 
 .links a {
   text-decoration: none;
-  color: #F29FA9;
+  color: #D3968C;
   font-size: 0.9rem;
   transition: color 0.3s ease;
   font-weight: 300;
 }
 
 .links a:hover {
-  color: #F5E2D4;
-  border-left: 1px solid #F29FA9;
+  color: #F7F4D5;
+  border-left: 1px solid #D3968C;
   padding-left: 0.5rem;
 }
 
@@ -81,14 +81,14 @@
 
 .socialLink {
   text-decoration: none;
-  color: #F29FA9;
+  color: #D3968C;
   font-size: 0.9rem;
   transition: color 0.3s ease;
   font-weight: 300;
 }
 
 .socialLink:hover {
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .bottom {
@@ -96,12 +96,12 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 2rem;
-  border-top: 1px solid rgba(245, 226, 212, 0.1);
+  border-top: 1px solid rgba(247, 244, 213, 0.1);
 }
 
 .copyright {
   font-size: 0.85rem;
-  color: #F29FA9;
+  color: #D3968C;
   font-weight: 300;
 }
 
@@ -112,14 +112,14 @@
 
 .legal a {
   text-decoration: none;
-  color: #F29FA9;
+  color: #D3968C;
   font-size: 0.85rem;
   transition: color 0.3s ease;
   font-weight: 300;
 }
 
 .legal a:hover {
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 @media (max-width: 968px) {

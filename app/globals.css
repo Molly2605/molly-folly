@@ -84,15 +84,28 @@
 :root {
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Inter", system-ui, sans-serif;
-  --color-background: #4b1523;
-  --color-surface: #641f31;
-  --color-text: #f5e2d4;
-  --color-accent: #f29fa9;
-  --color-muted: #f7c3c6;
-  --content-width: 1400px;
+  --color-background: #0A3323;
+  --color-surface: #105666;
+  --color-text: #F7F4D5;
+  --color-accent: #839958;
+  --color-accent-warm: #D3968C;
+  --color-muted: #D3968C;
+  --color-line: rgba(247, 244, 213, 0.16);
+  --content-width: 1280px;
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* =========================
@@ -111,9 +124,12 @@ html {
 
 body {
   color: var(--color-text);
-  background: var(--color-background);
+  background:
+    radial-gradient(circle at 85% 2%, rgba(16, 86, 102, 0.46), transparent 29rem),
+    var(--color-background);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 button,
@@ -130,6 +146,11 @@ textarea {
 ::selection {
   background: var(--color-accent);
   color: var(--color-background);
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

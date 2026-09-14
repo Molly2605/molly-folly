@@ -4,46 +4,58 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(75, 21, 35, 0.92);
-  backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  padding: 0.75rem 0;
+  transition: padding 0.3s ease;
 }
 
 .navbar.scrolled {
-  background: rgba(75, 21, 35, 0.98);
-  border-bottom: 1px solid rgba(245, 226, 212, 0.1);
+  padding-top: 0.45rem;
 }
 
 .container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0.75rem 2rem;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  width: min(100% - 2rem, 1280px);
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+  border: 1px solid rgba(247, 244, 213, 0.13);
+  border-radius: 999px;
+  background: rgba(10, 51, 35, 0.78);
+  box-shadow: 0 12px 34px rgba(5, 35, 24, 0.16);
+  backdrop-filter: blur(18px) saturate(120%);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.navbar.scrolled .container {
+  background: rgba(10, 51, 35, 0.96);
+  box-shadow: 0 14px 38px rgba(5, 35, 24, 0.26);
 }
 
 /* LOGO */
 .logo {
   text-decoration: none;
-  color: #F5E2D4;
+  color: #F7F4D5;
   font-weight: 500;
   transition: opacity 0.3s ease;
 }
 
 .logo:hover {
-  opacity: 0.7;
+  opacity: 0.78;
 }
 
 .logo img {
   display: block;
+  width: 48px;
+  height: 48px;
 }
 
 
 /* MENU */
 .menu {
   display: flex;
-  gap: 2.5rem;
+  grid-column: 2;
+  gap: clamp(1.35rem, 3vw, 2.6rem);
   align-items: center;
 }
 
@@ -51,10 +63,11 @@
 /* LINKS */
 .menuItem {
   text-decoration: none;
-  color: #F5E2D4;
-  font-size: 1.15rem;
-  font-weight: 400;
-  letter-spacing: 0.02em;
+  color: #F7F4D5;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
   position: relative;
   display: flex;
   align-items: center;
@@ -68,7 +81,7 @@
 }
 
 .menuItem:hover {
-  color: #F29FA9;
+  color: #D3968C;
 }
 
 .menuItem::after {
@@ -78,7 +91,7 @@
   left: 0;
   width: 0;
   height: 1px;
-  background: #F29FA9;
+  background: #D3968C;
   transition: width .3s ease;
 }
 
@@ -96,15 +109,16 @@
   position: absolute;
   top: calc(100% + 1rem);
   left: 0;
-  background: #4B1523;
-  border: 1px solid rgba(242, 159, 169, .2);
+  background: rgba(10, 51, 35, 0.98);
+  border: 1px solid rgba(211, 150, 140, .2);
   min-width: 180px;
   padding: .5rem 0;
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
   transition: all .3s ease;
-  border-radius: var(--radius-sm);
+  border-radius: 14px;
+  box-shadow: 0 16px 34px rgba(5, 35, 24, 0.24);
   overflow: hidden;
 }
 
@@ -118,15 +132,15 @@
   display: block;
   padding: .75rem 1.5rem;
   text-decoration: none;
-  color: #F5E2D4;
-  font-size: 1.05rem;
+  color: #F7F4D5;
+  font-size: 0.9rem;
   font-weight: 400;
   transition: all .2s ease;
 }
 
 .dropdownItem:hover {
-  color: #F29FA9;
-  border-left: 1px solid #F29FA9;
+  color: #D3968C;
+  border-left: 1px solid #D3968C;
   padding-left: 1.4rem;
 }
 
@@ -143,6 +157,8 @@
 /* HAMBURGER */
 .hamburger {
   display: none;
+  grid-column: 3;
+  justify-self: end;
 }
 
 
@@ -152,9 +168,13 @@
 ========================= */
 
 @media (max-width:768px) {
-  .container {
-    padding: .8rem 1.2rem;
+  .navbar {
+    padding: 0.5rem 0;
+  }
 
+  .container {
+    width: min(100% - 1rem, 1280px);
+    padding: .55rem .8rem;
   }
 
   .logo img {
@@ -164,16 +184,16 @@
 
   .menu {
     position: fixed;
-    top: 76px;
-    left: 0;
-    right: 0;
+    top: 5.4rem;
+    left: 0.75rem;
+    right: 0.75rem;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    padding-right: 2rem;
+    padding-right: 0;
     gap: 1.8rem;
-    background: #4B1523;
-    padding: 2rem 1.5rem;
+    background: rgba(10, 51, 35, 0.98);
+    padding: 1.6rem 1.5rem;
     max-height: 0;
     overflow: hidden;
     opacity: 0;
@@ -182,6 +202,9 @@
       max-height .4s ease,
       opacity .3s ease;
     z-index: 999;
+    border: 1px solid rgba(247, 244, 213, 0.13);
+    border-radius: 18px;
+    box-shadow: 0 16px 34px rgba(5, 35, 24, 0.26);
   }
 
   .menu.mobileOpen {
@@ -236,7 +259,7 @@
     font-size: 1rem;
     padding: .6rem 0;
     text-align: right;
-    border-right: 1px solid #F29FA9;
+    border-right: 1px solid #D3968C;
     border-left: none;
   }
 
@@ -255,7 +278,7 @@
   .hamburger span {
     width: 24px;
     height: 2.5px;
-    background: #F5E2D4;
+    background: #F7F4D5;
     border-radius: 2px;
     transition: all .3s ease;
   }

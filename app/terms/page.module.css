@@ -1,6 +1,7 @@
 .terms {
   padding-top: 120px;
   min-height: 100vh;
+  background: #F7F4D5;
 }
 
 .container {
@@ -14,7 +15,7 @@
   font-size: 3rem;
   font-weight: 400;
   margin-bottom: 3rem;
-  color: #171717;
+  color: #0A3323;
 }
 
 .content {
@@ -23,6 +24,6 @@
 
 .text {
   font-size: 1.1rem;
-  color: #525252;
+  color: #105666;
   margin-bottom: 1.5rem;
 }

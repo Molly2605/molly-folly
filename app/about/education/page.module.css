@@ -1,7 +1,7 @@
 .education {
   padding-top: 100px;
   min-height: 100vh;
-  background: #4B1523;
+  background: #0A3323;
 }
 
 .container {
@@ -22,13 +22,13 @@
   font-size: clamp(2.75rem, 7vw, 4.25rem);
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
   letter-spacing: -0.02em;
 }
 
 .subtitle {
   font-size: 1.25rem;
-  color: #F29FA9;
+  color: #D3968C;
   font-weight: 300;
   max-width: 600px;
   margin: 0 auto;
@@ -51,7 +51,7 @@
   cursor: pointer;
   animation: fadeIn 0.6s ease-out;
   padding: 1.5rem;
-  border: 1px solid rgba(242, 159, 169, 0.3);
+  border: 1px solid rgba(211, 150, 140, 0.3);
 }
 
 .imageWrapper {
@@ -82,12 +82,12 @@
   font-family: var(--font-serif);
   font-size: 1.3rem;
   font-weight: 700;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .cardMeta {
   font-size: 0.9rem;
-  color: #F29FA9;
+  color: #D3968C;
   font-weight: 300;
 }
 

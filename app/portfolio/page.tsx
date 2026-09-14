@@ -24,6 +24,7 @@ export default function Portfolio() {
 
         {/* Header */}
         <section className={styles.header}>
+          <p className={styles.eyebrow}>Selección de trabajos</p>
           <h1 className={styles.title}>
             Portfolio
           </h1>
@@ -51,7 +52,7 @@ export default function Portfolio() {
         </section>
 
         {/* Grid */}
-        <section className={styles.grid}>
+        <section className={styles.grid} aria-live="polite">
           {filteredItems.map((item) => (
             <Link
               key={item.id}

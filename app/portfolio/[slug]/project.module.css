@@ -1,7 +1,7 @@
 .project {
   padding-top: 100px;
   min-height: 100vh;
-  background: #4B1523;
+  background: #0A3323;
 }
 
 .container {
@@ -13,13 +13,13 @@
 .backButton {
   display: inline-block;
   margin-bottom: 4rem;
-  color: #F29FA9;
+  color: #D3968C;
   text-decoration: none;
   transition: 0.3s;
 }
 
 .backButton:hover {
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .hero {
@@ -29,7 +29,7 @@
 .category {
   text-transform: uppercase;
   letter-spacing: .08em;
-  color: #F29FA9;
+  color: #D3968C;
   margin-bottom: 1rem;
 }
 
@@ -39,13 +39,13 @@
   font-weight: 800;
   line-height: 1;
   margin-bottom: 2rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .description {
   max-width: 700px;
   font-size: 1.2rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
   line-height: 1.8;
   font-weight: 300;
 }
@@ -73,7 +73,7 @@
 .sidebar span {
   font-size: .8rem;
   text-transform: uppercase;
-  color: #F29FA9;
+  color: #D3968C;
 }
 
 .sidebar div {
@@ -83,7 +83,7 @@
 .sidebar p,
 .sidebar ul {
   margin-top: .5rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
   list-style: none;
 }
 
@@ -97,12 +97,12 @@
   font-size: 2.5rem;
   font-weight: 700;
   margin-bottom: 2rem;
-  color: #F29FA9;
+  color: #D3968C;
 }
 
 .content p,
 .section p {
-  color: #F5E2D4;
+  color: #F7F4D5;
   line-height: 1.9;
   margin-bottom: 1.5rem;
   font-weight: 300;
@@ -119,9 +119,9 @@
 }
 
 .process div {
-  border: 1px solid #F29FA9;
+  border: 1px solid #D3968C;
   padding: 1rem 1.5rem;
-  color: #F5E2D4;
+  color: #F7F4D5;
 }
 
 .gallery {
@@ -151,17 +151,17 @@
 }
 
 .cta a {
-  border: 1px solid #F29FA9;
+  border: 1px solid #D3968C;
   padding: 1rem 2rem;
   text-decoration: none;
-  color: #F29FA9;
+  color: #D3968C;
   transition: .3s;
   border-radius: var(--radius-sm);
 }
 
 .cta a:hover {
-  background: #F29FA9;
-  color: #4B1523;
+  background: #D3968C;
+  color: #0A3323;
 }
 
 .maev .galleryItem:last-child {
