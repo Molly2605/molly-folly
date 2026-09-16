@@ -90,6 +90,8 @@
   --color-accent: #839958;
   --color-accent-warm: #D3968C;
   --color-muted: #D3968C;
+  --color-paper: #F7F4D5;
+  --color-ink: #0A3323;
   --color-line: rgba(247, 244, 213, 0.16);
   --content-width: 1280px;
   --radius-sm: 10px;
@@ -130,6 +132,94 @@ body {
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+html,
+body,
+main,
+footer,
+nav,
+section,
+a,
+button,
+input,
+textarea {
+  transition: background-color 420ms ease, color 420ms ease, border-color 420ms ease, box-shadow 420ms ease;
+}
+
+html[data-theme='argentina'] {
+  --color-background: #f4f0e6;
+  --color-surface: #ffffff;
+  --color-text: #17213d;
+  --color-accent: #4a76c5;
+  --color-accent-warm: #c5a45a;
+  --color-muted: #1a2e5a;
+  --color-paper: #f4f0e6;
+  --color-ink: #17213d;
+  --color-line: rgba(26, 46, 90, 0.2);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  background: var(--color-background);
+}
+
+html[data-theme='argentina'] body {
+  background-color: var(--color-background);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(23, 33, 61, 0.018) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, rgba(117, 170, 219, 0.025) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 10% 7%, rgba(117, 170, 219, 0.24), transparent 26rem);
+}
+
+html[data-theme='argentina'] main {
+  position: relative;
+}
+
+html[data-theme='argentina'] main::before,
+html[data-theme='argentina'] main::after {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  left: 0;
+  height: 8px;
+  content: '';
+  pointer-events: none;
+  opacity: 0.72;
+  background:
+    linear-gradient(135deg, transparent 25%, var(--color-accent) 25% 50%, transparent 50% 75%, var(--color-accent) 75%) 0 / 16px 8px,
+    linear-gradient(45deg, transparent 25%, var(--color-text) 25% 50%, transparent 50% 75%, var(--color-text) 75%) 8px 0 / 16px 8px;
+}
+
+html[data-theme='argentina'] main::before { top: 0; }
+html[data-theme='argentina'] main::after { bottom: 0; }
+
+html[data-theme='argentina'] h1,
+html[data-theme='argentina'] h2,
+html[data-theme='argentina'] h3 {
+  letter-spacing: 0;
+}
+
+html[data-theme='argentina'] h1::after,
+html[data-theme='argentina'] h2::after {
+  display: block;
+  width: min(210px, 56%);
+  height: 17px;
+  margin: 0.65rem auto 0;
+  color: var(--color-accent-warm);
+  content: '✦  ✦  ✦';
+  font-family: var(--font-serif);
+  font-size: .88rem;
+  letter-spacing: .24em;
+  line-height: 17px;
+  text-align: center;
+  background:
+    linear-gradient(90deg, transparent 0 4%, var(--color-accent-warm) 4% 33%, transparent 33% 67%, var(--color-accent-warm) 67% 96%, transparent 96%) center / 100% 1px no-repeat,
+    radial-gradient(circle, var(--color-accent-warm) 1px, transparent 1.5px) center / 8px 4px repeat-x;
+}
+
+html[data-theme='argentina'] ::selection {
+  color: var(--color-background);
+  background: var(--color-accent);
 }
 
 button,

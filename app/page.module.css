@@ -362,9 +362,9 @@
   text-transform: uppercase;
 }
 
-.blogTag[data-category='Formación'] { color: #0A3323 !important; background: #839958; }
-.blogTag[data-category='Eventos'] { color: #F7F4D5 !important; background: #105666; }
-.blogTag[data-category='Trabajos'] { color: #0A3323 !important; background: #D3968C; }
+.blogTag[data-category='Formación'] { color: var(--color-background) !important; background: var(--color-accent); }
+.blogTag[data-category='Eventos'] { color: var(--color-text) !important; background: var(--color-surface); }
+.blogTag[data-category='Trabajos'] { color: var(--color-background) !important; background: var(--color-muted); }
 
 .blogPost h3 {
   margin: 1.25rem 0 0.75rem;
@@ -396,7 +396,7 @@
 @keyframes drift { from { transform: translate3d(0, 0, 0) scale(0.96); } to { transform: translate3d(-4%, 5%, 0) scale(1.06); } }
 
 .ctaEyebrow {
-  color: #0A3323;
+  color: var(--color-background);
 }
 
 .ctaTitle {
@@ -410,7 +410,7 @@
 .ctaText {
   max-width: 570px;
   margin: 0 auto 2rem;
-  color: #105666;
+  color: var(--color-surface);
   line-height: 1.65;
 }
 
@@ -435,4 +435,65 @@
   .portfolioPreview,
   .blogPreview,
   .cta { width: min(100% - 2.5rem, var(--content-width)); }
+}
+
+:global(html[data-theme='argentina']) .home {
+  background:
+    linear-gradient(90deg, rgba(197, 164, 90, .08) 1px, transparent 1px) 0 0 / 64px 64px,
+    radial-gradient(circle at 88% 10%, rgba(197, 164, 90, .28), transparent 27rem);
+}
+
+:global(html[data-theme='argentina']) .home::before {
+  opacity: .48;
+  background:
+    linear-gradient(90deg, transparent 0 9%, rgba(197, 164, 90, .34) 9% calc(9% + 1px), transparent calc(9% + 1px) 91%, rgba(197, 164, 90, .34) 91% calc(91% + 1px), transparent calc(91% + 1px)),
+    repeating-linear-gradient(90deg, transparent 0 12px, rgba(197, 164, 90, .5) 12px 14px, transparent 14px 26px);
+}
+
+:global(html[data-theme='argentina']) .heroTitle {
+  position: relative;
+}
+
+:global(html[data-theme='argentina']) .heroTitle::before {
+  position: absolute;
+  content: '✦ ✦ ✦';
+  top: -2.25rem;
+  left: 50%;
+  color: var(--color-accent-warm);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: .65em;
+  opacity: .75;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+:global(html[data-theme='argentina']) .hero::after {
+  border-color: rgba(197, 164, 90, .62);
+  box-shadow: inset 0 0 0 9px rgba(197, 164, 90, .1);
+  border-radius: 0;
+  transform: rotate(45deg);
+}
+
+:global(html[data-theme='argentina']) .heroGlow {
+  background: radial-gradient(circle, rgba(197, 164, 90, .3), rgba(244, 240, 230, .15) 50%, transparent 70%);
+}
+
+:global(html[data-theme='argentina']) .serviceImage,
+:global(html[data-theme='argentina']) .portfolioItem,
+:global(html[data-theme='argentina']) .blogGrid {
+  box-shadow: 5px 5px 0 rgba(26, 46, 90, .12);
+}
+
+:global(html[data-theme='argentina']) .portfolioOverlay {
+  background: linear-gradient(180deg, transparent 34%, rgba(23, 33, 61, .88));
+}
+
+:global(html[data-theme='argentina']) .cta {
+  border: 1px solid var(--color-text);
+  box-shadow: 7px 7px 0 var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  :global(html[data-theme='argentina']) .heroTitle::before { top: -1.85rem; }
+  :global(html[data-theme='argentina']) .home::before { opacity: .25; }
 }

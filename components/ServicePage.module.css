@@ -1,7 +1,7 @@
 .page { padding-top: 5.75rem; overflow: hidden; }
 .hero { position: relative; display: grid; min-height: min(700px, calc(88svh - 5.75rem)); place-items: center; overflow: hidden; isolation: isolate; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .heroImage, .showcaseImage { object-fit: cover; }
-.heroOverlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, rgba(5, 35, 24, .9), rgba(5, 35, 24, .3)); }
+.heroOverlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, color-mix(in srgb, var(--color-background) 90%, transparent), color-mix(in srgb, var(--color-background) 30%, transparent)); }
 .heroContent { width: min(100% - 3rem, var(--content-width)); color: var(--color-text); animation: reveal 700ms cubic-bezier(.2, .8, .2, 1) both; }
 .heroContent h1, .section h2, .cta h2 { margin-bottom: 1rem; font-family: var(--font-serif); letter-spacing: -.04em; }
 .heroContent h1 { max-width: 840px; font-size: clamp(3.5rem, 8vw, 7rem); line-height: .9; }
@@ -23,10 +23,10 @@
 .showcaseImage { transition: transform 500ms ease; }
 .showcase:hover .showcaseImage { transform: scale(1.03); }
 .cta { width: min(100% - 3rem, var(--content-width)); margin: clamp(6rem, 12vw, 11rem) auto; padding: clamp(3.5rem, 8vw, 7rem) 1.5rem; border-radius: var(--radius-lg); background: var(--color-text); color: var(--color-background); text-align: center; }
-.cta .eyebrow { color: #105666; }
+.cta .eyebrow { color: var(--color-surface); }
 .cta h2 { max-width: 700px; margin-inline: auto; font-size: clamp(2.2rem, 4.5vw, 3.75rem); line-height: 1; }
-.cta > p:not(.eyebrow) { margin: 0 auto 2rem; color: #105666; }
+.cta > p:not(.eyebrow) { margin: 0 auto 2rem; color: var(--color-surface); }
 .cta a { display: inline-flex; min-height: 48px; align-items: center; padding: .75rem 1.25rem; border-radius: 999px; color: var(--color-text); background: var(--color-background); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: transform 180ms ease, background-color 180ms ease; }
-.cta a:hover { background: #105666; transform: translateY(-2px); }
+.cta a:hover { background: var(--color-surface); transform: translateY(-2px); }
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 @media (max-width: 768px) { .page { padding-top: 5rem; } .hero { min-height: min(600px, calc(88svh - 5rem)); } .grid, .compact .grid { grid-template-columns: 1fr; } .heroContent, .container, .cta { width: min(100% - 2.5rem, var(--content-width)); } .showcase { aspect-ratio: 4 / 3; } }

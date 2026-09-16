@@ -1,7 +1,7 @@
 .privacy {
   padding-top: 120px;
   min-height: 100vh;
-  background: #F7F4D5;
+  background: var(--color-paper);
 }
 
 .container {
@@ -15,7 +15,7 @@
   font-size: 3rem;
   font-weight: 400;
   margin-bottom: 3rem;
-  color: #0A3323;
+  color: var(--color-ink);
 }
 
 .content {
@@ -24,6 +24,6 @@
 
 .text {
   font-size: 1.1rem;
-  color: #105666;
+  color: var(--color-surface);
   margin-bottom: 1.5rem;
 }

@@ -1,6 +1,8 @@
 .footer {
-  background: #0A3323;
-  border-top: 1px solid rgba(247, 244, 213, 0.1);
+  position: relative;
+  overflow: hidden;
+  background: var(--color-background);
+  border-top: 1px solid var(--color-line);
   padding: 4rem 0 2rem;
   margin-top: 8rem;
 }
@@ -28,18 +30,18 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  color: #F7F4D5;
+  color: var(--color-text);
 }
 
 .surname {
-  color: #D3968C;
+  color: var(--color-accent-warm);
   font-style: italic;
 }
 
 .description {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: #D3968C;
+  color: var(--color-muted);
   max-width: 300px;
   font-weight: 300;
 }
@@ -50,7 +52,7 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
-  color: #F7F4D5;
+  color: var(--color-text);
 }
 
 .links {
@@ -61,15 +63,15 @@
 
 .links a {
   text-decoration: none;
-  color: #D3968C;
+  color: var(--color-muted);
   font-size: 0.9rem;
   transition: color 0.3s ease;
   font-weight: 300;
 }
 
 .links a:hover {
-  color: #F7F4D5;
-  border-left: 1px solid #D3968C;
+  color: var(--color-text);
+  border-left: 1px solid var(--color-accent-warm);
   padding-left: 0.5rem;
 }
 
@@ -81,14 +83,14 @@
 
 .socialLink {
   text-decoration: none;
-  color: #D3968C;
+  color: var(--color-muted);
   font-size: 0.9rem;
   transition: color 0.3s ease;
   font-weight: 300;
 }
 
 .socialLink:hover {
-  color: #F7F4D5;
+  color: var(--color-text);
 }
 
 .bottom {
@@ -96,12 +98,12 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 2rem;
-  border-top: 1px solid rgba(247, 244, 213, 0.1);
+  border-top: 1px solid var(--color-line);
 }
 
 .copyright {
   font-size: 0.85rem;
-  color: #D3968C;
+  color: var(--color-muted);
   font-weight: 300;
 }
 
@@ -112,14 +114,27 @@
 
 .legal a {
   text-decoration: none;
-  color: #D3968C;
+  color: var(--color-muted);
   font-size: 0.85rem;
   transition: color 0.3s ease;
   font-weight: 300;
 }
 
 .legal a:hover {
-  color: #F7F4D5;
+  color: var(--color-text);
+}
+
+:global(html[data-theme='argentina']) .footer::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 8px;
+  content: '';
+  opacity: .78;
+  background:
+    linear-gradient(135deg, transparent 25%, var(--color-accent) 25% 50%, transparent 50% 75%, var(--color-accent) 75%) 0 / 16px 8px,
+    linear-gradient(45deg, transparent 25%, var(--color-text) 25% 50%, transparent 50% 75%, var(--color-text) 75%) 8px 0 / 16px 8px;
 }
 
 @media (max-width: 968px) {

@@ -33,7 +33,6 @@ export default function ServicePage({ content }: { content: ServicePageContent }
         <Image src={content.heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>{isEnglish ? 'Services' : 'Servicios'}</p>
           <h1>{isEnglish ? content.titleEn ?? content.title : content.title}</h1>
           <p>{isEnglish ? content.subtitleEn ?? content.subtitle : content.subtitle}</p>
         </div>

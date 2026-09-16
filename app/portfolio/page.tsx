@@ -26,7 +26,6 @@ export default function Portfolio() {
 
         {/* Header */}
         <section className={styles.header}>
-          <p className={styles.eyebrow}>{locale === 'en' ? 'Selected work' : 'Selección de trabajos'}</p>
           <h1 className={styles.title}>
             Portfolio
           </h1>

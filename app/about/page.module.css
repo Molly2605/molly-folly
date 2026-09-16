@@ -5,7 +5,7 @@
   min-height: 100vh;
   background:
     radial-gradient(circle at 9% 35%, rgba(16, 86, 102, .48), transparent 26rem),
-    #0A3323;
+    var(--color-background);
 }
 
 .about::before { position: absolute; top: 18rem; right: -11rem; width: 26rem; aspect-ratio: 1; border: 3px solid rgba(211, 150, 140, .28); border-radius: 50%; content: ''; }
@@ -24,20 +24,20 @@
   animation: reveal 700ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
-.eyebrow { margin-bottom: 1rem; color: #D3968C; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.eyebrow { margin-bottom: 1rem; color: var(--color-muted); font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 
 .title {
   font-family: var(--font-serif);
   font-size: clamp(3.75rem, 9vw, 7rem);
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #F7F4D5;
+  color: var(--color-text);
   letter-spacing: -0.02em;
 }
 
 .subtitle {
   font-size: 1.25rem;
-  color: #D3968C;
+  color: var(--color-muted);
   font-weight: 300;
   max-width: 600px;
   margin: 0 auto;
@@ -92,13 +92,13 @@
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: #D3968C;
+  color: var(--color-muted);
 }
 
 .paragraph {
   font-size: 1.1rem;
   line-height: 1.85;
-  color: #F7F4D5;
+  color: var(--color-text);
   margin-bottom: 1.5rem;
 }
 
@@ -135,7 +135,7 @@
 .valueItem {
   text-align: center;
   padding: clamp(2rem, 4vw, 3.5rem) 1.5rem;
-  background: #0A3323;
+  background: var(--color-background);
 }
 
 .valueTitle {
@@ -143,13 +143,13 @@
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 1rem;
-  color: #D3968C;
+  color: var(--color-muted);
 }
 
 .valueText {
   font-size: 1rem;
   line-height: 1.6;
-  color: #F7F4D5;
+  color: var(--color-text);
   font-weight: 300;
 }
 

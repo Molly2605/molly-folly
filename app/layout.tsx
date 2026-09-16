@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { ArgentinaModeProvider } from "@/components/ArgentinaModeProvider";
 /*import "@n8n/chat/style.css";*/
 /* import LumyChat from "@/components/LumyChat"; */
 
@@ -46,14 +47,16 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
-        <LanguageProvider>
-          <Navbar />
+        <ArgentinaModeProvider>
+          <LanguageProvider>
+            <Navbar />
 
-          <main className="min-h-screen">{children}</main>
+            <main className="min-h-screen">{children}</main>
 
-          {/* 🤖 <LumyChat />*/}
-          <Footer />
-        </LanguageProvider>
+            {/* 🤖 <LumyChat />*/}
+            <Footer />
+          </LanguageProvider>
+        </ArgentinaModeProvider>
       </body>
     </html>
   );

@@ -38,9 +38,8 @@ export default function Home() {
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className={styles.heroContent}>
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}><TranslatedText es="Diseñadora gráfica UX/UI · Software Developer" en="UX/UI Graphic Designer · Software Developer" /></p>
             <h1 id="hero-title" className={styles.heroTitle}><span className={styles.nameFirst}>Milagros Belén</span> <span className={styles.italic}>Lasschar.</span></h1>
-            <p className={styles.heroSubtitle}><TranslatedText es="Soy Milagros Lasschar. Diseño y desarrollo experiencias digitales claras, memorables y pensadas para crecer." en="I’m Milagros Lasschar. I design and develop clear, memorable digital experiences built to grow." /></p>
+            <p className={styles.heroSubtitle}><TranslatedText es="Hola, soy Milagros, me dicen Molly. Soy diseñadora gráfica, UX/UI y Software Developer." en="Hi, I’m Milagros, but people call me Molly. I’m a graphic designer, UX/UI designer, and Software Developer." /></p>
             <div className={styles.heroActions}>
               <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /> <span aria-hidden="true">↗</span></Link>
               <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /> <span aria-hidden="true">→</span></Link>
@@ -55,7 +54,6 @@ export default function Home() {
             <Link href={service.href} className={styles.serviceLink}>
               <div className={styles.serviceImage}><Image src={service.image} alt="" fill sizes="(max-width: 968px) 100vw, 50vw" className={styles.image} /></div>
               <div className={styles.serviceContent}>
-                <p className={styles.eyebrow}><TranslatedText es="Servicios" en="Services" /></p>
                 <h2 className={styles.serviceTitle}><TranslatedText es={service.title} en={service.titleEn} /></h2>
                 <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
                 <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /> <span aria-hidden="true">→</span></span>
@@ -67,7 +65,7 @@ export default function Home() {
 
       <section className={styles.portfolioPreview} aria-labelledby="selected-projects">
         <div className={styles.sectionHeader}>
-          <div><p className={styles.eyebrow}>Portfolio</p><h2 id="selected-projects" className={styles.sectionTitle}><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
+          <div><h2 id="selected-projects" className={styles.sectionTitle}><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
           <Link href="/portfolio" className={styles.viewAll}><TranslatedText es="Ver todos" en="View all" /> <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.portfolioGrid}>
@@ -82,7 +80,7 @@ export default function Home() {
 
       <section className={styles.blogPreview} aria-labelledby="blog-title">
         <div className={styles.sectionHeader}>
-          <div><p className={styles.eyebrow}>Blog</p><h2 id="blog-title" className={styles.sectionTitle}><TranslatedText es="Eventos, formación y más" en="Events, learning, and more" /></h2></div>
+          <div><h2 id="blog-title" className={styles.sectionTitle}><TranslatedText es="Eventos, formación y más" en="Events, learning, and more" /></h2></div>
           <Link href="/about/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.blogGrid}>

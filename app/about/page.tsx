@@ -9,7 +9,6 @@ export default function About() {
         {/* Hero Section */}
         <section className={styles.hero}>
           <div className={styles.heroContent}>
-            <p className={styles.eyebrow}><TranslatedText es="Conoceme un poco más" en="Get to know me" /></p>
             <h1 className={styles.title}><TranslatedText es="Sobre Mí" en="About me" /></h1>
           </div>
         </section>

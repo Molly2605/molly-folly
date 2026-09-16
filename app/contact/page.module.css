@@ -5,7 +5,7 @@
   min-height: 100vh;
   background:
     radial-gradient(circle at 92% 35%, rgba(131, 153, 88, .18), transparent 27rem),
-    #0A3323;
+    var(--color-background);
 }
 
 .contact::before { position: absolute; right: 8%; bottom: 8%; width: 18rem; aspect-ratio: 1; border: 3px solid rgba(247, 244, 213, .12); border-radius: 50%; content: ''; }
@@ -25,20 +25,20 @@
   animation: reveal 700ms cubic-bezier(.2, .8, .2, 1) both;
 }
 
-.eyebrow { margin-bottom: 1rem; color: #D3968C; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+.eyebrow { margin-bottom: 1rem; color: var(--color-muted); font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 
 .title {
   font-family: var(--font-serif);
   font-size: clamp(3.75rem, 9vw, 7rem);
   font-weight: 800;
   margin-bottom: 1.5rem;
-  color: #F7F4D5;
+  color: var(--color-text);
   letter-spacing: -0.02em;
 }
 
 .subtitle {
   font-size: 1.25rem;
-  color: #D3968C;
+  color: var(--color-muted);
   font-weight: 300;
   max-width: 600px;
   line-height: 1.6;
@@ -69,13 +69,13 @@
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   margin-bottom: 1.5rem;
-  color: #D3968C;
+  color: var(--color-muted);
 }
 
 .infoText {
   font-size: 1.05rem;
   line-height: 1.8;
-  color: #F7F4D5;
+  color: var(--color-text);
 }
 
 .infoSubtitle {
@@ -84,12 +84,12 @@
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
-  color: #F7F4D5;
+  color: var(--color-text);
 }
 
 .infoLink {
   font-size: 1.05rem;
-  color: #D3968C;
+  color: var(--color-muted);
   text-decoration: none;
   transition: opacity 0.3s ease;
 }
@@ -104,7 +104,7 @@
   padding: clamp(1.5rem, 4vw, 3rem);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-lg);
-  background: rgba(16, 86, 102, .38);
+  background: color-mix(in srgb, var(--color-surface) 38%, transparent);
 }
 
 .form {
@@ -122,18 +122,18 @@
 .label {
   font-size: 0.9rem;
   font-weight: 400;
-  color: #F7F4D5;
+  color: var(--color-text);
   letter-spacing: 0.02em;
 }
 
 .input,
 .textarea {
   padding: 1rem;
-  border: 1px solid rgba(211, 150, 140, 0.3);
-  background: rgba(10, 51, 35, 0.75);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 30%, transparent);
+  background: color-mix(in srgb, var(--color-background) 75%, transparent);
   font-size: 1rem;
   font-family: inherit;
-  color: #F7F4D5;
+  color: var(--color-text);
   transition: all 0.3s ease;
   resize: vertical;
   border-radius: var(--radius-sm);
@@ -142,8 +142,8 @@
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #D3968C;
-  background: rgba(10, 51, 35, 0.8);
+  border-color: var(--color-muted);
+  background: color-mix(in srgb, var(--color-background) 80%, transparent);
 }
 
 .textarea {
@@ -153,9 +153,9 @@
 
 .submitButton {
   padding: 1rem 2.5rem;
-  background: #D3968C;
-  color: #0A3323;
-  border: 1.5px solid #D3968C;
+  background: var(--color-muted);
+  color: var(--color-background);
+  border: 1.5px solid var(--color-muted);
   font-size: 0.85rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -169,7 +169,7 @@
 
 .submitButton:hover:not(:disabled) {
   background: transparent;
-  color: #D3968C;
+  color: var(--color-muted);
 }
 
 .submitButton:disabled {
@@ -186,15 +186,15 @@
 }
 
 .successMessage {
-  background: #D3968C;
-  color: #0A3323;
-  border: 1px solid rgba(211, 150, 140, 0.3);
+  background: var(--color-muted);
+  color: var(--color-background);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 30%, transparent);
 }
 
 .errorMessage {
-  background: rgba(211, 150, 140, 0.2);
-  color: #D3968C;
-  border: 1px solid rgba(211, 150, 140, 0.4);
+  background: color-mix(in srgb, var(--color-muted) 20%, transparent);
+  color: var(--color-muted);
+  border: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
 }
 
 @media (max-width: 968px) {

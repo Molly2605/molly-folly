@@ -35,9 +35,9 @@
   text-transform: uppercase;
 }
 
-.tagFormación { color: #0A3323; background: #839958; }
-.tagEventos { color: #F7F4D5; background: #105666; }
-.tagTrabajos { color: #0A3323; background: #D3968C; }
+.tagFormación { color: var(--color-background); background: var(--color-accent); }
+.tagEventos { color: var(--color-text); background: var(--color-surface); }
+.tagTrabajos { color: var(--color-background); background: var(--color-muted); }
 
 .postPage h1 {
   margin-bottom: 2rem;

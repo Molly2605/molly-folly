@@ -76,7 +76,6 @@ export default function Contact() {
       <div className={styles.container}>
         {/* Header */}
         <section className={styles.header}>
-          <p className={styles.eyebrow}>{isEnglish ? "Let's work together" : 'Trabajemos juntas/os'}</p>
           <h1 className={styles.title}>{isEnglish ? 'Contact' : 'Contacto'}</h1>
 
           <p className={styles.subtitle}>
