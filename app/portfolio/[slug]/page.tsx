@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { portfolioItems } from '../data';
 import styles from './project.module.css';
+import { TranslatedText } from '@/components/LanguageProvider';
 
 type ProjectPageProps = { params: { slug: string } };
 
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: ProjectPageProps): Metadata {
   const project = portfolioItems.find((item) => item.slug === params.slug);
-  return { title: project?.title ?? 'Proyecto no encontrado', description: project?.description };
+  return { title: project?.title ?? 'Project not found', description: project?.descriptionEn ?? project?.description };
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {
@@ -25,12 +26,12 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   return (
     <main className={styles.project}>
       <div className={styles.container}>
-        <Link href="/portfolio" className={styles.backButton}>← Volver al portfolio</Link>
+        <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
         <section className={styles.hero}>
           <div className={styles.heroContent}>
             <p className={styles.category}>{categories}</p>
             <h1 className={styles.title}>{project.title}</h1>
-            <p className={styles.description}>{project.description}</p>
+            <p className={styles.description}><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
           </div>
           <div className={styles.heroImage}>
             <Image src={project.heroImage} alt={`Vista principal del proyecto ${project.title}`} fill priority sizes="(max-width: 1200px) 100vw, 1200px" className={styles.image} />
@@ -38,19 +39,19 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         </section>
 
         <section className={styles.overview}>
-          <aside className={styles.sidebar} aria-label="Detalles del proyecto">
-            <div><span>Rol</span><ul>{project.role.map((role) => <li key={role}>{role}</li>)}</ul></div>
-            <div><span>Duración</span><p>{project.timeline}</p></div>
-            <div><span>Herramientas</span><ul>{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
+          <aside className={styles.sidebar} aria-label="Project details">
+            <div><span><TranslatedText es="Rol" en="Role" /></span><ul>{project.role.map((role) => <li key={role}>{role}</li>)}</ul></div>
+            <div><span><TranslatedText es="Duración" en="Timeline" /></span><p>{project.timeline}</p></div>
+            <div><span><TranslatedText es="Herramientas" en="Tools" /></span><ul>{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
           </aside>
           <div className={styles.content}>
-            <h2>Sobre el proyecto</h2>
-            <p>{project.description}</p>
+            <h2><TranslatedText es="Sobre el proyecto" en="About the project" /></h2>
+            <p><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
           </div>
         </section>
 
         <section className={styles.section}>
-          <h2>Galería</h2>
+          <h2><TranslatedText es="Galería" en="Gallery" /></h2>
           <div className={styles.gallery}>
             {project.gallery.map((image, index) => (
               <div
@@ -64,9 +65,9 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         </section>
 
         {(project.live || project.github) && (
-          <section className={styles.cta} aria-label="Enlaces del proyecto">
-            {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer">Ver proyecto ↗</a>}
-            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">Ver código ↗</a>}
+          <section className={styles.cta} aria-label="Project links">
+            {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver proyecto" en="View project" /> ↗</a>}
+            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver código" en="View code" /> ↗</a>}
           </section>
         )}
       </div>

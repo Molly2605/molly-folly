@@ -2,8 +2,11 @@
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import styles from './page.module.css';
+import { useLanguage } from '@/components/LanguageProvider';
 
 export default function Contact() {
+  const { locale } = useLanguage();
+  const isEnglish = locale === 'en';
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -48,7 +51,7 @@ export default function Contact() {
       });
 
       if (!response.ok) {
-        throw new Error('Error al enviar el formulario');
+        throw new Error(isEnglish ? 'Error sending the form' : 'Error al enviar el formulario');
       }
 
       setSubmitStatus('success');
@@ -73,15 +76,15 @@ export default function Contact() {
       <div className={styles.container}>
         {/* Header */}
         <section className={styles.header}>
-          <p className={styles.eyebrow}>Trabajemos juntas/os</p>
-          <h1 className={styles.title}>Contacto</h1>
+          <p className={styles.eyebrow}>{isEnglish ? "Let's work together" : 'Trabajemos juntas/os'}</p>
+          <h1 className={styles.title}>{isEnglish ? 'Contact' : 'Contacto'}</h1>
 
           <p className={styles.subtitle}>
-            ¿Tenés un proyecto en mente?
+            {isEnglish ? 'Have a project in mind?' : '¿Tenés un proyecto en mente?'}
           </p>
 
           <p className={styles.subtitle}>
-            Contame tu idea y creemos algo que haga destacar a tu marca.
+            {isEnglish ? 'Tell me your idea and let’s create something that makes your brand stand out.' : 'Contame tu idea y creemos algo que haga destacar a tu marca.'}
           </p>
         </section>
 
@@ -89,13 +92,10 @@ export default function Contact() {
         <section className={styles.content}>
           <div className={styles.info}>
             <div className={styles.infoBlock}>
-              <h2 className={styles.infoTitle}>Hablemos</h2>
+              <h2 className={styles.infoTitle}>{isEnglish ? "Let's talk" : 'Hablemos'}</h2>
 
               <p className={styles.infoText}>
-                Ya sea que estés empezando un proyecto desde cero, quieras
-                renovar la identidad de tu marca o mejorar la experiencia de un
-                producto digital, me encantaría conocer tu idea y ayudarte a
-                convertirla en algo memorable.
+                {isEnglish ? 'Whether you are starting a project from scratch, refreshing your brand identity, or improving a digital product experience, I would love to hear your idea and help turn it into something memorable.' : 'Ya sea que estés empezando un proyecto desde cero, quieras renovar la identidad de tu marca o mejorar la experiencia de un producto digital, me encantaría conocer tu idea y ayudarte a convertirla en algo memorable.'}
               </p>
             </div>
 
@@ -111,10 +111,10 @@ export default function Contact() {
             </div>
 
             <div className={styles.infoBlock}>
-              <h3 className={styles.infoSubtitle}>Tiempo de respuesta</h3>
+              <h3 className={styles.infoSubtitle}>{isEnglish ? 'Response time' : 'Tiempo de respuesta'}</h3>
 
               <p className={styles.infoText}>
-                Suelo responder dentro de las 24 a 48 horas hábiles.
+                {isEnglish ? 'I usually reply within 24 to 48 business hours.' : 'Suelo responder dentro de las 24 a 48 horas hábiles.'}
               </p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function Contact() {
             <form className={styles.form} onSubmit={handleSubmit} aria-describedby="form-status">
               <div className={styles.formGroup}>
                 <label htmlFor="name" className={styles.label}>
-                  Nombre
+                  {isEnglish ? 'Name' : 'Nombre'}
                 </label>
 
                 <input
@@ -157,7 +157,7 @@ export default function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="company" className={styles.label}>
-                  Empresa (Opcional)
+                  {isEnglish ? 'Company (Optional)' : 'Empresa (Opcional)'}
                 </label>
 
                 <input
@@ -173,7 +173,7 @@ export default function Contact() {
 
               <div className={styles.formGroup}>
                 <label htmlFor="message" className={styles.label}>
-                  Contame sobre tu proyecto
+                  {isEnglish ? 'Tell me about your project' : 'Contame sobre tu proyecto'}
                 </label>
 
                 <textarea
@@ -193,20 +193,18 @@ export default function Contact() {
                 className={styles.submitButton}
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Enviando...' : 'Enviar mensaje'}
+                {isSubmitting ? (isEnglish ? 'Sending...' : 'Enviando...') : (isEnglish ? 'Send message' : 'Enviar mensaje')}
               </button>
 
               {submitStatus === 'success' && (
                 <div id="form-status" className={styles.successMessage} role="status">
-                  ¡Gracias! Tu mensaje fue enviado correctamente. Me pondré en
-                  contacto con vos lo antes posible.
+                  {isEnglish ? 'Thank you! Your message was sent successfully. I will get back to you as soon as possible.' : '¡Gracias! Tu mensaje fue enviado correctamente. Me pondré en contacto con vos lo antes posible.'}
                 </div>
               )}
 
               {submitStatus === 'error' && (
                 <div id="form-status" className={styles.errorMessage} role="alert">
-                  Ocurrió un error al enviar el mensaje. Intentá nuevamente o
-                  escribime directamente a{' '}
+                  {isEnglish ? 'There was an error sending your message. Please try again or email me directly at ' : 'Ocurrió un error al enviar el mensaje. Intentá nuevamente o escribime directamente a '}
                   <strong>mililasschar@gmail.com</strong>.
                 </div>
               )}

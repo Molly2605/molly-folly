@@ -9,6 +9,7 @@ export interface PortfolioItem {
     heroImage: string;
     gallery: string[];
     description: string;
+    descriptionEn?: string;
     role: string[];
     timeline: string;
     tools: string[];
@@ -39,6 +40,8 @@ export const portfolioItems: PortfolioItem[] = [
 
         description:
             'Diseñé y desarrollé un sitio web responsive priorizando una experiencia de usuario simple e intuitiva. Organicé la información de forma estratégica e incorporé accesos directos a WhatsApp y un formulario de contacto para facilitar la comunicación con el vendedor, mejorando la accesibilidad a los canales de contacto y favoreciendo la conversión de visitantes en potenciales clientes.',
+        descriptionEn:
+            'I designed and developed a responsive website focused on a simple, intuitive user experience. I organized the information strategically and added WhatsApp and contact form shortcuts to improve communication with the seller, make contact channels more accessible, and help convert visitors into potential customers.',
 
         role: ['Web Developer', 'UX/UI Designer', 'Web Designer'],
 
@@ -84,6 +87,8 @@ export const portfolioItems: PortfolioItem[] = [
 
         description:
             'Desarrollé el rebranding completo de la identidad visual de la marca, creando un nuevo sistema gráfico, variantes del logotipo, packaging y piezas para redes sociales. El proyecto permitió modernizar la imagen de la tienda, mejorar la coherencia visual de la marca y fortalecer su presencia tanto en medios digitales como impresos.',
+        descriptionEn:
+            'I developed a complete rebrand of the visual identity, creating a new graphic system, logo variations, packaging, and social media assets. The project modernized the store image, improved visual consistency, and strengthened the brand across digital and print media.',
 
         role: ['UX/UI Designer', 'Brand Designer', 'Graphic Designer', 'Visual Identity Designer'],
 
@@ -120,6 +125,8 @@ export const portfolioItems: PortfolioItem[] = [
 
         description:
             'Diseñé y desarrollé mi primer portfolio profesional para presentar mis proyectos, habilidades y experiencia de forma clara y atractiva. Me encargué de la identidad visual, la experiencia de usuario y la implementación web, creando una plataforma responsive que fortaleció mi marca personal y mejoró la presentación de mi perfil ante recruiters y clientes.',
+        descriptionEn:
+            'I designed and developed my first professional portfolio to present my projects, skills, and experience clearly and attractively. I handled the visual identity, user experience, and web implementation, creating a responsive platform that strengthened my personal brand and improved how I presented my profile to recruiters and clients.',
 
         role: ['Web Developer', 'UX/UI Designer', 'Brand Designer'],
 
@@ -167,6 +174,8 @@ export const portfolioItems: PortfolioItem[] = [
 
         description:
             'Diseñé y desarrollé la experiencia UX/UI de un CRM para una agencia de viajes, además de liderar el equipo de desarrollo web y administrar la configuración de Salesforce. Definí flujos de usuario, arquitectura de la información y automatizaciones para optimizar los procesos internos, logrando una plataforma más intuitiva, eficiente y alineada con las necesidades del negocio.',
+        descriptionEn:
+            'I designed and developed the UX/UI experience for a travel agency CRM, led the web development team, and managed the Salesforce configuration. I defined user flows, information architecture, and automations to optimize internal processes and create a more intuitive, efficient platform aligned with business needs.',
 
         role: [
             'UX/UI Designer', 'Web Developer', 'CRM Salesforce Administrator', 'Salesforce Developer', 'Team Leader',
@@ -216,6 +225,8 @@ export const portfolioItems: PortfolioItem[] = [
 
         description:
             'Desarrollé una aplicación de e-commerce completamente funcional con autenticación de usuarios, carrito de compras y gestión de productos. El proyecto simuló un flujo real de compra, permitiéndome aplicar buenas prácticas de desarrollo web y crear una experiencia de usuario intuitiva, responsive y orientada a la conversión.',
+        descriptionEn:
+            'I developed a fully functional e-commerce application with user authentication, a shopping cart, and product management. The project simulated a real purchase flow, allowing me to apply web development best practices and create an intuitive, responsive, conversion-focused experience.',
 
         role: ['Web Developer', 'UX/UI Designer',],
 
@@ -263,6 +274,8 @@ export const portfolioItems: PortfolioItem[] = [
 
         description:
             'IA:MÆV es un caso de estudio de UX/UI enfocado en el diseño de una aplicación móvil impulsada por inteligencia artificial para ayudar a los usuarios a elegir outfits personalizados según su estilo, ocasión y clima. El proyecto abarcó todo el proceso de diseño centrado en el usuario, desde la investigación y definición del problema hasta el prototipado, validación con usuarios y creación de un Design System.',
+        descriptionEn:
+            'IA:MÆV is a UX/UI case study focused on designing an AI-powered mobile app that helps users choose personalized outfits based on their style, occasion, and weather. The project covered the complete user-centered design process, from research and problem definition to prototyping, user validation, and the creation of a design system.',
 
 
         role: [

@@ -90,7 +90,8 @@
   bottom: -4px;
   left: 0;
   width: 0;
-  height: 1px;
+  height: 4px;
+  border-radius: 999px;
   background: #D3968C;
   transition: width .3s ease;
 }
@@ -157,8 +158,40 @@
 /* HAMBURGER */
 .hamburger {
   display: none;
+}
+
+.actions {
+  display: flex;
   grid-column: 3;
+  gap: .85rem;
+  align-items: center;
   justify-self: end;
+}
+
+.languageSelector {
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  color: rgba(247, 244, 213, .55);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.languageSelector button {
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.languageSelector button:hover { color: #F7F4D5; }
+
+.activeLanguage {
+  color: #F7F4D5;
 }
 
 

@@ -4,10 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
+import { useLanguage } from './LanguageProvider';
 
 type MenuKey = 'services' | 'about' | null;
 
 export default function Navbar() {
+  const { locale, setLocale } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -40,9 +42,9 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`} aria-label="Navegación principal">
+    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`} aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
       <div className={styles.container}>
-        <Link href="/" className={styles.logo} aria-label="Ir al inicio" onClick={closeAll}>
+        <Link href="/" className={styles.logo} aria-label={locale === 'en' ? 'Go home' : 'Ir al inicio'} onClick={closeAll}>
           <Image
             src="/images/personal/mollyfolly-logo-ver-pink.png"
             alt="Milagros Belén Lasschar"
@@ -61,11 +63,11 @@ export default function Navbar() {
               aria-expanded={openMenu === 'services'}
               aria-controls="services-menu"
             >
-              Servicios <Chevron open={openMenu === 'services'} />
+              {locale === 'en' ? 'Services' : 'Servicios'} <Chevron open={openMenu === 'services'} />
             </button>
             <div id="services-menu" className={`${styles.dropdownMenu} ${openMenu === 'services' ? styles.open : ''}`}>
-              <Link href="/ux-ui" className={styles.dropdownItem} onClick={closeAll}>Diseño</Link>
-              <Link href="/developer" className={styles.dropdownItem} onClick={closeAll}>Desarrollo web</Link>
+              <Link href="/ux-ui" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Design' : 'Diseño'}</Link>
+              <Link href="/developer" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Web development' : 'Desarrollo web'}</Link>
             </div>
           </div>
 
@@ -76,33 +78,41 @@ export default function Navbar() {
               aria-expanded={openMenu === 'about'}
               aria-controls="about-menu"
             >
-              Sobre mí <Chevron open={openMenu === 'about'} />
+              {locale === 'en' ? 'About' : 'Sobre mí'} <Chevron open={openMenu === 'about'} />
             </button>
             <div id="about-menu" className={`${styles.dropdownMenu} ${openMenu === 'about' ? styles.open : ''}`}>
-              <Link href="/about" className={styles.dropdownItem} onClick={closeAll}>Sobre mí</Link>
-              <Link href="/about/education" className={styles.dropdownItem} onClick={closeAll}>Formación</Link>
+              <Link href="/about" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'About me' : 'Sobre mí'}</Link>
+              <Link href="/about/education" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Education' : 'Formación'}</Link>
               <Link href="/about/blog" className={styles.dropdownItem} onClick={closeAll}>Blog</Link>
             </div>
           </div>
 
           <Link href="/portfolio" className={styles.menuItem} onClick={closeAll}>Portfolio</Link>
-          <Link href="/contact" className={styles.menuItem} onClick={closeAll}>Contacto</Link>
+          <Link href="/contact" className={styles.menuItem} onClick={closeAll}>{locale === 'en' ? 'Contact' : 'Contacto'}</Link>
         </div>
 
-        <button
-          className={`${styles.hamburger} ${isMobileMenuOpen ? styles.active : ''}`}
-          onClick={() => {
-            setIsMobileMenuOpen((open) => !open);
-            setOpenMenu(null);
-          }}
-          aria-label={isMobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          <span />
-          <span />
-          <span />
-        </button>
+        <div className={styles.actions}>
+          <div className={styles.languageSelector} aria-label={locale === 'en' ? 'Language selector' : 'Selector de idioma'}>
+            <button type="button" className={locale === 'es' ? styles.activeLanguage : ''} onClick={() => setLocale('es')} aria-pressed={locale === 'es'} lang="es">ES</button>
+            <span aria-hidden="true">/</span>
+            <button type="button" className={locale === 'en' ? styles.activeLanguage : ''} onClick={() => setLocale('en')} aria-pressed={locale === 'en'} lang="en">EN</button>
+          </div>
+
+          <button
+            className={`${styles.hamburger} ${isMobileMenuOpen ? styles.active : ''}`}
+            onClick={() => {
+              setIsMobileMenuOpen((open) => !open);
+              setOpenMenu(null);
+            }}
+            aria-label={isMobileMenuOpen ? (locale === 'en' ? 'Close menu' : 'Cerrar menú') : (locale === 'en' ? 'Open menu' : 'Abrir menú')}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
       </div>
     </nav>
   );

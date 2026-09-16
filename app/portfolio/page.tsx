@@ -5,8 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './page.module.css';
 import { portfolioItems } from './data';
+import { useLanguage } from '@/components/LanguageProvider';
 
 export default function Portfolio() {
+  const { locale } = useLanguage();
   const [filter, setFilter] = useState<'All' | 'UX/UI' | 'Development'>('All');
 
   const categories = ['All', 'UX/UI', 'Development'] as const;
@@ -24,18 +26,18 @@ export default function Portfolio() {
 
         {/* Header */}
         <section className={styles.header}>
-          <p className={styles.eyebrow}>Selección de trabajos</p>
+          <p className={styles.eyebrow}>{locale === 'en' ? 'Selected work' : 'Selección de trabajos'}</p>
           <h1 className={styles.title}>
             Portfolio
           </h1>
 
           <p className={styles.subtitle}>
-            Proyectos de diseño y desarrollo web
+            {locale === 'en' ? 'Design and web development projects' : 'Proyectos de diseño y desarrollo web'}
           </p>
         </section>
 
         {/* Filters */}
-        <section className={styles.filters}>
+        <section className={styles.filters} aria-label={locale === 'en' ? 'Project filters' : 'Filtros de proyectos'}>
           {categories.map((category) => (
             <button
               key={category}
@@ -46,7 +48,7 @@ export default function Portfolio() {
               onClick={() => setFilter(category)}
               aria-pressed={filter === category}
             >
-              {category}
+              {category === 'All' ? (locale === 'en' ? 'All' : 'Todos') : category === 'Development' ? (locale === 'en' ? 'Development' : 'Desarrollo') : category}
             </button>
           ))}
         </section>

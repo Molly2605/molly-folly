@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { LanguageProvider } from "@/components/LanguageProvider";
 /*import "@n8n/chat/style.css";*/
 /* import LumyChat from "@/components/LumyChat"; */
 
@@ -45,12 +46,14 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${playfair.variable}`}>
       <body className="font-sans antialiased">
-        <Navbar />
+        <LanguageProvider>
+          <Navbar />
 
-        <main className="min-h-screen">{children}</main>
+          <main className="min-h-screen">{children}</main>
 
-        {/* 🤖 <LumyChat />*/}
-        <Footer />
+          {/* 🤖 <LumyChat />*/}
+          <Footer />
+        </LanguageProvider>
       </body>
     </html>
   );

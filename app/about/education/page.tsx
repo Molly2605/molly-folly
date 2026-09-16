@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import styles from './page.module.css';
+import { TranslatedText } from '@/components/LanguageProvider';
 
 const certificates = [
   {
@@ -72,13 +73,13 @@ export default function Education() {
     <main className={styles.education}>
       <div className={styles.container}>
         <section className={styles.header}>
-          <h1 className={styles.title}>Formación y certificaciones</h1>
+          <h1 className={styles.title}><TranslatedText es="Formación y certificaciones" en="Education and certifications" /></h1>
           <p className={styles.subtitle}>
-            Aprendizaje continuo en experiencia de usuario, desarrollo web, inteligencia artificial y tecnología.
+            <TranslatedText es="Aprendizaje continuo en experiencia de usuario, desarrollo web, inteligencia artificial y tecnología." en="Continuous learning in user experience, web development, artificial intelligence, and technology." />
           </p>
         </section>
 
-        <section className={styles.grid} aria-label="Certificados y formaciones">
+        <section className={styles.grid} aria-label="Certificates and education">
           {certificates.map((cert) => (
             <article key={cert.id} className={styles.card}>
               <div className={styles.imageWrapper}>
