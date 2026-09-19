@@ -3,21 +3,21 @@
   overflow: hidden;
   background: var(--color-background);
   border-top: 1px solid var(--color-line);
-  padding: 4rem 0 2rem;
-  margin-top: 8rem;
+  padding: 6rem 0 2rem;
+  margin-top: 10rem;
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 clamp(1.5rem, 5vw, 5rem);
 }
 
 .content {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 4rem;
-  margin-bottom: 3rem;
+  grid-template-columns: minmax(260px, 1.5fr) repeat(3, minmax(140px, 1fr));
+  gap: clamp(2rem, 5vw, 6rem);
+  margin-bottom: 5rem;
 }
 
 .section {
@@ -25,17 +25,107 @@
   flex-direction: column;
 }
 
-.title {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 700;
+.brandSection {
+  gap: 1rem;
+}
+
+.logo {
+  display: block;
+  width: fit-content;
   margin-bottom: 1rem;
+}
+
+.logo img {
+  display: block;
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+}
+
+.title {
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 0;
   color: var(--color-text);
+}
+
+.normalFooterName {
+  display: block;
+}
+
+:global(html:not([data-theme='argentina'])) .sectionTitle {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
+
+.argentinaFooterName {
+  display: none;
+  font-family: var(--font-sans);
+  font-size: .75em;
+  font-weight: 700;
+}
+
+.footerSurnameRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: .3em;
+}
+
+.footerMilagros {
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: -.055em;
+}
+
+.footerB,
+.footerL {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: .5;
+}
+
+.footerB {
+  font-size: 1.2em;
+}
+
+.footerLasschar {
+  display: inline-block;
+  margin-left: 0;
+  color: var(--color-accent);
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: .72em;
+  font-style: normal;
+}
+
+.footerL {
+  display: inline-block;
+  font-family: var(--font-script);
+  font-size: 1.7em;
+  font-style: italic;
+  transform: translateY(.08em);
 }
 
 .surname {
   color: var(--color-accent-warm);
+  font-family: var(--font-playfair);
+  font-weight: 700;
   font-style: italic;
+}
+
+:global(html[data-theme='argentina']) .surname {
+  font-family: var(--font-sans);
+}
+
+:global(html[data-theme='argentina']) .normalFooterName {
+  display: none;
+}
+
+:global(html[data-theme='argentina']) .argentinaFooterName {
+  display: inline;
 }
 
 .description {
@@ -44,6 +134,52 @@
   color: var(--color-muted);
   max-width: 300px;
   font-weight: 300;
+}
+
+.contactSection {
+  align-items: flex-start;
+}
+
+.email,
+.contactLink {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.email {
+  margin-bottom: 1.25rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contactLink {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  padding: .65rem 1.1rem;
+  border: 1px solid var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.contactLink:hover {
+  border-color: var(--color-text);
+  color: var(--color-background);
+  background: var(--color-text);
+  transform: translateY(-2px);
+}
+
+.contactLink span {
+  font-size: 1.2em;
 }
 
 .sectionTitle {
@@ -125,22 +261,17 @@
 }
 
 :global(html[data-theme='argentina']) .footer::before {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  height: 8px;
-  content: '';
-  opacity: .78;
-  background:
-    linear-gradient(135deg, transparent 25%, var(--color-accent) 25% 50%, transparent 50% 75%, var(--color-accent) 75%) 0 / 16px 8px,
-    linear-gradient(45deg, transparent 25%, var(--color-text) 25% 50%, transparent 50% 75%, var(--color-text) 75%) 8px 0 / 16px 8px;
+  display: none;
 }
 
 @media (max-width: 968px) {
   .content {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr;
     gap: 3rem;
+  }
+
+  .contactSection {
+    grid-column: 2 / -1;
   }
 }
 
@@ -152,6 +283,10 @@
   .content {
     grid-template-columns: 1fr;
     gap: 2.5rem;
+  }
+
+  .contactSection {
+    grid-column: auto;
   }
 
   .bottom {

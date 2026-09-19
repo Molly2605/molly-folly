@@ -3,12 +3,10 @@
   overflow: hidden;
   padding-top: 6.5rem;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 9% 35%, rgba(16, 86, 102, .48), transparent 26rem),
-    var(--color-background);
+  background: var(--color-background);
 }
 
-.about::before { position: absolute; top: 18rem; right: -11rem; width: 26rem; aspect-ratio: 1; border: 3px solid rgba(211, 150, 140, .28); border-radius: 50%; content: ''; }
+.about::before { display: none; }
 
 .container {
   position: relative;

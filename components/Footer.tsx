@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './Footer.module.css';
 import { TranslatedText } from './LanguageProvider';
 
@@ -7,15 +8,32 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.content}>
-          <div className={styles.section}>
-            <h3 className={styles.title}>Milagros Belén <span className={styles.surname}>Lasschar.</span></h3>
+          <div className={`${styles.section} ${styles.brandSection}`}>
+            <Link href="/" className={styles.logo} aria-label="Ir al inicio">
+              <Image
+                src="/images/personal/mollyfolly-logo-ver-pink.png"
+                alt="Milagros Belén Lasschar"
+                width={64}
+                height={64}
+              />
+            </Link>
+            <h3 className={styles.title} data-heading="brand">
+              <span className={styles.normalFooterName}>
+                <span className={styles.footerMilagros}>MILAGROS</span>
+                <span className={styles.footerSurnameRow}>
+                  <span className={styles.footerB}>B.</span>
+                  <span className={styles.footerLasschar}><span className={styles.footerL}>L</span><span>asschar.</span></span>
+                </span>
+              </span>
+              <span className={styles.argentinaFooterName}>Milagros Belén <span className={styles.surname}>Lasschar.</span></span>
+            </h3>
             <p className={styles.description}>
               <TranslatedText es="Interfaces claras, funcionales y con intención." en="Clear, functional interfaces with intention." />
             </p>
           </div>
 
           <div className={styles.section}>
-            <h4 className={styles.sectionTitle}><TranslatedText es="Páginas" en="Pages" /></h4>
+            <h4 className={styles.sectionTitle} data-heading="footer-section"><TranslatedText es="Páginas" en="Pages" /></h4>
             <nav className={styles.links}>
               <Link href="/about"><TranslatedText es="Sobre mí" en="About me" /></Link>
               <Link href="/ux-ui"><TranslatedText es="Diseño" en="Design" /></Link>
@@ -27,18 +45,26 @@ export default function Footer() {
           </div>
 
           <div className={styles.section}>
-            <h4 className={styles.sectionTitle}><TranslatedText es="Redes" en="Social" /></h4>
+            <h4 className={styles.sectionTitle} data-heading="footer-section"><TranslatedText es="Conectemos" en="Let's connect" /></h4>
             <div className={styles.social}>
               <a href="https://github.com/Molly2605" target="_blank" rel="noopener noreferrer" aria-label="Github" className={styles.socialLink}>
-                Github↗
+                Github
               </a>
               <a href="https://www.linkedin.com/in/milagros-lasschar-web-designer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={styles.socialLink}>
-                LinkedIn↗
+                LinkedIn
               </a>
               <a href="https://www.behance.net/milalasschar" target="_blank" rel="noopener noreferrer" aria-label="Behance" className={styles.socialLink}>
-                Behance↗
+                Behance
               </a>
             </div>
+          </div>
+
+          <div className={`${styles.section} ${styles.contactSection}`}>
+            <h4 className={styles.sectionTitle} data-heading="footer-section"><TranslatedText es="Trabajemos juntas" en="Let's work together" /></h4>
+            <a className={styles.email} href="mailto:milagroslasschar@gmail.com">milagroslasschar@gmail.com</a>
+            <Link href="/contact" className={styles.contactLink}>
+              <TranslatedText es="Escribime" en="Get in touch" />
+            </Link>
           </div>
         </div>
 

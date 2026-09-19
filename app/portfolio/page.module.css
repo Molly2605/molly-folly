@@ -4,21 +4,11 @@
   padding-top: 6.5rem;
   min-height: 100vh;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 92% 12%, rgba(211, 150, 140, .18), transparent 24rem),
-    var(--color-background);
+  background: var(--color-background);
 }
 
 .portfolio::before {
-  position: absolute;
-  z-index: 0;
-  top: 15rem;
-  left: -18rem;
-  width: 42rem;
-  aspect-ratio: 1;
-  border: 3px solid rgba(131, 153, 88, .32);
-  border-radius: 50%;
-  content: '';
+  display: none;
 }
 
 :global(html[data-theme='argentina']) .portfolio::before {
@@ -107,23 +97,21 @@
 /* Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1rem, 2vw, 1.5rem);
   margin-bottom: 8rem;
 }
 
 .item {
   position: relative;
-  grid-column: span 4;
+  grid-column: auto;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: 1px solid var(--color-line);
+  border: 0;
   border-radius: var(--radius-lg);
   animation: reveal 600ms ease-out both;
-  background: var(--color-surface);
+  background: var(--color-paper);
 }
-
-.item:nth-child(4n + 1) { grid-column: span 8; aspect-ratio: 16 / 10; }
 
 .imageContainer {
   position: absolute;
@@ -134,43 +122,43 @@
 }
 
 .image {
-  object-fit: cover;
-  transition: transform 0.6s ease;
-}
-
-.item:hover .image {
-  transform: scale(1.1);
+  object-fit: contain;
 }
 
 .overlay {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  background: linear-gradient(to top, color-mix(in srgb, var(--color-background) 95%, transparent), transparent);
-  color: var(--color-text);
-  transform: translateY(16px);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: var(--color-text);
+  color: var(--color-paper);
+  transform: none;
   opacity: 0;
-  transition: all 0.4s ease;
+  transition: opacity 0.3s ease;
+}
+
+:global(html:not([data-theme='argentina'])) .overlay {
+  background: var(--color-text);
+  color: var(--color-paper);
 }
 
 .item:hover .overlay {
-  transform: translateY(0);
   opacity: 1;
 }
 
-.itemTitle {
-  font-family: var(--font-serif);
+:global(html) h3.itemTitle {
+  font-family: var(--font-manrope), Manrope, sans-serif;
   font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-  margin-bottom: 0.5rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.05;
+  text-align: center;
 }
 
-.itemCategory {
-  font-size: 0.85rem;
-  opacity: 0.9;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+:global(html[data-theme='argentina']) .overlay {
+  background: var(--color-accent);
+  color: var(--color-text);
 }
 
 @media (max-width: 968px) {
@@ -178,7 +166,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  .item, .item:nth-child(4n + 1) { grid-column: auto; }
+  .item { grid-column: auto; }
 }
 
 @media (max-width: 768px) {
@@ -204,12 +192,11 @@
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  .item, .item:nth-child(4n + 1) { grid-column: auto; aspect-ratio: 4 / 5; }
-  .overlay { transform: none; opacity: 1; }
+  .item { grid-column: auto; aspect-ratio: 4 / 5; }
+  .overlay { opacity: 0; }
 }
 
 .item:focus-visible .overlay {
-  transform: translateY(0);
   opacity: 1;
 }
 

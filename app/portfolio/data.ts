@@ -70,7 +70,7 @@ export const portfolioItems: PortfolioItem[] = [
     {
         id: 2,
         slug: 'ikigai',
-        title: 'Ikigai',
+        title: 'IKIGAI',
         category: 'UX/UI',
 
         previewImage:
@@ -108,7 +108,7 @@ export const portfolioItems: PortfolioItem[] = [
     {
         id: 3,
         slug: 'mi-primer-portfolio-web',
-        title: 'Mi primer PORTFOLIO WEB 2023',
+        title: 'PRIMER PORTFOLIO',
         category: 'Development',
 
         previewImage:
@@ -154,7 +154,7 @@ export const portfolioItems: PortfolioItem[] = [
     {
         id: 1,
         slug: 'latitud-sur',
-        title: 'Latitud Sur',
+        title: 'LATITUD SUR',
         category: ['UX/UI', 'Development'],
 
         // Imagen de la grilla
@@ -208,7 +208,7 @@ export const portfolioItems: PortfolioItem[] = [
     {
         id: 4,
         slug: 'e-commerce',
-        title: 'E-COMMERCE',
+        title: 'SHOP ADA',
         category: 'Development',
 
         previewImage:
@@ -256,7 +256,7 @@ export const portfolioItems: PortfolioItem[] = [
     {
         id: 6,
         slug: 'ia-maev',
-        title: 'IA:Maev',
+        title: 'IA:MÆV',
         category: 'UX/UI',
 
         previewImage:

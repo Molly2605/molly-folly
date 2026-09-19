@@ -17,10 +17,9 @@ const services = [
 ];
 
 const projects = [
-  { href: '/portfolio/latitud-sur', image: '/images/work/latitud-sur/latitud-sur-preview.png', title: 'Latitud Sur', category: 'UX/UI · Desarrollo', categoryEn: 'UX/UI · Development' },
-  { href: '/portfolio/ikigai', image: '/images/work/ikigai/ikigai-preview.png', title: 'Ikigai', category: 'Branding · UX/UI' },
-  { href: '/portfolio/mi-primer-portfolio-web', image: '/images/personal/portfolio-img.png', title: 'Portfolio 2023', category: 'Diseño · Desarrollo', categoryEn: 'Design · Development' },
-  { href: '/portfolio/keynova', image: '/images/work/keynova/keynova-preview.png', title: 'Keynova', category: 'Desarrollo web', categoryEn: 'Web development' },
+  { href: '/portfolio/latitud-sur', image: '/images/work/latitud-sur/latitud-sur-preview.png', title: 'LATITUD SUR', category: 'UX/UI · Desarrollo', categoryEn: 'UX/UI · Development' },
+  { href: '/portfolio/ikigai', image: '/images/work/ikigai/ikigai-preview.png', title: 'IKIGAI', category: 'Branding · UX/UI' },
+  { href: '/portfolio/keynova', image: '/images/work/keynova/keynova-preview.png', title: 'KEYNOVA', category: 'Desarrollo web', categoryEn: 'Web development' },
 ];
 
 const blogTranslations: Record<string, { title: string; excerpt: string }> = {
@@ -36,13 +35,34 @@ export default function Home() {
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div className={styles.heroGlow} aria-hidden="true" />
+        <Image
+          src="/images/personal/holographic-whale.svg"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, 70vw"
+          className={styles.marineVisual}
+          aria-hidden="true"
+        />
         <div className={styles.heroContent}>
           <div className={styles.heroCopy}>
-            <h1 id="hero-title" className={styles.heroTitle}><span className={styles.nameFirst}>Milagros Belén</span> <span className={styles.italic}>Lasschar.</span></h1>
+            <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
+              <span className={styles.normalName}>
+                <span className={styles.nameMilagros}>MILAGROS</span>
+                <span className={styles.nameSurnameRow}>
+                  <span className={styles.nameB}>B.</span>
+                  <span className={styles.nameLasschar}><span className={styles.nameInitial}>L</span><span className={styles.nameAsschar}>asschar.</span></span>
+                </span>
+              </span>
+              <span className={styles.argentinaName}>
+                <span className={styles.nameFirst}>Milagros Belén</span>{' '}
+                <span className={styles.italic}>Lasschar.</span>
+              </span>
+            </h1>
             <p className={styles.heroSubtitle}><TranslatedText es="Hola, soy Milagros, me dicen Molly. Soy diseñadora gráfica, UX/UI y Software Developer." en="Hi, I’m Milagros, but people call me Molly. I’m a graphic designer, UX/UI designer, and Software Developer." /></p>
             <div className={styles.heroActions}>
               <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
-              <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /> <span aria-hidden="true">→</span></Link>
+              <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /></Link>
             </div>
           </div>
         </div>
@@ -54,7 +74,7 @@ export default function Home() {
             <Link href={service.href} className={styles.serviceLink}>
               <div className={styles.serviceImage}><Image src={service.image} alt="" fill sizes="(max-width: 968px) 100vw, 50vw" className={styles.image} /></div>
               <div className={styles.serviceContent}>
-                <h2 className={styles.serviceTitle}><TranslatedText es={service.title} en={service.titleEn} /></h2>
+                <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
                 <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
                 <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /> <span aria-hidden="true">→</span></span>
               </div>
@@ -65,14 +85,16 @@ export default function Home() {
 
       <section className={styles.portfolioPreview} aria-labelledby="selected-projects">
         <div className={styles.sectionHeader}>
-          <div><h2 id="selected-projects" className={styles.sectionTitle}><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
+          <div><h2 id="selected-projects" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
           <Link href="/portfolio" className={styles.viewAll}><TranslatedText es="Ver todos" en="View all" /> <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.portfolioGrid}>
           {projects.map((project) => (
             <Link key={project.href} href={project.href} className={styles.portfolioItem}>
-              <div className={styles.portfolioImage}><Image src={project.image} alt={`Project ${project.title}`} fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} /></div>
-              <div className={styles.portfolioOverlay}><h3 className={styles.portfolioTitle}>{project.title}</h3><p className={styles.portfolioCategory}><TranslatedText es={project.category} en={project.categoryEn ?? project.category} /></p></div>
+              <div className={styles.portfolioImage}>
+                <Image src={project.image} alt={`Project ${project.title}`} fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} />
+                <div className={styles.portfolioOverlay}><h3 className={styles.portfolioTitle}>{project.title}</h3></div>
+              </div>
             </Link>
           ))}
         </div>
@@ -81,7 +103,7 @@ export default function Home() {
       <section className={styles.blogPreview} aria-labelledby="blog-title">
         <div className={styles.sectionHeader}>
           <div>
-            <h2 id="blog-title" className={styles.sectionTitle}><TranslatedText es="Blog" en="Blog" /></h2>
+            <h2 id="blog-title" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Blog" en="Blog" /></h2>
             <p className={styles.blogIntro}><TranslatedText es="Un espacio donde comparto eventos, mi recorrido profesional y todo lo que voy aprendiendo en el camino." en="A space where I share events, my professional journey, and everything I learn along the way." /></p>
           </div>
           <Link href="/about/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
@@ -92,7 +114,7 @@ export default function Home() {
             return (
             <Link key={post.slug} href={`/about/blog/${post.slug}`} className={styles.blogPost}>
               <span className={styles.blogTag} data-category={category}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
-              <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span><TranslatedText es="Leer artículo" en="Read article" /> <span aria-hidden="true">→</span></span>
+              <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span className={styles.readArticle}><TranslatedText es="Leer artículo" en="Read article" /> <span aria-hidden="true">→</span></span>
             </Link>
             );
           })}

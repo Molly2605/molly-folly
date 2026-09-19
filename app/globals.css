@@ -82,21 +82,22 @@
    🧠 FONTS
 ========================= */
 :root {
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-serif: var(--font-manrope), Manrope, sans-serif;
   --font-sans: var(--font-manrope), Manrope, sans-serif;
-  --color-background: #0A3323;
-  --color-surface: #105666;
-  --color-text: #F7F4D5;
-  --color-accent: #839958;
-  --color-accent-warm: #D3968C;
-  --color-muted: #D3968C;
-  --color-paper: #F7F4D5;
-  --color-ink: #0A3323;
-  --color-line: rgba(247, 244, 213, 0.16);
+  --color-background: #B9CCDE;
+  --color-surface: #F1E2CF;
+  --color-text: #7A1111;
+  --color-accent: #F1E2CF;
+  --color-accent-warm: #9A1717;
+  --color-muted: #7A1111;
+  --color-paper: #F1E2CF;
+  --color-ink: #7A1111;
+  --color-line: rgba(122, 17, 17, 0.28);
   --content-width: 1280px;
-  --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 28px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
 }
 
 html:not([data-theme='argentina']) h1,
@@ -105,8 +106,20 @@ html:not([data-theme='argentina']) h3,
 html:not([data-theme='argentina']) h4,
 html:not([data-theme='argentina']) h5,
 html:not([data-theme='argentina']) h6 {
-  font-family: var(--font-manrope);
+  font-family: var(--font-manrope), Manrope, sans-serif;
   font-weight: 700;
+}
+
+html:not([data-theme='argentina']) h3[data-heading='brand'] {
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-weight: 700;
+}
+
+html:not([data-theme='argentina']) [data-heading='script-title']::first-letter {
+  font-family: var(--font-script);
+  font-size: 1.35em;
+  font-style: italic;
+  letter-spacing: .18em;
 }
 
 @keyframes slideUp {
@@ -136,12 +149,14 @@ html {
 
 body {
   color: var(--color-text);
-  background:
-    radial-gradient(circle at 85% 2%, rgba(16, 86, 102, 0.46), transparent 29rem),
-    var(--color-background);
+  background: var(--color-background);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+p {
+  font-family: var(--font-manrope), Manrope, sans-serif;
 }
 
 html,
@@ -158,6 +173,7 @@ textarea {
 }
 
 html[data-theme='argentina'] {
+  --font-serif: var(--font-montserrat), Montserrat, sans-serif;
   --font-sans: var(--font-montserrat), Montserrat, sans-serif;
   --color-background: #f4f0e6;
   --color-surface: #ffffff;
@@ -176,10 +192,63 @@ html[data-theme='argentina'] {
 
 html[data-theme='argentina'] body {
   background-color: var(--color-background);
-  background-image:
-    repeating-linear-gradient(0deg, rgba(23, 33, 61, 0.018) 0 1px, transparent 1px 4px),
-    repeating-linear-gradient(90deg, rgba(117, 170, 219, 0.025) 0 1px, transparent 1px 5px),
-    radial-gradient(circle at 10% 7%, rgba(117, 170, 219, 0.24), transparent 26rem);
+  background-image: radial-gradient(circle at 10% 7%, rgba(117, 170, 219, 0.24), transparent 26rem);
+}
+
+html[data-theme='argentina'] body::before,
+html[data-theme='argentina'] body::after {
+  position: fixed;
+  z-index: 25;
+  top: 0;
+  bottom: 0;
+  width: clamp(36px, 5vw, 66px);
+  content: '';
+  pointer-events: none;
+  opacity: .9;
+  animation: argentinaConfettiFall 2.8s ease-in-out infinite alternate;
+  background:
+    linear-gradient(28deg, transparent 42%, #ffffff 43% 68%, transparent 69%) 50% 8% / 9px 18px no-repeat,
+    linear-gradient(112deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 20% 22% / 8px 14px no-repeat,
+    radial-gradient(circle, #75AADB 0 48%, transparent 51%) 72% 38% / 9px 9px no-repeat,
+    linear-gradient(158deg, transparent 42%, #ffffff 43% 68%, transparent 69%) 42% 56% / 8px 16px no-repeat,
+    linear-gradient(42deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 78% 76% / 8px 13px no-repeat,
+    radial-gradient(circle, #75AADB 0 48%, transparent 51%) 25% 91% / 8px 8px no-repeat,
+    linear-gradient(76deg, transparent 40%, #ffffff 41% 66%, transparent 67%) 84% 15% / 7px 13px no-repeat,
+    linear-gradient(145deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 8% 44% / 8px 15px no-repeat,
+    radial-gradient(circle, #75AADB 0 48%, transparent 51%) 58% 67% / 7px 7px no-repeat,
+    linear-gradient(18deg, transparent 40%, #ffffff 41% 66%, transparent 67%) 32% 83% / 8px 14px no-repeat,
+    radial-gradient(circle, #f2c94c 0 48%, transparent 51%) 12% 4% / 8px 8px no-repeat,
+    linear-gradient(132deg, transparent 40%, #75AADB 41% 66%, transparent 67%) 68% 28% / 9px 15px no-repeat,
+    linear-gradient(62deg, transparent 40%, #ffffff 41% 66%, transparent 67%) 18% 63% / 8px 14px no-repeat,
+    radial-gradient(circle, #75AADB 0 48%, transparent 51%) 88% 49% / 9px 9px no-repeat,
+    linear-gradient(26deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 48% 96% / 8px 15px no-repeat,
+    linear-gradient(166deg, transparent 40%, #ffffff 41% 66%, transparent 67%) 92% 88% / 8px 14px no-repeat,
+    radial-gradient(circle, #ffffff 0 48%, transparent 51%) 42% 34% / 8px 8px no-repeat,
+    linear-gradient(92deg, transparent 40%, #75AADB 41% 66%, transparent 67%) 74% 72% / 8px 14px no-repeat;    
+}
+
+html[data-theme='argentina'] body::before { left: 0; }
+html[data-theme='argentina'] body::after {
+  right: 0;
+  animation-name: argentinaConfettiFallRight;
+  animation-delay: -1.4s;
+}
+
+@keyframes argentinaConfettiFall {
+  from { transform: translateY(-18px) rotate(-1deg) scale(2.5); }
+  to { transform: translateY(18px) rotate(1deg) scale(2.5); }
+}
+
+@keyframes argentinaConfettiFallRight {
+  from { transform: translateY(-18px) rotate(1deg) scale(2.5) scaleX(-1); }
+  to { transform: translateY(18px) rotate(-1deg) scale(2.5) scaleX(-1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme='argentina'] body::before,
+  html[data-theme='argentina'] body::after {
+    animation: none;
+  }
 }
 
 html[data-theme='argentina'] main {
@@ -217,7 +286,7 @@ html[data-theme='argentina'] h6 {
 
 html[data-theme='argentina'] h1::after,
 html[data-theme='argentina'] h2::after {
-  display: block;
+  display: none;
   width: min(210px, 56%);
   height: 17px;
   margin: 0.65rem auto 0;
@@ -257,6 +326,17 @@ textarea {
 a,
 button {
   -webkit-tap-highlight-color: transparent;
+}
+
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    cursor: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -26,7 +26,7 @@ export default function Portfolio() {
 
         {/* Header */}
         <section className={styles.header}>
-          <h1 className={styles.title}>
+          <h1 className={styles.title} data-heading="script-title">
             Portfolio
           </h1>
 
@@ -70,14 +70,9 @@ export default function Portfolio() {
                 />
 
                 <div className={styles.overlay}>
-                  <h3 className={styles.itemTitle}>
-                    {item.title}
-                  </h3>
-
-                  <p className={styles.itemCategory}>
-                    {item.category}
-                  </p>
+                  <h3 className={styles.itemTitle}>{item.title}</h3>
                 </div>
+
               </div>
             </Link>
           ))}

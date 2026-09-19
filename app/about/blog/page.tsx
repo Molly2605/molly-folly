@@ -18,7 +18,7 @@ export default function Blog() {
     <main className={styles.blog}>
       <div className={styles.container}>
         <section className={styles.header}>
-          <h1 className={styles.title}>Blog</h1>
+          <h1 className={styles.title} data-heading="script-title">Blog</h1>
           <p className={styles.subtitle}><TranslatedText es="Pensamientos sobre diseño y desarrollo web" en="Thoughts on design and web development" /></p>
         </section>
         <div className={styles.filters} role="group" aria-label="Filtrar artículos por categoría">

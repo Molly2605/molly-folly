@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Inter, Manrope, Montserrat, Playfair_Display } from "next/font/google";
+import { Bodoni_Moda, Inter, Italianno, Manrope, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import CursorDot from "@/components/CursorDot";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ArgentinaModeProvider } from "@/components/ArgentinaModeProvider";
 /*import "@n8n/chat/style.css";*/
@@ -16,7 +17,7 @@ const inter = Inter({
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -29,6 +30,19 @@ const montserrat = Montserrat({
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+const editorial = Bodoni_Moda({
+  subsets: ["latin"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
+const script = Italianno({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -57,8 +71,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable}`}>
+    <html lang="es" className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable} ${editorial.variable} ${script.variable}`}>
       <body className="font-sans antialiased">
+        <CursorDot />
         <ArgentinaModeProvider>
           <LanguageProvider>
             <Navbar />

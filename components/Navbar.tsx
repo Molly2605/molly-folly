@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
 import { useLanguage } from './LanguageProvider';
@@ -12,6 +13,7 @@ type MenuKey = 'services' | 'about' | null;
 export default function Navbar() {
   const { locale, setLocale } = useLanguage();
   const { isArgentinaMode, toggleArgentinaMode } = useArgentinaMode();
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -85,11 +87,11 @@ export default function Navbar() {
             <div id="about-menu" className={`${styles.dropdownMenu} ${openMenu === 'about' ? styles.open : ''}`}>
               <Link href="/about" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'About me' : 'Sobre mí'}</Link>
               <Link href="/about/education" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Education' : 'Formación'}</Link>
-              <Link href="/about/blog" className={styles.dropdownItem} onClick={closeAll}>Blog</Link>
             </div>
           </div>
 
           <Link href="/portfolio" className={styles.menuItem} onClick={closeAll}>Portfolio</Link>
+          <Link href="/about/blog" className={`${styles.menuItem} ${pathname.startsWith('/about/blog') ? styles.menuItemActive : ''}`} onClick={closeAll}>Blog</Link>
           <Link href="/contact" className={styles.menuItem} onClick={closeAll}>{locale === 'en' ? 'Contact' : 'Contacto'}</Link>
         </div>
 

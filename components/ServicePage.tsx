@@ -33,7 +33,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
         <Image src={content.heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
-          <h1>{isEnglish ? content.titleEn ?? content.title : content.title}</h1>
+          <h1 data-heading="script-title">{isEnglish ? content.titleEn ?? content.title : content.title}</h1>
           <p>{isEnglish ? content.subtitleEn ?? content.subtitle : content.subtitle}</p>
         </div>
       </section>
@@ -60,7 +60,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
 function ContentGrid({ title, items, numbered = false, compact = false, isEnglish }: { title: string; items: ServiceItem[]; numbered?: boolean; compact?: boolean; isEnglish: boolean }) {
   return (
     <section className={`${styles.section} ${compact ? styles.compact : ''}`}>
-      <h2>{title}</h2>
+      <h2 data-heading="script-title">{title}</h2>
       <div className={styles.grid}>
         {items.map((item, index) => (
           <article className={styles.card} key={item.title}>
