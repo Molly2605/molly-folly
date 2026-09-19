@@ -41,7 +41,7 @@ export default function Home() {
             <h1 id="hero-title" className={styles.heroTitle}><span className={styles.nameFirst}>Milagros Belén</span> <span className={styles.italic}>Lasschar.</span></h1>
             <p className={styles.heroSubtitle}><TranslatedText es="Hola, soy Milagros, me dicen Molly. Soy diseñadora gráfica, UX/UI y Software Developer." en="Hi, I’m Milagros, but people call me Molly. I’m a graphic designer, UX/UI designer, and Software Developer." /></p>
             <div className={styles.heroActions}>
-              <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /> <span aria-hidden="true">↗</span></Link>
+              <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
               <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /> <span aria-hidden="true">→</span></Link>
             </div>
           </div>
@@ -80,7 +80,10 @@ export default function Home() {
 
       <section className={styles.blogPreview} aria-labelledby="blog-title">
         <div className={styles.sectionHeader}>
-          <div><h2 id="blog-title" className={styles.sectionTitle}><TranslatedText es="Eventos, formación y más" en="Events, learning, and more" /></h2></div>
+          <div>
+            <h2 id="blog-title" className={styles.sectionTitle}><TranslatedText es="Blog" en="Blog" /></h2>
+            <p className={styles.blogIntro}><TranslatedText es="Un espacio donde comparto eventos, mi recorrido profesional y todo lo que voy aprendiendo en el camino." en="A space where I share events, my professional journey, and everything I learn along the way." /></p>
+          </div>
           <Link href="/about/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.blogGrid}>

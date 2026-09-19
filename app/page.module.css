@@ -163,10 +163,17 @@
 }
 
 .textButton {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border: 1px solid var(--color-accent);
   color: var(--color-text);
-  font-size: 0.78rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
 }
@@ -242,14 +249,19 @@
 
 .serviceLinkText,
 .viewAll {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
   margin-top: 1.5rem;
+  padding: .9rem 1.25rem;
   color: var(--color-accent);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-decoration: none;
   text-transform: uppercase;
+  border: 1px solid var(--color-accent);
 }
 
 .sectionHeader {
@@ -265,9 +277,22 @@
   line-height: 1;
 }
 
+.blogIntro {
+  max-width: 560px;
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
 .viewAll {
   flex: none;
   margin: 0;
+}
+
+.viewAll span {
+  font-size: 1.3em;
+  line-height: 1;
 }
 
 .portfolioGrid {

@@ -83,7 +83,7 @@
 ========================= */
 :root {
   --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), Manrope, sans-serif;
   --color-background: #0A3323;
   --color-surface: #105666;
   --color-text: #F7F4D5;
@@ -97,6 +97,16 @@
   --radius-sm: 10px;
   --radius-md: 18px;
   --radius-lg: 28px;
+}
+
+html:not([data-theme='argentina']) h1,
+html:not([data-theme='argentina']) h2,
+html:not([data-theme='argentina']) h3,
+html:not([data-theme='argentina']) h4,
+html:not([data-theme='argentina']) h5,
+html:not([data-theme='argentina']) h6 {
+  font-family: var(--font-manrope);
+  font-weight: 700;
 }
 
 @keyframes slideUp {
@@ -148,6 +158,7 @@ textarea {
 }
 
 html[data-theme='argentina'] {
+  --font-sans: var(--font-montserrat), Montserrat, sans-serif;
   --color-background: #f4f0e6;
   --color-surface: #ffffff;
   --color-text: #17213d;
@@ -195,7 +206,12 @@ html[data-theme='argentina'] main::after { bottom: 0; }
 
 html[data-theme='argentina'] h1,
 html[data-theme='argentina'] h2,
-html[data-theme='argentina'] h3 {
+html[data-theme='argentina'] h3,
+html[data-theme='argentina'] h4,
+html[data-theme='argentina'] h5,
+html[data-theme='argentina'] h6 {
+  font-family: var(--font-montserrat);
+  font-weight: 700;
   letter-spacing: 0;
 }
 

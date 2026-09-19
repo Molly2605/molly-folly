@@ -4,25 +4,33 @@ import { TranslatedText } from '@/components/LanguageProvider';
 
 const certificates = [
   {
+    id: 10,
+    title: 'Gemini Academy',
+    institution: 'AMPLIFICA (GOOGLE PARTNER)',
+    year: '2026',
+    description: 'Programa sobre los principios fundamentales y estrategias para el uso profesional de la Inteligencia Artificial de Google Workspace con Gemini.',
+    image: '/images/certificates/certificate-gemini-academy.png',
+  },
+  {
     id: 9,
     title: 'Foundations of User Experience (UX) Design',
     institution: 'GOOGLE | COURSERA',
     year: '2026',
-    image: '/images/certificates/google-ux-design-formation.png',
+    image: '/images/certificates/google-ux-design.png',
   },
   {
     id: 8,
     title: 'IA HERO Bootcamp',
     institution: 'BANCO GALICIA | JUMP EDUCACIÓN | MEDIA CHICAS',
     year: '2026',
-    image: '/images/certificates/bootcamp-certificated-IA-HERO.png',
+    image: '/images/certificates/bootcamp-certificated-galicia.ia-hero.png',
   },
   {
     id: 7,
     title: 'SEO Para IA y Google',
     institution: 'BIG SCHOOL',
     year: '2026',
-    image: '/images/certificates/certificado-milagros-lasschar-seo.jpg',
+    image: '/images/certificates/certificado-seo.png',
   },
   {
     id: 6,
@@ -94,6 +102,7 @@ export default function Education() {
               <div className={styles.info}>
                 <h2 className={styles.cardTitle}>{cert.title}</h2>
                 <p className={styles.cardMeta}>{cert.institution} — {cert.year}</p>
+                    {'description' in cert && <p className={styles.cardDescription}>{cert.description}</p>}
               </div>
             </article>
           ))}

@@ -179,6 +179,7 @@
   color: var(--color-text);
   background: transparent;
   cursor: pointer;
+  font-family: var(--font-sans);
   font-size: .64rem;
   font-weight: 700;
   letter-spacing: .06em;
@@ -206,6 +207,7 @@
   gap: .35rem;
   align-items: center;
   color: color-mix(in srgb, var(--color-text) 55%, transparent);
+  font-family: var(--font-sans);
   font-size: .72rem;
   font-weight: 700;
   letter-spacing: .1em;
@@ -243,7 +245,12 @@
 
   .container {
     width: min(100% - 1rem, 1280px);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     padding: .55rem .8rem;
+  }
+
+  .actions {
+    gap: .35rem;
   }
 
   .argentinaToggle {
@@ -265,13 +272,13 @@
   }
 
   .logo img {
-    width: 60px;
-    height: 60px;
+    width: 48px;
+    height: 48px;
   }
 
   .menu {
     position: fixed;
-    top: 5.4rem;
+    top: 4.75rem;
     left: 0.75rem;
     right: 0.75rem;
     display: flex;
@@ -295,7 +302,8 @@
   }
 
   .menu.mobileOpen {
-    max-height: 600px;
+    max-height: calc(100dvh - 5.5rem);
+    overflow-y: auto;
     opacity: 1;
     visibility: visible;
   }

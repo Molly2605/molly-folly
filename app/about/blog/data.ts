@@ -22,7 +22,7 @@ export const blogPosts: BlogPost[] = [
       Durante el curso reforcé conceptos como investigación de usuarios, empatía, design thinking, accesibilidad, wireframes, prototipos y el proceso de diseño para crear productos digitales útiles, intuitivos e inclusivos.
 
       Esta certificación representa un nuevo paso en mi crecimiento profesional como UX/UI Designer y reafirma mi compromiso con el aprendizaje continuo y la creación de experiencias digitales que aporten valor a las personas.`,
-    image: '/images/certificates/google-ux-design-formation.png',
+    image: '/images/certificates/google-ux-design.png',
     date: '2026',
     linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7490844791149355008/',
   },
@@ -62,7 +62,7 @@ export const blogPosts: BlogPost[] = [
   Esta experiencia reforzó una idea que forma parte de mi forma de trabajar: la IA no reemplaza el proceso creativo ni el pensamiento estratégico, sino que puede convertirse en una herramienta para potenciar la creatividad, mejorar procesos y permitirnos enfocarnos en resolver problemas de mayor valor.
 
   Me llevo nuevas herramientas y perspectivas para seguir integrando inteligencia artificial dentro de mis procesos de diseño, desarrollo y creación de experiencias digitales.`,
-    image: '/images/certificates/bootcamp-certificated-IA-HERO.png',
+    image: '/images/certificates/bootcamp-certificated-galicia.ia-hero.png',
     date: '2026',
     linkedinUrl: 'https://www.linkedin.com/posts/milagros-lasschar-web-designer_inteligenciaartificial-ai-automation-activity-7473153760307920897-ymdU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXL_esBh38m59a2-ftKuM1os7jJ47Xm6dA',
   },

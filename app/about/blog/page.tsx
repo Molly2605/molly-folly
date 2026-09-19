@@ -1,10 +1,19 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
-import { blogPosts, getBlogCategory } from './data';
+import { useState } from 'react';
+import { blogPosts, getBlogCategory, type BlogCategory } from './data';
 import styles from './page.module.css';
 import { TranslatedText } from '@/components/LanguageProvider';
 
 export default function Blog() {
+  const [selectedCategory, setSelectedCategory] = useState<BlogCategory | 'Todos'>('Todos');
+  const categories: Array<BlogCategory | 'Todos'> = ['Todos', 'Formación', 'Eventos', 'Trabajos'];
+  const filteredPosts = selectedCategory === 'Todos'
+    ? blogPosts
+    : blogPosts.filter((post) => getBlogCategory(post) === selectedCategory);
+
   return (
     <main className={styles.blog}>
       <div className={styles.container}>
@@ -12,8 +21,24 @@ export default function Blog() {
           <h1 className={styles.title}>Blog</h1>
           <p className={styles.subtitle}><TranslatedText es="Pensamientos sobre diseño y desarrollo web" en="Thoughts on design and web development" /></p>
         </section>
+        <div className={styles.filters} role="group" aria-label="Filtrar artículos por categoría">
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={`${styles.filterButton} ${selectedCategory === category ? styles.activeFilter : ''}`}
+              onClick={() => setSelectedCategory(category)}
+              aria-pressed={selectedCategory === category}
+            >
+              <TranslatedText
+                es={category}
+                en={category === 'Todos' ? 'All' : category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'}
+              />
+            </button>
+          ))}
+        </div>
         <section className={styles.list} aria-label="Blog articles">
-          {blogPosts.map((post) => {
+          {filteredPosts.map((post) => {
             const category = getBlogCategory(post);
             return (
               <Link key={post.slug} href={`/about/blog/${post.slug}`}>
