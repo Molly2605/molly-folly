@@ -7,8 +7,8 @@ import { blogPosts, getBlogCategory } from './about/blog/data';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Desarrolladora web y UX/UI Designer',
-  description: 'Milagros Belén Lasschar diseña y desarrolla experiencias digitales claras, rápidas y accesibles.',
+  title: 'Software Developer and UX/UI Designer',
+  description: 'Milagros Belén Lasschar es Software Developer. Actualmente trabaja en VV Consulting y cuenta con experiencia en React, Next.js, TypeScript, APIs, automatización y Salesforce CRM.',
 };
 
 const services = [
@@ -32,104 +32,107 @@ const homeImages = [...services.map(({ image }) => image), ...projects.map(({ im
 export default function Home() {
   return (
     <HomeReveal images={homeImages}>
-    <div className={styles.home}>
-      <section className={styles.hero} aria-labelledby="hero-title">
-        <div className={styles.heroGlow} aria-hidden="true" />
-        <Image
-          src="/images/personal/holographic-whale.svg"
-          alt=""
-          fill
-          priority
-          sizes="(max-width: 768px) 100vw, 70vw"
-          className={styles.marineVisual}
-          aria-hidden="true"
-        />
-        <div className={styles.heroContent}>
-          <div className={styles.heroCopy}>
-            <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
-              <span className={styles.normalName}>
-                <span className={styles.nameMilagros}>MILAGROS</span>
-                <span className={styles.nameSurnameRow}>
-                  <span className={styles.nameB}>B.</span>
-                  <span className={styles.nameLasschar}><span className={styles.nameInitial}>L</span><span className={styles.nameAsschar}>asschar.</span></span>
+      <div className={styles.home}>
+        <section className={styles.hero} aria-labelledby="hero-title">
+          <div className={styles.heroGlow} aria-hidden="true" />
+          <Image
+            src="/images/personal/holographic-whale.svg"
+            alt=""
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 70vw"
+            className={styles.marineVisual}
+            aria-hidden="true"
+          />
+          <div className={styles.heroContent}>
+            <div className={styles.heroCopy}>
+              <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
+                <span className={styles.normalName}>
+                  <span className={styles.nameMilagros}>MILAGROS</span>
+                  <span className={styles.nameSurnameRow}>
+                    <span className={styles.nameB}>B.</span>
+                    <span className={styles.nameLasschar}><span className={styles.nameInitial}>L</span><span className={styles.nameAsschar}>asschar.</span></span>
+                  </span>
                 </span>
-              </span>
-              <span className={styles.argentinaName}>
-                <span className={styles.nameFirst}>Milagros Belén</span>{' '}
-                <span className={styles.italic}>Lasschar.</span>
-              </span>
-            </h1>
-            <p className={styles.heroSubtitle}><TranslatedText es="Hola, soy Milagros, me dicen Molly. Soy diseñadora gráfica, UX/UI y Software Developer." en="Hi, I’m Milagros, but people call me Molly. I’m a graphic designer, UX/UI designer, and Software Developer." /></p>
-            <div className={styles.heroActions}>
-              <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
-              <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /></Link>
+                <span className={styles.argentinaName}>
+                  <span className={styles.nameFirst}>Milagros Belén</span>{' '}
+                  <span className={styles.italic}>Lasschar.</span>
+                </span>
+              </h1>
+              <p className={styles.heroSubtitle}><TranslatedText
+                es="Hola, soy Milagros, me dicen Molly. Soy Software Developer, con experiencia en desarrollo web y UX/UI."
+                en="Hi, I’m Milagros, but people call me Molly. I’m a Software Developer with experience in web development and UX/UI."
+              /></p>
+              <div className={styles.heroActions}>
+                <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
+                <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /></Link>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className={styles.servicesPreview} aria-label="Servicios / Services">
-        {services.map((service) => (
-          <article className={styles.serviceCard} key={service.href}>
-            <Link href={service.href} className={styles.serviceLink}>
-              <div className={styles.serviceImage}><Image src={service.image} alt="" fill sizes="(max-width: 968px) 100vw, 50vw" className={styles.image} /></div>
-              <div className={styles.serviceContent}>
-                <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
-                <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
-                <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /> <span aria-hidden="true">→</span></span>
-              </div>
-            </Link>
-          </article>
-        ))}
-      </section>
-
-      <section className={styles.portfolioPreview} aria-labelledby="selected-projects">
-        <div className={styles.sectionHeader}>
-          <div><h2 id="selected-projects" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
-          <Link href="/portfolio" className={styles.viewAll}><TranslatedText es="Ver todos" en="View all" /> <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className={styles.portfolioGrid}>
-          {projects.map((project) => (
-            <Link key={project.href} href={project.href} className={styles.portfolioItem}>
-              <div className={styles.portfolioImage}>
-                <Image src={project.image} alt={`Project ${project.title}`} fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} />
-                <div className={styles.portfolioOverlay}><h3 className={styles.portfolioTitle}>{project.title}</h3></div>
-              </div>
-            </Link>
+        <section className={styles.servicesPreview} aria-label="Servicios / Services">
+          {services.map((service) => (
+            <article className={styles.serviceCard} key={service.href}>
+              <Link href={service.href} className={styles.serviceLink}>
+                <div className={styles.serviceImage}><Image src={service.image} alt="" fill sizes="(max-width: 968px) 100vw, 50vw" className={styles.image} /></div>
+                <div className={styles.serviceContent}>
+                  <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
+                  <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
+                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /> <span aria-hidden="true">→</span></span>
+                </div>
+              </Link>
+            </article>
           ))}
-        </div>
-      </section>
+        </section>
 
-      <section className={styles.blogPreview} aria-labelledby="blog-title">
-        <div className={styles.sectionHeader}>
-          <div>
-            <h2 id="blog-title" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Blog" en="Blog" /></h2>
-            <p className={styles.blogIntro}><TranslatedText es="Un espacio donde comparto eventos, mi recorrido profesional y todo lo que voy aprendiendo en el camino." en="A space where I share events, my professional journey, and everything I learn along the way." /></p>
+        <section className={styles.portfolioPreview} aria-labelledby="selected-projects">
+          <div className={styles.sectionHeader}>
+            <div><h2 id="selected-projects" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
+            <Link href="/portfolio" className={styles.viewAll}><TranslatedText es="Ver todos" en="View all" /> <span aria-hidden="true">→</span></Link>
           </div>
-          <Link href="/about/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className={styles.blogGrid}>
-          {blogPosts.slice(0, 2).map((post) => {
-            const category = getBlogCategory(post);
-            return (
-            <Link key={post.slug} href={`/about/blog/${post.slug}`} className={styles.blogPost}>
-              <span className={styles.blogTag} data-category={category}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
-              <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span className={styles.readArticle}><TranslatedText es="Leer artículo" en="Read article" /> <span aria-hidden="true">→</span></span>
-            </Link>
-            );
-          })}
-        </div>
-      </section>
+          <div className={styles.portfolioGrid}>
+            {projects.map((project) => (
+              <Link key={project.href} href={project.href} className={styles.portfolioItem}>
+                <div className={styles.portfolioImage}>
+                  <Image src={project.image} alt={`Project ${project.title}`} fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} />
+                  <div className={styles.portfolioOverlay}><h3 className={styles.portfolioTitle}>{project.title}</h3></div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <section className={styles.cta} aria-labelledby="contact-heading">
-        <div className={styles.ctaContent}>
-          <p className={styles.ctaEyebrow}><TranslatedText es="¿Tenés un desafío?" en="Have a challenge?" /></p>
-          <h2 id="contact-heading" className={styles.ctaTitle}><TranslatedText es="Hablemos de tu próximo proyecto." en="Let’s talk about your next project." /></h2>
-          <p className={styles.ctaText}><TranslatedText es="Estoy disponible para oportunidades de desarrollo web, UX/UI y colaboraciones freelance." en="I’m available for web development, UX/UI, and freelance collaboration opportunities." /></p>
-          <Link href="/contact" className={styles.ctaButton}><TranslatedText es="Contactarme" en="Contact me" /></Link>
-        </div>
-      </section>
-    </div>
+        <section className={styles.blogPreview} aria-labelledby="blog-title">
+          <div className={styles.sectionHeader}>
+            <div>
+              <h2 id="blog-title" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Blog" en="Blog" /></h2>
+              <p className={styles.blogIntro}><TranslatedText es="Un espacio donde comparto eventos, mi recorrido profesional y todo lo que voy aprendiendo en el camino." en="A space where I share events, my professional journey, and everything I learn along the way." /></p>
+            </div>
+            <Link href="/about/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
+          </div>
+          <div className={styles.blogGrid}>
+            {blogPosts.slice(0, 2).map((post) => {
+              const category = getBlogCategory(post);
+              return (
+                <Link key={post.slug} href={`/about/blog/${post.slug}`} className={styles.blogPost}>
+                  <span className={styles.blogTag} data-category={category}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
+                  <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span className={styles.readArticle}><TranslatedText es="Leer artículo" en="Read article" /> <span aria-hidden="true">→</span></span>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className={styles.cta} aria-labelledby="contact-heading">
+          <div className={styles.ctaContent}>
+            <p className={styles.ctaEyebrow}><TranslatedText es="¿Tenés un desafío?" en="Have a challenge?" /></p>
+            <h2 id="contact-heading" className={styles.ctaTitle}><TranslatedText es="Hablemos de tu próximo proyecto." en="Let’s talk about your next project." /></h2>
+            <p className={styles.ctaText}><TranslatedText es="Estoy disponible para oportunidades en desarrollo de software y productos digitales." en="I’m open to opportunities in software development and digital products." /></p>
+            <Link href="/contact" className={styles.ctaButton}><TranslatedText es="Contactarme" en="Contact me" /></Link>
+          </div>
+        </section>
+      </div>
     </HomeReveal>
   );
 }

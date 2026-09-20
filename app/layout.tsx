@@ -47,22 +47,49 @@ const script = Italianno({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mollyfolly.com"),
+  metadataBase: new URL("https://milagros-lasschar-portfolio.netlify.app"),
   title: {
-    default: "Milagros Belén Lasschar | Desarrolladora web y UX/UI Designer",
+    default: "Milagros Belén Lasschar | Software Developer | UX/UI Designer",
     template: "%s | Milagros Belén Lasschar",
   },
   description:
-    "Portfolio de Milagros Belén Lasschar, Desarrolladora web y UX/UI Designer. Interfaces accesibles, rápidas y con intención.",
+    "Portfolio de Milagros Belén Lasschar, Software Developer especializada en React, Next.js y TypeScript. Actualmente trabaja en VV Consulting y cuenta con experiencia en Salesforce CRM, UX/UI y automatización.",
   icons: {
     icon: "/images/personal/favicon.png",
   },
   openGraph: {
     type: "website",
     locale: "es_AR",
-    title: "Milagros Belén Lasschar | Desarrolladora web y UX/UI Designer",
-    description: "Interfaces accesibles, rápidas y con intención.",
+    title: "Milagros Belén Lasschar | Software Developer | UX/UI Designer",
+    description: "Software Developer especializada en React, Next.js y TypeScript, con experiencia en Salesforce CRM, UX/UI y automatización.",
   },
+};
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Milagros Belén Lasschar",
+  jobTitle: "Software Developer",
+  url: "https://milagros-lasschar-portfolio.netlify.app/",
+  sameAs: [
+    "https://github.com/Molly2605",
+    "https://www.linkedin.com/in/milagros-lasschar-software-developer/",
+  ],
+  worksFor: {
+    "@type": "Organization",
+    name: "VV Consulting",
+  },
+  knowsAbout: [
+    "Software Development",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "REST APIs",
+    "Salesforce CRM",
+    "UX/UI Design",
+    "Artificial Intelligence",
+    "Automation",
+  ],
 };
 
 export default function RootLayout({
@@ -73,6 +100,12 @@ export default function RootLayout({
   return (
     <html lang="es" className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable} ${editorial.variable} ${script.variable}`}>
       <body className="font-sans antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema),
+          }}
+        />
         <CursorDot />
         <ArgentinaModeProvider>
           <LanguageProvider>
