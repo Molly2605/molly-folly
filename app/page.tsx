@@ -7,13 +7,14 @@ import { blogPosts, getBlogCategory } from './about/blog/data';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Software Developer and UX/UI Designer',
-  description: 'Milagros Belén Lasschar es Software Developer. Actualmente trabaja en VV Consulting y cuenta con experiencia en React, Next.js, TypeScript, APIs, automatización y Salesforce CRM.',
+  title: "Milagros Belén Lasschar | Software Developer & UX/UI Designer",
+  description:
+    "Milagros Belén Lasschar es Software Developer y UX/UI Designer, con experiencia en React, Next.js, TypeScript, APIs, automatización, Inteligencia Artificial y Salesforce CRM.",
 };
 
 const services = [
   { href: '/ux-ui', image: '/images/personal/portada-diseño-ux.png', title: 'Diseño UX/UI', titleEn: 'UX/UI Design', description: 'Diseño interfaces claras y cuidadas que unen estética, accesibilidad y objetivos de negocio.', descriptionEn: 'I design clear, thoughtful interfaces that bring together aesthetics, accessibility, and business goals.' },
-  { href: '/developer', image: '/images/personal/portada-programacion-front.png', title: 'Desarrollo web', titleEn: 'Web development', description: 'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.', descriptionEn: 'I turn ideas and designs into modern experiences with React, Next.js, and TypeScript.' },
+  { href: '/developer', image: '/images/personal/portada-programacion-front.png', title: 'Software development', titleEn: 'Web development', description: 'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.', descriptionEn: 'I turn ideas and designs into modern experiences with React, Next.js, and TypeScript.' },
 ];
 
 const projects = [

@@ -15,22 +15,22 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
-  title: 'Desarrollo web',
-  titleEn: 'Web development',
+  title: 'Software Development',
+  titleEn: 'Software Development',
 
   subtitle:
-    'Experiencias de desarrollo web modernas, accesibles y rápidas con React, Next.js y TypeScript.',
+    'Desarrollo de productos y soluciones digitales con React, Next.js y TypeScript, combinando rendimiento, accesibilidad y una experiencia de usuario cuidada.',
 
   subtitleEn:
-    'Modern, accessible, fast web experiences with React, Next.js, and TypeScript.',
+    'Software development for digital products and solutions with React, Next.js, and TypeScript, combining performance, accessibility, and thoughtful user experience.',
 
   heroImage: '/images/personal/portada-programacion-front.png',
 
   introduction:
-    'Transformo ideas y diseños en productos digitales claros, funcionales y mantenibles. Cuido el rendimiento, la accesibilidad y los detalles que hacen que una interfaz se sienta sólida.',
+    'Como Software Developer, desarrollo productos y soluciones digitales con React, Next.js y TypeScript. Trabajo desde los requerimientos hasta la implementación de interfaces, integración con APIs, testing y mejora continua, cuidando la accesibilidad, el rendimiento y la experiencia de usuario.',
 
   introductionEn:
-    'I turn ideas and designs into clear, functional, maintainable digital products. I care about performance, accessibility, and the details that make an interface feel solid.',
+    'As a Software Developer, I build digital products and solutions with React, Next.js, and TypeScript. I work from requirements through interface implementation, API integration, testing, and continuous improvement, with a focus on accessibility, performance, and user experience.',
 
   services: [
     {
@@ -55,12 +55,12 @@ const content: ServicePageContent = {
     },
 
     {
-      title: 'Desarrollo web a medida',
-      titleEn: 'Custom web development',
+      title: 'Desarrollo de software a medida',
+      titleEn: 'Custom software development',
       description:
-        'Interfaces personalizadas con React y Next.js, listas para escalar junto a tu producto.',
+        'Desarrollo interfaces y soluciones personalizadas con React, Next.js y TypeScript, pensadas para evolucionar junto al producto.',
       descriptionEn:
-        'Custom React and Next.js interfaces ready to scale with your product.',
+        'I build custom interfaces and software solutions with React, Next.js, and TypeScript, designed to evolve with the product.',
       note: 'Ideal para startups y aplicaciones web.',
       noteEn: 'Ideal for startups and web applications.',
     },
