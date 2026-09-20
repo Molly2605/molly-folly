@@ -37,7 +37,7 @@ export default function Footer() {
             <nav className={styles.links}>
               <Link href="/about"><TranslatedText es="Sobre mí" en="About me" /></Link>
               <Link href="/ux-ui"><TranslatedText es="Diseño" en="Design" /></Link>
-              <Link href="/developer"><TranslatedText es="Desarrollo web" en="Web development" /></Link>
+              <Link href="/developer"><TranslatedText es="Software development" en="Software development" /></Link>
               <Link href="/portfolio">Portfolio</Link>
               <Link href="/about/blog">Blog</Link>
               <Link href="/contact"><TranslatedText es="Contacto" en="Contact" /></Link>
@@ -50,7 +50,7 @@ export default function Footer() {
               <a href="https://github.com/Molly2605" target="_blank" rel="noopener noreferrer" aria-label="Github" className={styles.socialLink}>
                 Github
               </a>
-              <a href="https://www.linkedin.com/in/milagros-lasschar-web-designer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={styles.socialLink}>
+              <a href="https://www.linkedin.com/in/milagros-lasschar-software-developer/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={styles.socialLink}>
                 LinkedIn
               </a>
               <a href="https://www.behance.net/milalasschar" target="_blank" rel="noopener noreferrer" aria-label="Behance" className={styles.socialLink}>
