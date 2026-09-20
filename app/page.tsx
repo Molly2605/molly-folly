@@ -13,8 +13,28 @@ export const metadata: Metadata = {
 };
 
 const services = [
-  { href: '/ux-ui', image: '/images/personal/portada-diseño-ux.png', title: 'Diseño UX/UI', titleEn: 'UX/UI Design', description: 'Diseño interfaces claras y cuidadas que unen estética, accesibilidad y objetivos de negocio.', descriptionEn: 'I design clear, thoughtful interfaces that bring together aesthetics, accessibility, and business goals.' },
-  { href: '/developer', image: '/images/personal/portada-programacion-front.png', title: 'Software development', titleEn: 'Web development', description: 'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.', descriptionEn: 'I turn ideas and designs into modern experiences with React, Next.js, and TypeScript.' },
+  {
+    href: '/ux-ui',
+    image: '/images/personal/portada-disign-graphic.png',
+    hoverImage: '/images/personal/hover-portada-design.jpg',
+    title: 'Diseño',
+    titleEn: 'Design',
+    description:
+      'Diseño interfaces claras y cuidadas que unen estética, accesibilidad y objetivos de negocio.',
+    descriptionEn:
+      'I design clear, thoughtful interfaces that bring together aesthetics, accessibility, and business goals.',
+  },
+  {
+    href: '/developer',
+    image: '/images/personal/portada-software-dev.png',
+    hoverImage: '/images/personal/hover-portada-dev.jpg',
+    title: 'Software development',
+    titleEn: 'Software development',
+    description:
+      'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.',
+    descriptionEn:
+      'I turn ideas and designs into modern experiences with React, Next.js, and TypeScript.',
+  },
 ];
 
 const projects = [
@@ -61,8 +81,15 @@ export default function Home() {
                 </span>
               </h1>
               <p className={styles.heroSubtitle}><TranslatedText
-                es="Hola, soy Milagros, me dicen Molly. Soy Software Developer, con experiencia en desarrollo web y UX/UI."
-                en="Hi, I’m Milagros, but people call me Molly. I’m a Software Developer with experience in web development and UX/UI."
+                es="Hola! Bienvenida/o!. Me llaman Molly!
+                 Soy Software Developer y Designer.
+
+Además de mi trabajo profesional, acá comparto proyectos, aprendizajes, ideas y cosas que voy creando o ayudando a resolver para diferentes personas en el día a día."
+                en="Hi! Welcome! They call me Molly.
+
+I'm a Software Developer and Designer.
+
+Besides my professional work, I share projects, things I'm learning, ideas, and things I create or help different people solve in my day-to-day life."
               /></p>
               <div className={styles.heroActions}>
                 <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
@@ -76,7 +103,24 @@ export default function Home() {
           {services.map((service) => (
             <article className={styles.serviceCard} key={service.href}>
               <Link href={service.href} className={styles.serviceLink}>
-                <div className={styles.serviceImage}><Image src={service.image} alt="" fill sizes="(max-width: 968px) 100vw, 50vw" className={styles.image} /></div>
+                <div className={styles.serviceImage}>
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 968px) 100vw, 50vw"
+                    className={`${styles.image} ${styles.imageDefault}`}
+                  />
+
+                  <Image
+                    src={service.hoverImage}
+                    alt=""
+                    fill
+                    sizes="(max-width: 968px) 100vw, 50vw"
+                    className={`${styles.image} ${styles.imageHover}`}
+                    aria-hidden="true"
+                  />
+                </div>
                 <div className={styles.serviceContent}>
                   <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
                   <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>

@@ -71,7 +71,7 @@ export default function Navbar() {
             </button>
             <div id="services-menu" className={`${styles.dropdownMenu} ${openMenu === 'services' ? styles.open : ''}`}>
               <Link href="/ux-ui" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Design' : 'Diseño'}</Link>
-              <Link href="/developer" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Web development' : 'Desarrollo web'}</Link>
+              <Link href="/developer" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Software development' : 'Software development'}</Link>
             </div>
           </div>
 

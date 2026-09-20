@@ -19,12 +19,12 @@ const content: ServicePageContent = {
   titleEn: 'Software Development',
 
   subtitle:
-    'Desarrollo de productos y soluciones digitales con React, Next.js y TypeScript, combinando rendimiento, accesibilidad y una experiencia de usuario cuidada.',
+    '',
 
   subtitleEn:
-    'Software development for digital products and solutions with React, Next.js, and TypeScript, combining performance, accessibility, and thoughtful user experience.',
+    '',
 
-  heroImage: '/images/personal/portada-programacion-front.png',
+  heroImage: '/images/personal/portada-software-dev.png',
 
   introduction:
     'Como Software Developer, desarrollo productos y soluciones digitales con React, Next.js y TypeScript. Trabajo desde los requerimientos hasta la implementación de interfaces, integración con APIs, testing y mejora continua, cuidando la accesibilidad, el rendimiento y la experiencia de usuario.',
