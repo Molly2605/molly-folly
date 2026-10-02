@@ -7,6 +7,10 @@
   background: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina'])) .portfolio {
+  background: transparent;
+}
+
 .portfolio::before {
   display: none;
 }
@@ -139,8 +143,8 @@
 }
 
 :global(html:not([data-theme='argentina'])) .overlay {
-  background: var(--color-text);
-  color: var(--color-paper);
+  background: var(--color-caramel);
+  color: var(--color-background);
 }
 
 .item:hover .overlay {

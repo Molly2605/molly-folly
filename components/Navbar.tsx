@@ -70,8 +70,8 @@ export default function Navbar() {
               {locale === 'en' ? 'What I do' : '¿Qué hago?'} <Chevron open={openMenu === 'services'} />
             </button>
             <div id="services-menu" className={`${styles.dropdownMenu} ${openMenu === 'services' ? styles.open : ''}`}>
-              <Link href="/ux-ui" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Design' : 'Diseño'}</Link>
-              <Link href="/developer" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Software development' : 'Software development'}</Link>
+              <Link href="/design" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Design' : 'Diseño'}</Link>
+              <Link href="/software-developer" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Software development' : 'Software development'}</Link>
             </div>
           </div>
 
@@ -91,7 +91,7 @@ export default function Navbar() {
           </div>
 
           <Link href="/portfolio" className={styles.menuItem} onClick={closeAll}>Portfolio</Link>
-          <Link href="/about/blog" className={`${styles.menuItem} ${pathname.startsWith('/about/blog') ? styles.menuItemActive : ''}`} onClick={closeAll}>Blog</Link>
+          <Link href="/blog" className={`${styles.menuItem} ${pathname.startsWith('/blog') ? styles.menuItemActive : ''}`} onClick={closeAll}>Blog</Link>
           <Link href="/contact" className={styles.menuItem} onClick={closeAll}>{locale === 'en' ? 'Contact' : 'Contacto'}</Link>
         </div>
 

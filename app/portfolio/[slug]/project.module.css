@@ -4,6 +4,10 @@
   background: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina'])) .project {
+  background: transparent;
+}
+
 .container {
   max-width: 1200px;
   margin: 0 auto;

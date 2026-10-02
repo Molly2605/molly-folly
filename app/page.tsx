@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const services = [
   {
-    href: '/ux-ui',
+    href: '/design',
     image: '/images/personal/portada-disign-graphic.png',
     hoverImage: '/images/personal/hover-portada-design.jpg',
     title: 'Diseño',
@@ -25,7 +25,7 @@ const services = [
       'I design clear, thoughtful interfaces that bring together aesthetics, accessibility, and business goals.',
   },
   {
-    href: '/developer',
+    href: '/software-developer',
     image: '/images/personal/portada-software-dev.png',
     hoverImage: '/images/personal/hover-portada-dev.jpg',
     title: 'Software development',
@@ -167,13 +167,13 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
               <h2 id="blog-title" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Blog" en="Blog" /></h2>
               <p className={styles.blogIntro}><TranslatedText es="Un espacio donde comparto eventos, mi recorrido profesional y todo lo que voy aprendiendo en el camino." en="A space where I share events, my professional journey, and everything I learn along the way." /></p>
             </div>
-            <Link href="/about/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
+            <Link href="/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /> <span aria-hidden="true">→</span></Link>
           </div>
           <div className={styles.blogGrid}>
             {blogPosts.slice(0, 2).map((post) => {
               const category = getBlogCategory(post);
               return (
-                <Link key={post.slug} href={`/about/blog/${post.slug}`} className={styles.blogPost}>
+                <Link key={post.slug} href={`/blog/${post.slug}`} className={styles.blogPost}>
                   <span className={styles.blogTag} data-category={category}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
                   <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span className={styles.readArticle}><TranslatedText es="Leer artículo" en="Read article" /> <span aria-hidden="true">→</span></span>
                 </Link>

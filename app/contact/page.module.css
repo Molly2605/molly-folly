@@ -6,6 +6,10 @@
   background: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina'])) .contact {
+  background: transparent;
+}
+
 .contact::before { display: none; }
 
 .container {

@@ -8,6 +8,7 @@ import { useLanguage } from './LanguageProvider';
 type ServiceItem = { title: string; titleEn?: string; description: string; descriptionEn?: string; note?: string; noteEn?: string };
 
 export type ServicePageContent = {
+  variant?: 'design';
   title: string;
   titleEn?: string;
   subtitle: string;
@@ -28,7 +29,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
   const isEnglish = locale === 'en';
 
   return (
-    <main className={styles.page}>
+    <main className={`${styles.page} ${content.variant === 'design' ? styles.designPage : ''}`}>
       <section className={styles.hero}>
         <Image src={content.heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroOverlay} />

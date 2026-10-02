@@ -41,7 +41,7 @@ export default function Blog() {
           {filteredPosts.map((post) => {
             const category = getBlogCategory(post);
             return (
-              <Link key={post.slug} href={`/about/blog/${post.slug}`}>
+              <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <article className={styles.post}>
                   {post.image ? (
                     <div className={styles.imageWrapper}>

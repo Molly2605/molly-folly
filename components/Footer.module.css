@@ -9,6 +9,10 @@
   margin-top: 10rem;
 }
 
+:global(html:not([data-theme='argentina'])) .footer {
+  background: transparent;
+}
+
 .container {
   max-width: 1440px;
   margin: 0 auto;
@@ -179,11 +183,23 @@
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
+:global(html:not([data-theme='argentina'])) .contactLink {
+  border-color: var(--color-caramel);
+  color: var(--color-background);
+  background: var(--color-caramel);
+}
+
 .contactLink:hover {
   border-color: var(--color-text);
   color: var(--color-background);
   background: var(--color-text);
   transform: translateY(-2px);
+}
+
+:global(html:not([data-theme='argentina'])) .contactLink:hover {
+  border-color: var(--color-caramel);
+  color: var(--color-background);
+  background: var(--color-caramel);
 }
 
 .contactLink span {

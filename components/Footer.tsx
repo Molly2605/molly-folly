@@ -35,10 +35,10 @@ export default function Footer() {
             <h4 className={styles.sectionTitle} data-heading="footer-section"><TranslatedText es="Páginas" en="Pages" /></h4>
             <nav className={styles.links}>
               <Link href="/about"><TranslatedText es="Sobre mí" en="About me" /></Link>
-              <Link href="/ux-ui"><TranslatedText es="Diseño" en="Design" /></Link>
-              <Link href="/developer"><TranslatedText es="Software development" en="Software development" /></Link>
+              <Link href="/design"><TranslatedText es="Diseño" en="Design" /></Link>
+              <Link href="/software-developer"><TranslatedText es="Software development" en="Software development" /></Link>
               <Link href="/portfolio">Portfolio</Link>
-              <Link href="/about/blog">Blog</Link>
+              <Link href="/blog">Blog</Link>
               <Link href="/contact"><TranslatedText es="Contacto" en="Contact" /></Link>
             </nav>
           </div>

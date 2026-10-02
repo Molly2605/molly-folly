@@ -4,6 +4,10 @@
   background: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina'])) .education {
+  background: transparent;
+}
+
 .container {
   max-width: 1180px;
   margin: 0 auto;

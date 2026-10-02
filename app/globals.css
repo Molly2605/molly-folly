@@ -85,20 +85,21 @@
   --font-playfair: "Playfair Display", Georgia, serif;
   --font-serif: var(--font-manrope), Manrope, sans-serif;
   --font-sans: var(--font-manrope), Manrope, sans-serif;
-  --color-background: #3B1319;
-  --color-surface: #C6B39A;
-  --color-text: #F3E7D8;
-  --color-accent: #8D3A3C;
-  --color-accent-warm: #7B694E;
-  --color-muted: #E8DCC9;
-  --color-paper: #F3E7D8;
-  --color-ink: #280B0F;
-  --color-line: rgba(243, 231, 216, 0.18);
-  --color-caramel: #C6B39A;
+  --color-background: #080F1F;
+  --color-surface: #17243A;
+  --color-text: #F3F6FB;
+  --color-accent: #7D83CF;
+  --color-accent-warm: #ECAAC2;
+  --color-sky: #C5C9EF;
+  --color-muted: #C3CDDC;
+  --color-paper: #F3F6FB;
+  --color-ink: #101827;
+  --color-line: rgba(223, 233, 247, 0.18);
+  --color-caramel: #ECAAC2;
   --color-boho: #6D7A4D;
-  --color-rubine: #8D3A3C;
-  --color-tamarind: #3B1319;
-  --color-italian-roast: #280B0F;
+  --color-rubine: #6D91C5;
+  --color-tamarind: #080F1F;
+  --color-italian-roast: #101827;
   --content-width: 1280px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -153,6 +154,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   color: var(--color-text);
   background: var(--color-background);
   font-family: var(--font-sans);
@@ -201,6 +204,7 @@ html[data-theme='argentina'] {
   --color-accent-warm: #c5a45a;
   --color-muted: #1a2e5a;
   --color-paper: #f4f0e6;
+  --color-caramel: #C6B39A;
   --color-ink: #17213d;
   --color-line: rgba(26, 46, 90, 0.2);
   --radius-sm: 4px;

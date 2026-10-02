@@ -6,6 +6,11 @@
   background: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina'])) .home,
+:global(html:not([data-theme='argentina'])) .hero {
+  background: transparent;
+}
+
 .home::before {
   display: none;
 }
@@ -298,6 +303,12 @@
   border-radius: var(--radius-lg);
 }
 
+:global(html:not([data-theme='argentina'])) .cta {
+  border: 1px solid var(--color-line);
+  color: var(--color-ink);
+  background: var(--color-sky);
+}
+
 .image {
   object-fit: cover;
 }
@@ -435,8 +446,8 @@
 }
 
 :global(html:not([data-theme='argentina'])) .portfolioOverlay {
-  background: rgba(123, 105, 78, 0.96);
-  color: var(--color-paper);
+  background: var(--color-caramel);
+  color: var(--color-background);
 }
 
 .portfolioItem:hover .portfolioOverlay {
@@ -449,6 +460,10 @@
   font-size: 1.75rem;
   font-weight: 800;
   font-style: normal;
+}
+
+:global(html:not([data-theme='argentina'])) h3.portfolioTitle {
+  color: var(--color-background);
 }
 
 .portfolioCategory {
@@ -553,6 +568,11 @@
   color: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina'])) .ctaEyebrow,
+:global(html:not([data-theme='argentina'])) .ctaTitle {
+  color: var(--color-ink);
+}
+
 .ctaTitle {
   max-width: 680px;
   margin: 0 auto 1rem;
@@ -568,10 +588,27 @@
   line-height: 1.65;
 }
 
+:global(html:not([data-theme='argentina'])) .ctaText {
+  color: var(--color-ink);
+}
+
 .ctaButton {
   color: var(--color-paper);
   border-color: var(--color-ink);
   background: var(--color-ink);
+}
+
+:global(html:not([data-theme='argentina'])) .ctaButton {
+  color: var(--color-ink);
+  border-color: var(--color-caramel);
+  background: var(--color-caramel);
+}
+
+:global(html:not([data-theme='argentina'])) .ctaButton:hover {
+  color: var(--color-ink);
+  border-color: var(--color-caramel);
+  background: var(--color-caramel);
+  box-shadow: none;
 }
 
 .ctaButton:hover {
