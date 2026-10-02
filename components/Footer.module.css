@@ -2,7 +2,9 @@
   position: relative;
   overflow: hidden;
   background: var(--color-background);
-  border-top: 1px solid var(--color-line);
+  border: none;
+  border-top: 0;
+  box-shadow: none;
   padding: 6rem 0 2rem;
   margin-top: 10rem;
 }
@@ -52,7 +54,9 @@
 }
 
 .normalFooterName {
-  display: block;
+  display: grid;
+  justify-items: start;
+  gap: 0.18em;
 }
 
 :global(html:not([data-theme='argentina'])) .sectionTitle {
@@ -69,44 +73,48 @@
 
 .footerSurnameRow {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: flex-start;
-  gap: .3em;
 }
 
-.footerMilagros {
+.footerNameTop,
+.footerSurnameRow,
+.footerLasschar,
+.footerL,
+.footerSurname {
   font-family: var(--font-manrope), Manrope, sans-serif;
-  font-size: 1.05em;
+  font-size: 1em;
   font-weight: 700;
-  letter-spacing: -.055em;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 
-.footerB,
-.footerL {
-  font-family: var(--font-script);
-  font-weight: 400;
-  line-height: .5;
-}
-
-.footerB {
-  font-size: 1.2em;
+.footerNameTop {
+  display: block;
+  font-size: 0.72em;
+  color: inherit;
 }
 
 .footerLasschar {
-  display: inline-block;
-  margin-left: 0;
-  color: var(--color-accent);
-  font-family: var(--font-manrope), Manrope, sans-serif;
-  font-size: .72em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05em;
+  color: var(--color-caramel);
+  font-size: 0.72em;
   font-style: normal;
 }
 
 .footerL {
   display: inline-block;
-  font-family: var(--font-script);
-  font-size: 1.7em;
-  font-style: italic;
-  transform: translateY(.08em);
+  font-size: 1em;
+  font-style: normal;
+  transform: none;
+}
+
+.footerSurname {
+  display: inline-block;
+  font-size: 0.98em;
 }
 
 .surname {
@@ -234,7 +242,8 @@
   justify-content: space-between;
   align-items: center;
   padding-top: 2rem;
-  border-top: 1px solid var(--color-line);
+  border-top: 0;
+  box-shadow: none;
 }
 
 .copyright {

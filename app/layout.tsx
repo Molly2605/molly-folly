@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 
 import {
-  Bodoni_Moda,
   Inter,
-  Italianno,
   Manrope,
   Montserrat,
   Playfair_Display,
@@ -46,18 +44,6 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const editorial = Bodoni_Moda({
-  subsets: ["latin"],
-  variable: "--font-editorial",
-  display: "swap",
-});
-
-const script = Italianno({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-script",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -66,12 +52,12 @@ export const metadata: Metadata = {
 
   title: {
     default:
-      "Milagros Belén Lasschar | Software Developer | UX/UI Designer",
+      "Milagros Belén Lasschar | Software Developer y Diseñadora UX/UI",
     template: "%s | Milagros Belén Lasschar",
   },
 
   description:
-    "Portfolio de Milagros Belén Lasschar, Software Developer y UX/UI Designer. Experiencia en React, Next.js, TypeScript, APIs, automatización, Inteligencia Artificial y Salesforce CRM.",
+    "Portfolio de Milagros Belén Lasschar: Software Developer y diseñadora UX/UI, con experiencia como Salesforce CRM Administrator y Salesforce Developer. React, Next.js y soluciones digitales.",
 
   icons: {
     icon: "/images/personal/favicon.png",
@@ -81,9 +67,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_AR",
     title:
-      "Milagros Belén Lasschar | Software Developer | UX/UI Designer",
+      "Milagros Belén Lasschar | Software Developer y Diseñadora UX/UI",
     description:
-      "Software Developer y UX/UI Designer con experiencia en React, Next.js, TypeScript, APIs, automatización, Inteligencia Artificial y Salesforce CRM.",
+      "Software Developer y diseñadora UX/UI, con experiencia como Salesforce CRM Administrator y Salesforce Developer. Especializada en React, Next.js y productos digitales.",
   },
 };
 
@@ -91,7 +77,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Milagros Belén Lasschar",
-  jobTitle: "Software Developer",
+  jobTitle: "Software Developer, UX/UI Designer, Salesforce CRM Administrator and Salesforce Developer",
   url: "https://milagros-lasschar-portfolio.netlify.app/",
   sameAs: [
     "https://github.com/Molly2605",
@@ -108,6 +94,8 @@ const personSchema = {
     "TypeScript",
     "REST APIs",
     "Salesforce CRM",
+    "Salesforce CRM Administration",
+    "Salesforce Development",
     "UX/UI Design",
     "Artificial Intelligence",
     "Automation",
@@ -122,9 +110,25 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable} ${editorial.variable} ${script.variable}`}
+      className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable}`}
+      suppressHydrationWarning
     >
       <body className="font-sans antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  document.documentElement.dataset.theme =
+                    window.localStorage.getItem('portfolio-argentina-mode') === 'true'
+                      ? 'argentina'
+                      : '';
+                } catch (error) {}
+              })();
+            `,
+          }}
+        />
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

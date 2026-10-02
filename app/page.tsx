@@ -7,9 +7,9 @@ import { blogPosts, getBlogCategory } from './about/blog/data';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: "Milagros Belén Lasschar | Software Developer & UX/UI Designer",
+  title: "Milagros Belén Lasschar | Software Developer y Diseñadora UX/UI",
   description:
-    "Milagros Belén Lasschar es Software Developer y UX/UI Designer, con experiencia en React, Next.js, TypeScript, APIs, automatización, Inteligencia Artificial y Salesforce CRM.",
+    "Milagros Belén Lasschar es Software Developer y diseñadora UX/UI, con experiencia como Salesforce CRM Administrator y Salesforce Developer. Especializada en React, Next.js y productos digitales.",
 };
 
 const services = [
@@ -54,7 +54,7 @@ export default function Home() {
   return (
     <HomeReveal images={homeImages}>
       <div className={styles.home}>
-        <section className={styles.hero} aria-labelledby="hero-title">
+        <section className={styles.hero} aria-labelledby="hero-title" data-scroll-reveal>
           <div className={styles.heroGlow} aria-hidden="true" />
           <Image
             src="/images/personal/holographic-whale.svg"
@@ -69,9 +69,11 @@ export default function Home() {
             <div className={styles.heroCopy}>
               <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
                 <span className={styles.normalName}>
-                  <span className={styles.nameMilagros}>MILAGROS</span>
+                  <span className={styles.nameLine}>
+                    <span className={styles.nameMilagros}>Milagros</span>
+                    <span className={styles.nameBelén}>Belén</span>
+                  </span>
                   <span className={styles.nameSurnameRow}>
-                    <span className={styles.nameB}>B.</span>
                     <span className={styles.nameLasschar}><span className={styles.nameInitial}>L</span><span className={styles.nameAsschar}>asschar.</span></span>
                   </span>
                 </span>
@@ -81,13 +83,13 @@ export default function Home() {
                 </span>
               </h1>
               <p className={styles.heroSubtitle}><TranslatedText
-                es="Hola! Bienvenida/o!. Me llaman Molly!
-                 Soy Software Developer y Designer.
+                es="¡Hola! ¡Bienvenida/o! Me llaman Molly.
+                 Soy Software Developer y diseñadora UX/UI, con experiencia como Administradora CRM Salesforce y Salesforce Developer.
 
 Además de mi trabajo profesional, acá comparto proyectos, aprendizajes, ideas y cosas que voy creando o ayudando a resolver para diferentes personas en el día a día."
                 en="Hi! Welcome! They call me Molly.
 
-I'm a Software Developer and Designer.
+I'm a Software Developer and UX/UI Designer, with experience as a Salesforce CRM Administrator and Salesforce Developer.
 
 Besides my professional work, I share projects, things I'm learning, ideas, and things I create or help different people solve in my day-to-day life."
               /></p>
@@ -99,9 +101,20 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
           </div>
         </section>
 
-        <section className={styles.servicesPreview} aria-label="Servicios / Services">
+        <section className={styles.servicesPreview} aria-label="¿Qué hago? / What I do" data-scroll-reveal>
+          <div className={styles.sectionHeader}>
+            <div>
+              <h2 className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="¿Qué hago?" en="What I do" /></h2>
+              <p className={styles.servicesIntro}>
+                <TranslatedText
+                  es="Trabajo en equipos de producto y tecnología, combinando diseño UX/UI y desarrollo de software para crear experiencias digitales."
+                  en="I work with product and technology teams, combining UX/UI design and software development to build digital experiences."
+                />
+              </p>
+            </div>
+          </div>
           {services.map((service) => (
-            <article className={styles.serviceCard} key={service.href}>
+            <article className={styles.serviceCard} key={service.href} data-scroll-reveal>
               <Link href={service.href} className={styles.serviceLink}>
                 <div className={styles.serviceImage}>
                   <Image
@@ -131,7 +144,7 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
           ))}
         </section>
 
-        <section className={styles.portfolioPreview} aria-labelledby="selected-projects">
+        <section className={styles.portfolioPreview} aria-labelledby="selected-projects" data-scroll-reveal>
           <div className={styles.sectionHeader}>
             <div><h2 id="selected-projects" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Proyectos seleccionados" en="Selected projects" /></h2></div>
             <Link href="/portfolio" className={styles.viewAll}><TranslatedText es="Ver todos" en="View all" /> <span aria-hidden="true">→</span></Link>
@@ -148,7 +161,7 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
           </div>
         </section>
 
-        <section className={styles.blogPreview} aria-labelledby="blog-title">
+        <section className={styles.blogPreview} aria-labelledby="blog-title" data-scroll-reveal>
           <div className={styles.sectionHeader}>
             <div>
               <h2 id="blog-title" className={styles.sectionTitle} data-heading="script-title"><TranslatedText es="Blog" en="Blog" /></h2>
@@ -169,11 +182,11 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
           </div>
         </section>
 
-        <section className={styles.cta} aria-labelledby="contact-heading">
+        <section className={styles.cta} aria-labelledby="contact-heading" data-scroll-reveal>
           <div className={styles.ctaContent}>
-            <p className={styles.ctaEyebrow}><TranslatedText es="¿Tenés un desafío?" en="Have a challenge?" /></p>
-            <h2 id="contact-heading" className={styles.ctaTitle}><TranslatedText es="Hablemos de tu próximo proyecto." en="Let’s talk about your next project." /></h2>
-            <p className={styles.ctaText}><TranslatedText es="Estoy disponible para oportunidades en desarrollo de software y productos digitales." en="I’m open to opportunities in software development and digital products." /></p>
+            <p className={styles.ctaEyebrow}><TranslatedText es="¿Buscás sumar talento a tu equipo?" en="Are you looking to grow your team?" /></p>
+            <h2 id="contact-heading" className={styles.ctaTitle}><TranslatedText es="Me interesa crecer junto a equipos de tecnología." en="I’m looking to grow with technology teams." /></h2>
+            <p className={styles.ctaText}><TranslatedText es="Estoy abierta a oportunidades laborales en desarrollo de software, diseño UX/UI y productos digitales." en="I’m open to employment opportunities in software development, UX/UI design, and digital products." /></p>
             <Link href="/contact" className={styles.ctaButton}><TranslatedText es="Contactarme" en="Contact me" /></Link>
           </div>
         </section>

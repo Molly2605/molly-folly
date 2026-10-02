@@ -85,15 +85,20 @@
   --font-playfair: "Playfair Display", Georgia, serif;
   --font-serif: var(--font-manrope), Manrope, sans-serif;
   --font-sans: var(--font-manrope), Manrope, sans-serif;
-  --color-background: #B9CCDE;
-  --color-surface: #F1E2CF;
-  --color-text: #7A1111;
-  --color-accent: #F1E2CF;
-  --color-accent-warm: #9A1717;
-  --color-muted: #7A1111;
-  --color-paper: #F1E2CF;
-  --color-ink: #7A1111;
-  --color-line: rgba(122, 17, 17, 0.28);
+  --color-background: #3B1319;
+  --color-surface: #C6B39A;
+  --color-text: #F3E7D8;
+  --color-accent: #8D3A3C;
+  --color-accent-warm: #7B694E;
+  --color-muted: #E8DCC9;
+  --color-paper: #F3E7D8;
+  --color-ink: #280B0F;
+  --color-line: rgba(243, 231, 216, 0.18);
+  --color-caramel: #C6B39A;
+  --color-boho: #6D7A4D;
+  --color-rubine: #8D3A3C;
+  --color-tamarind: #3B1319;
+  --color-italian-roast: #280B0F;
   --content-width: 1280px;
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -116,10 +121,10 @@ html:not([data-theme='argentina']) h3[data-heading='brand'] {
 }
 
 html:not([data-theme='argentina']) [data-heading='script-title']::first-letter {
-  font-family: var(--font-script);
-  font-size: 1.35em;
-  font-style: italic;
-  letter-spacing: .18em;
+  font-family: var(--font-sans);
+  font-size: 1.08em;
+  font-style: normal;
+  letter-spacing: .02em;
 }
 
 @keyframes slideUp {
@@ -153,6 +158,20 @@ body {
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  [data-scroll-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 p {
@@ -205,7 +224,7 @@ html[data-theme='argentina'] body::after {
   content: '';
   pointer-events: none;
   opacity: .9;
-  animation: argentinaConfettiFall 2.8s ease-in-out infinite alternate;
+  animation: argentinaConfettiFall 1.8s linear infinite alternate;
   background:
     linear-gradient(28deg, transparent 42%, #ffffff 43% 68%, transparent 69%) 50% 8% / 9px 18px no-repeat,
     linear-gradient(112deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 20% 22% / 8px 14px no-repeat,
@@ -224,7 +243,15 @@ html[data-theme='argentina'] body::after {
     linear-gradient(26deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 48% 96% / 8px 15px no-repeat,
     linear-gradient(166deg, transparent 40%, #ffffff 41% 66%, transparent 67%) 92% 88% / 8px 14px no-repeat,
     radial-gradient(circle, #ffffff 0 48%, transparent 51%) 42% 34% / 8px 8px no-repeat,
-    linear-gradient(92deg, transparent 40%, #75AADB 41% 66%, transparent 67%) 74% 72% / 8px 14px no-repeat;    
+    linear-gradient(92deg, transparent 40%, #75AADB 41% 66%, transparent 67%) 74% 72% / 8px 14px no-repeat,
+    radial-gradient(circle, #f2c94c 0 48%, transparent 51%) 6% 31% / 9px 9px no-repeat,
+    linear-gradient(54deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 96% 39% / 9px 16px no-repeat,
+    radial-gradient(circle, #f2c94c 0 48%, transparent 51%) 36% 17% / 7px 7px no-repeat,
+    linear-gradient(122deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 62% 52% / 8px 15px no-repeat,
+    radial-gradient(circle, #f2c94c 0 48%, transparent 51%) 14% 72% / 9px 9px no-repeat,
+    linear-gradient(12deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 54% 8% / 8px 14px no-repeat,
+    radial-gradient(circle, #f2c94c 0 48%, transparent 51%) 82% 94% / 8px 8px no-repeat,
+    linear-gradient(148deg, transparent 40%, #f2c94c 41% 66%, transparent 67%) 30% 48% / 8px 14px no-repeat;
 }
 
 html[data-theme='argentina'] body::before { left: 0; }
@@ -235,13 +262,13 @@ html[data-theme='argentina'] body::after {
 }
 
 @keyframes argentinaConfettiFall {
-  from { transform: translateY(-18px) rotate(-1deg) scale(2.5); }
-  to { transform: translateY(18px) rotate(1deg) scale(2.5); }
+  from { transform: translateY(-48px) rotate(-7deg) scale(2.5); }
+  to { transform: translateY(48px) rotate(7deg) scale(2.5); }
 }
 
 @keyframes argentinaConfettiFallRight {
-  from { transform: translateY(-18px) rotate(1deg) scale(2.5) scaleX(-1); }
-  to { transform: translateY(18px) rotate(-1deg) scale(2.5) scaleX(-1); }
+  from { transform: translateY(-48px) rotate(7deg) scale(2.5) scaleX(-1); }
+  to { transform: translateY(48px) rotate(-7deg) scale(2.5) scaleX(-1); }
 }
 
 @media (prefers-reduced-motion: reduce) {

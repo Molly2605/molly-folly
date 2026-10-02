@@ -156,6 +156,11 @@
   text-align: center;
 }
 
+:global(html:not([data-theme='argentina'])) .itemTitle {
+  color: var(--color-background);
+  font-weight: 800;
+}
+
 :global(html[data-theme='argentina']) .overlay {
   background: var(--color-accent);
   color: var(--color-text);

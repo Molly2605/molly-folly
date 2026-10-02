@@ -5,12 +5,83 @@ export type BlogPost = {
   title: string;
   excerpt: string;
   content: string;
-  image: string;
+  image?: string;
   date: string;
   linkedinUrl?: string;
+  subtitle?: string;
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'steam-girls-community-partner-nerdearla',
+    title: 'STEAM Girls Community Partner de Nerdearla',
+    subtitle: '¡Seguimos creciendo y generando nuevas oportunidades para nuestra comunidad! 💜',
+    excerpt: 'STEAM Girls participó como Community Partner de Nerdearla, impulsando la participación, visibilidad y conexión de nuestra comunidad en el ecosistema tecnológico.',
+    content: `Nos alegra compartir que **STEAM Girls participó como Community Partner de Nerdearla**, uno de los eventos más importantes del ecosistema tecnológico, que reúne a profesionales, estudiantes y entusiastas de la tecnología.
+
+En el marco de esta edición, el sábado 26 de septiembre, **Marilyn Cayo**, integrante de nuestra comunidad, brindó una charla en **CCKonex**, donde presentó la comunidad **AWS Student Builder Group UNDAV**, compartiendo su experiencia e iniciativa dentro del ecosistema tecnológico.
+
+Nos llena de orgullo ver a las integrantes de STEAM Girls participando en estos espacios, compartiendo sus conocimientos, impulsando proyectos y ganando visibilidad dentro de la industria IT.
+
+Creemos que generar conexiones, acompañar el talento y dar lugar a nuevas voces es fundamental para seguir construyendo una comunidad más colaborativa e inclusiva.
+
+💜 **¡Felicitaciones, Marilyn, por este espacio y por representar el talento que forma parte de nuestra comunidad!**
+
+Este es solo uno de los tantos pasos que queremos dar desde STEAM Girls para seguir impulsando a más mujeres y feminidades en tecnología.
+
+¡Gracias a Nerdearla por abrirnos las puertas y permitirnos ser parte de esta experiencia! 🚀`,
+    image: '/images/blog/steam-girls-nerdearla.jpeg',
+    date: '2026',
+    linkedinUrl: 'https://lnkd.in/p/dyzd7wMV',
+  },
+
+
+  {
+    slug: 'steam-girls',
+    title: 'STEAM Girls',
+    subtitle: 'Nace oficialmente una comunidad para impulsar a más mujeres en tecnología',
+    excerpt: 'Nace oficialmente STEAM Girls, una comunidad para acompañar, impulsar y generar oportunidades para más mujeres y feminidades en tecnología.',
+    content: `Hoy quiero compartir una noticia que me hace mucha ilusión: **se creó oficialmente STEAM Girls, una comunidad de la que tengo el orgullo de ser una de sus fundadoras.** 💜
+
+STEAM Girls nace con un propósito muy claro: **acompañar, impulsar y generar oportunidades para que más mujeres y feminidades puedan ingresar, crecer y desarrollarse profesionalmente en el mundo de la tecnología.**
+
+Creemos que el camino hacia la industria IT no tiene por qué recorrerse en soledad. Por eso, buscamos construir una comunidad donde podamos aprender, compartir conocimientos, conectar con otras personas, visibilizar talentos y generar nuevas oportunidades.
+
+🌱 **¿Qué buscamos construir en STEAM Girls?**
+
+Queremos crear un espacio abierto tanto para quienes están dando sus primeros pasos en tecnología como para quienes ya forman parte de la industria y buscan seguir creciendo.
+
+Entre nuestros principales objetivos se encuentran:
+
+- 💻 **Formación:** compartir recursos educativos, talleres, charlas y herramientas que impulsen el aprendizaje.
+- 🤝 **Networking:** generar conexiones entre mujeres, profesionales, empresas y referentes del ecosistema tecnológico.
+- 🚀 **Empleabilidad:** acercar oportunidades laborales, acompañar la inserción en la industria y ayudar a potenciar los perfiles profesionales.
+- ✨ **Visibilidad:** dar a conocer los proyectos, conocimientos, experiencias y logros de las integrantes de la comunidad.
+- 💜 **Colaboración:** construir una red en la que podamos apoyarnos, compartir experiencias y crear nuevas iniciativas juntas.
+
+🌎 **Una comunidad que crece a través de la colaboración**
+
+STEAM Girls no busca ser solamente un espacio para compartir información, sino también una red de acompañamiento, aprendizaje y crecimiento colectivo.
+
+Queremos impulsar proyectos, organizar eventos, desarrollar actividades de formación, generar alianzas con empresas y otras comunidades, y crear espacios donde cada integrante tenga la posibilidad de aportar y encontrar nuevas oportunidades.
+
+Creemos en el talento que existe dentro del ecosistema tecnológico y en la importancia de generar espacios que permitan hacerlo visible.
+
+💜 **Un nuevo capítulo en mi recorrido profesional**
+
+Ser parte de la fundación de STEAM Girls representa para mí una oportunidad de contribuir a la construcción de algo que va más allá de lo individual.
+
+Me entusiasma poder formar parte de un proyecto que busca generar conexiones, abrir puertas y acompañar a más mujeres y feminidades en sus propios caminos dentro de la tecnología.
+
+Este es apenas el comienzo de un proyecto que queremos hacer crecer con compromiso, colaboración y muchas ganas de crear.
+
+**Porque impulsar a una mujer en tecnología es abrir una puerta. Construir una comunidad es abrir muchas más.** 💜
+
+🚀 ¡Bienvenidas a STEAM Girls!`,
+    image: '/images/blog/steam-girls.jpeg',
+    date: '2026',
+    linkedinUrl: 'https://www.linkedin.com/company/steam-girls/posts/',
+  },
 
   {
     slug: 'certificado-google-ux-design',
@@ -234,6 +305,8 @@ export const blogPosts: BlogPost[] = [
 ];
 
 const categoryBySlug: Record<string, BlogCategory> = {
+  'steam-girls-community-partner-nerdearla': 'Eventos',
+  'steam-girls': 'Eventos',
   'certificado-google-ux-design': 'Formación',
   'encuentro-openai-agentes-ia-umet': 'Eventos',
   'bootcamp-ai-hero-jump-ia': 'Formación',

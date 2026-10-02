@@ -47,7 +47,11 @@ export default function Portfolio() {
               onClick={() => setFilter(category)}
               aria-pressed={filter === category}
             >
-              {category === 'All' ? (locale === 'en' ? 'All' : 'Todos') : category === 'Development' ? (locale === 'en' ? 'Development' : 'Desarrollo') : category}
+              {category === 'All'
+                ? (locale === 'en' ? 'All' : 'Todos')
+                : category === 'Development'
+                  ? (locale === 'en' ? 'Development' : 'Desarrollo')
+                  : (locale === 'en' ? 'Design' : 'Diseño')}
             </button>
           ))}
         </section>

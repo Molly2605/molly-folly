@@ -21,7 +21,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   const project = portfolioItems.find((item) => item.slug === params.slug);
   if (!project) notFound();
 
-  const categories = Array.isArray(project.category) ? project.category.join(' · ') : project.category;
+  const categories = Array.isArray(project.category) ? project.category : [project.category];
 
   return (
     <main className={styles.project}>
@@ -29,7 +29,17 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
         <section className={styles.hero}>
           <div className={styles.heroContent}>
-            <p className={styles.category}>{categories}</p>
+            <p className={styles.category}>
+              {categories.map((category, index) => (
+                <span key={category}>
+                  {index > 0 && ' · '}
+                  <TranslatedText
+                    es={category === 'UX/UI' ? 'Diseño' : 'Desarrollo'}
+                    en={category === 'UX/UI' ? 'Design' : 'Development'}
+                  />
+                </span>
+              ))}
+            </p>
             <h1 className={styles.title}>{project.title}</h1>
             <p className={styles.description}><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
           </div>

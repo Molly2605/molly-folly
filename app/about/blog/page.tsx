@@ -43,9 +43,13 @@ export default function Blog() {
             return (
               <Link key={post.slug} href={`/about/blog/${post.slug}`}>
                 <article className={styles.post}>
-                  <div className={styles.imageWrapper}>
-                    <Image src={post.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} />
-                  </div>
+                  {post.image ? (
+                    <div className={styles.imageWrapper}>
+                      <Image src={post.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} />
+                    </div>
+                  ) : (
+                    <div className={`${styles.imageWrapper} ${styles.imagePlaceholder}`} aria-hidden="true" />
+                  )}
                   <div className={styles.content}>
                     <span className={`${styles.tag} ${styles[`tag${category}`]}`}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
                     <h2 className={styles.postTitle}>{post.title}</h2>

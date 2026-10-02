@@ -46,17 +46,63 @@
 .tagTrabajos { color: var(--color-background); background: var(--color-muted); }
 
 .postPage h1 {
-  margin-bottom: 2rem;
+  margin-bottom: 0.75rem;
   color: var(--color-text);
   font-family: var(--font-serif);
   font-size: clamp(2.5rem, 5vw, 3.75rem);
   letter-spacing: -0.04em;
 }
 
-.postPage p {
+.subtitle {
+  margin-bottom: 2rem;
+  color: var(--color-muted);
+  font-size: 1.25rem;
+  line-height: 1.6;
+}
+
+.featureImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.featureImage img {
+  object-fit: cover;
+}
+
+.imagePlaceholder {
+  border: 1px dashed var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+}
+
+.articleContent {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.articleContent p,
+.articleContent li {
   color: var(--color-muted);
   font-size: 1.1rem;
   line-height: 1.8;
+}
+
+.articleContent strong {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.articleContent ul {
+  display: grid;
+  gap: 0.8rem;
+  padding-left: 1.5rem;
+}
+
+.articleContent li::marker {
+  color: var(--color-accent);
 }
 
 .linkedinButton {

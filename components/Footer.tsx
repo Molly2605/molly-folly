@@ -19,10 +19,9 @@ export default function Footer() {
             </Link>
             <h3 className={styles.title} data-heading="brand">
               <span className={styles.normalFooterName}>
-                <span className={styles.footerMilagros}>MILAGROS</span>
+                <span className={styles.footerNameTop}>Milagros Belén</span>
                 <span className={styles.footerSurnameRow}>
-                  <span className={styles.footerB}>B.</span>
-                  <span className={styles.footerLasschar}><span className={styles.footerL}>L</span><span>asschar.</span></span>
+                  <span className={styles.footerLasschar}><span className={styles.footerL}>L</span><span className={styles.footerSurname}>asschar.</span></span>
                 </span>
               </span>
               <span className={styles.argentinaFooterName}>Milagros Belén <span className={styles.surname}>Lasschar.</span></span>

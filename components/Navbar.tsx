@@ -67,7 +67,7 @@ export default function Navbar() {
               aria-expanded={openMenu === 'services'}
               aria-controls="services-menu"
             >
-              {locale === 'en' ? 'Services' : 'Servicios'} <Chevron open={openMenu === 'services'} />
+              {locale === 'en' ? 'What I do' : '¿Qué hago?'} <Chevron open={openMenu === 'services'} />
             </button>
             <div id="services-menu" className={`${styles.dropdownMenu} ${openMenu === 'services' ? styles.open : ''}`}>
               <Link href="/ux-ui" className={styles.dropdownItem} onClick={closeAll}>{locale === 'en' ? 'Design' : 'Diseño'}</Link>

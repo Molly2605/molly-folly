@@ -63,7 +63,14 @@
   text-align: center;
 }
 
-.heroCopy { animation: enterUp 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  text-align: center;
+  animation: enterUp 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
 
 .eyebrow,
 .ctaEyebrow {
@@ -99,7 +106,12 @@
 }
 
 .normalName {
-  display: block;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  gap: 0.14em;
+  width: 100%;
+  text-align: center;
 }
 
 .argentinaName {
@@ -110,59 +122,64 @@
   font-family: var(--font-manrope), Manrope, sans-serif;
 }
 
+.nameLine,
+.nameSurnameRow,
+.nameLasschar,
+.nameInitial,
+.nameAsschar,
 .nameMilagros,
-.nameLasschar {
+.nameBelén {
   display: inline-block;
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  text-align: center;
+}
+
+.nameLine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28em;
+  margin: 0 auto;
 }
 
 .nameSurnameRow {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: .3em;
 }
 
-.nameMilagros {
-  display: block;
-  font-family: var(--font-manrope), Manrope, sans-serif;
-  font-size: 1.05em;
-  font-weight: 700;
-  letter-spacing: -.055em;
-  text-transform: uppercase;
+.nameMilagros,
+.nameBelén {
+  display: inline-block;
+  font-size: 0.58em;
+  color: inherit;
 }
 
 .nameLasschar {
-  font-family: var(--font-manrope), Manrope, sans-serif;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.nameB {
-  display: inline-block;
-  color: var(--color-accent);
-  font-family: var(--font-script);
-  font-size: 1.2em;
-  font-weight: 400;
-  line-height: .5;
-  transform: translateY(.08em);
-}
-
-.nameLasschar {
-  display: inline-block;
-  margin-left: 0;
-  color: var(--color-accent);
-  font-size: .72em;
-  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05em;
+  color: var(--color-caramel);
+  font-size: 0.72em;
 }
 
 .nameInitial {
   display: inline-block;
-  font-family: var(--font-script);
-  font-size: 1.7em;
-  font-weight: 400;
+  font-size: 1em;
+  font-weight: 700;
   font-style: normal;
-  line-height: .5;
-  transform: translateY(.08em);
+  line-height: 1;
+  transform: none;
+}
+
+.nameAsschar {
+  display: inline-block;
+  font-size: 0.98em;
 }
 
 .nameFirst {
@@ -363,7 +380,8 @@
   line-height: 1;
 }
 
-.blogIntro {
+.blogIntro,
+.servicesIntro {
   max-width: 560px;
   margin-top: 1rem;
   color: var(--color-muted);
@@ -410,14 +428,14 @@
   min-height: 100%;
   place-items: center;
   padding: 1.5rem;
-  background: var(--color-text);
+  background: rgba(123, 105, 78, 0.96);
   color: var(--color-paper);
   opacity: 0;
   transition: opacity .3s ease;
 }
 
 :global(html:not([data-theme='argentina'])) .portfolioOverlay {
-  background: var(--color-text);
+  background: rgba(123, 105, 78, 0.96);
   color: var(--color-paper);
 }
 
@@ -426,9 +444,10 @@
 }
 
 :global(html) h3.portfolioTitle {
+  color: var(--color-paper);
   font-family: var(--font-manrope), Manrope, sans-serif;
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 800;
   font-style: normal;
 }
 
@@ -545,20 +564,21 @@
 .ctaText {
   max-width: 570px;
   margin: 0 auto 2rem;
-  color: var(--color-surface);
+  color: var(--color-boho);
   line-height: 1.65;
 }
 
 .ctaButton {
-  color: var(--color-text);
-  border-color: var(--color-paper);
-  background: var(--color-paper);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
 }
 
 .ctaButton:hover {
-  color: var(--color-text);
-  border-color: var(--color-paper);
-  background: var(--color-paper);
+  color: var(--color-paper);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  box-shadow: 0 12px 28px rgba(212, 77, 92, 0.28);
 }
 
 @media (max-width: 968px) {

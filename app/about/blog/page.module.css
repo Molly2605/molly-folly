@@ -89,11 +89,11 @@
 
 .image {
   object-fit: cover;
-  transition: transform 0.6s ease;
 }
 
-.post:hover .image {
-  transform: scale(1.05);
+.imagePlaceholder {
+  border: 1px dashed var(--color-line);
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
 }
 
 /* Content */
