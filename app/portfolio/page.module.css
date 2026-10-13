@@ -113,9 +113,15 @@
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-lg);
-  animation: reveal 600ms ease-out both;
+  animation: projectCoverReveal 720ms cubic-bezier(.2, .8, .2, 1) both;
   background: var(--color-paper);
 }
+
+.item:nth-child(2) { animation-delay: 80ms; }
+.item:nth-child(3) { animation-delay: 160ms; }
+.item:nth-child(4) { animation-delay: 240ms; }
+.item:nth-child(5) { animation-delay: 320ms; }
+.item:nth-child(6) { animation-delay: 400ms; }
 
 .imageContainer {
   position: absolute;
@@ -210,3 +216,17 @@
 }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@keyframes projectCoverReveal {
+  from {
+    opacity: 0;
+    transform: translateY(42px);
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}

@@ -16,6 +16,8 @@ export interface PortfolioItem {
     live?: string;
     github?: string;
     lastGalleryImageIsBranding?: boolean;
+    brandManual?: string[];
+    caseStudy?: string[];
 }
 
 export const portfolioItems: PortfolioItem[] = [
@@ -260,17 +262,29 @@ export const portfolioItems: PortfolioItem[] = [
         category: 'UX/UI',
 
         previewImage:
-            '/images/work/maev-ia/maev-ia-preview.png',
+            '/images/work/maev-ia/maev-preview.png',
 
         heroImage:
-            '/images/work/maev-ia/maev-show-1.png',
+            '/images/work/maev-ia/manual-de-marca-maev-1.png',
 
-        gallery: [
-            '/images/work/maev-ia/maev-show-2.png',
-            '/images/work/maev-ia/maev-show-3.png',
-        ],
+        gallery: [],
 
         lastGalleryImageIsBranding: false,
+        brandManual: [
+            '/images/work/maev-ia/manual-de-marca-maev-1.png',
+            '/images/work/maev-ia/manual-de-marca-maev-2.png',
+            '/images/work/maev-ia/manual-de-marca-maev-3.png',
+            '/images/work/maev-ia/manual-de-marca-maev-4.png',
+            '/images/work/maev-ia/manual-de-marca-maev-5.png',
+            '/images/work/maev-ia/manual-de-marca-maev-6.png',
+            '/images/work/maev-ia/manual-de-marca-maev-7.png',
+            '/images/work/maev-ia/manual-de-marca-maev-8.png',
+            '/images/work/maev-ia/manual-de-marca-maev-9.png',
+            '/images/work/maev-ia/manual-de-marca-maev-10.png',
+            '/images/work/maev-ia/manual-de-marca-maev-11.png',
+            '/images/work/maev-ia/manual-de-marca-maev-12.png',
+            '/images/work/maev-ia/manual-de-marca-maev-13.png',
+        ],
 
         description:
             'IA:MÆV es un caso de estudio de UX/UI enfocado en el diseño de una aplicación móvil impulsada por inteligencia artificial para ayudar a los usuarios a elegir outfits personalizados según su estilo, ocasión y clima. El proyecto abarcó todo el proceso de diseño centrado en el usuario, desde la investigación y definición del problema hasta el prototipado, validación con usuarios y creación de un Design System.',
@@ -310,7 +324,7 @@ export const portfolioItems: PortfolioItem[] = [
             'UI Kit',
         ],
 
-        live: 'https://www.behance.net/gallery/219542301/Asistente-de-moda-IAMAEV/',
+        live: 'https://www.figma.com/proto/Pqq85SCqXK72M3C13MnWVR/Asistente-de-moda-AI?node-id=2-2&t=mgsMpodkCsD3O2FZ-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
     },
 
 ];

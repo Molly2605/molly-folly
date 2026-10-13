@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { portfolioItems } from '../data';
 import styles from './project.module.css';
 import { TranslatedText } from '@/components/LanguageProvider';
+import ProjectCarousel from '@/components/ProjectCarousel';
 
 type ProjectPageProps = { params: { slug: string } };
 
@@ -60,8 +61,29 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           </div>
         </section>
 
-        <section className={styles.section}>
-          <h2><TranslatedText es="Galería" en="Gallery" /></h2>
+        {project.brandManual && (
+          <section className={styles.section} aria-labelledby="brand-manual-title">
+            <div className={styles.sectionHeader}>
+              <p className={styles.eyebrow}>IA:MÆV</p>
+              <h2 id="brand-manual-title"><TranslatedText es="Manual de marca" en="Brand manual" /></h2>
+            </div>
+            <ProjectCarousel images={project.brandManual} title={project.title} label="Manual de marca" />
+          </section>
+        )}
+
+        {project.caseStudy && (
+          <section className={styles.section} aria-labelledby="case-study-title">
+            <div className={styles.sectionHeader}>
+              <p className={styles.eyebrow}>UX/UI</p>
+              <h2 id="case-study-title"><TranslatedText es="Caso de estudio" en="Case study" /></h2>
+            </div>
+            <ProjectCarousel images={project.caseStudy} title={project.title} label="Caso de estudio UX/UI" />
+          </section>
+        )}
+
+        {project.gallery.length > 0 && (
+          <section className={styles.section}>
+            <h2><TranslatedText es="Galería" en="Gallery" /></h2>
           <div className={styles.gallery}>
             {project.gallery.map((image, index) => (
               <div
@@ -72,7 +94,8 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               </div>
             ))}
           </div>
-        </section>
+          </section>
+        )}
 
         {(project.live || project.github) && (
           <section className={styles.cta} aria-label="Project links">
