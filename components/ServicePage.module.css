@@ -15,6 +15,7 @@
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-line); }
 .card { min-height: 255px; padding: clamp(1.5rem, 4vw, 3rem); background: var(--color-background); transition: background-color 240ms ease, transform 240ms ease; }
 .card:hover { background: var(--color-surface); }
+:global(html:not([data-theme='argentina'])) :is(.designPage, .developerPage) .section .card:hover { background: rgba(236, 170, 196, .45); }
 .number { display: block; margin-bottom: 1.5rem; color: var(--color-accent); font-family: var(--font-serif); font-size: 1.25rem; }
 .card h3 { margin-bottom: .75rem; color: var(--color-text); font-family: var(--font-serif); font-size: 1.65rem; }
 .card p { color: var(--color-muted); line-height: 1.7; }
@@ -28,11 +29,98 @@
 .cta .eyebrow { color: var(--color-surface); }
 :global(html:not([data-theme='argentina'])) .cta .eyebrow { color: var(--color-ink); }
 .cta h2 { max-width: 700px; margin-inline: auto; font-size: clamp(2.2rem, 4.5vw, 3.75rem); line-height: 1; }
-.cta > p:not(.eyebrow) { margin: 0 auto 2rem; color: var(--color-surface); }
-:global(html:not([data-theme='argentina'])) .cta > p:not(.eyebrow) { color: var(--color-ink); }
+.ctaContent > p:not(.eyebrow) { margin: 0 auto 2rem; color: var(--color-surface); }
+:global(html:not([data-theme='argentina'])) .ctaContent > p:not(.eyebrow) { color: var(--color-ink); }
 .cta a { display: inline-flex; min-height: 48px; align-items: center; padding: .75rem 1.25rem; border-radius: 999px; color: var(--color-text); background: var(--color-background); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: transform 180ms ease, background-color 180ms ease; }
 .cta a:hover { background: var(--color-surface); transform: translateY(-2px); }
 :global(html:not([data-theme='argentina'])) .cta a { color: var(--color-background); background: var(--color-accent); }
 :global(html:not([data-theme='argentina'])) .cta a:hover { color: var(--color-background); background: var(--color-accent); }
+:global(html:not([data-theme='argentina'])) .developerPage .container > .compact { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
+  place-items: center;
+  margin: 0;
+  padding: 3rem 1.5rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-background);
+  color: var(--color-ink);
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta::before {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(75vw, 65rem);
+  aspect-ratio: 1.92;
+  border-radius: 1rem;
+  content: '';
+  transform: translate(-50%, -50%);
+}
+:global(html:not([data-theme='argentina'])) .developerPage .cta::before {
+  background: url('/images/personal/gif-pink-flowers.gif') center / cover no-repeat;
+}
+:global(html:not([data-theme='argentina'])) .designPage .cta::before {
+  background: url('/images/personal/gif-leafs.gif') center / cover no-repeat;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .ctaContent {
+  position: relative;
+  width: min(100%, 25.25rem);
+  padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 2.75rem);
+  border-radius: 1rem;
+  background: #ecaac4;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta .eyebrow {
+  margin-bottom: .9rem;
+  color: var(--color-ink);
+  font-size: .55rem;
+  letter-spacing: .1em;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta h2 {
+  max-width: 100%;
+  margin-bottom: .65rem;
+  color: var(--color-ink);
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: clamp(1.8rem, 3.1vw, 2.65rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .ctaContent > p:not(.eyebrow) {
+  margin: 0 auto 1.5rem;
+  color: var(--color-ink);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta a {
+  min-height: 44px;
+  padding: .5rem .75rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-size: .55rem;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta a:hover {
+  color: var(--color-text);
+  background: var(--color-background);
+  transform: none;
+}
+:global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
 @keyframes reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-@media (max-width: 768px) { .page { padding-top: 5rem; } .hero { min-height: min(600px, calc(88svh - 5rem)); } .grid, .compact .grid { grid-template-columns: 1fr; } .heroContent, .container, .cta { width: min(100% - 2.5rem, var(--content-width)); } .showcase { aspect-ratio: 4 / 3; } }
+@media (max-width: 768px) {
+  .page { padding-top: 5rem; }
+  .hero { min-height: min(600px, calc(88svh - 5rem)); }
+  .grid, .compact .grid { grid-template-columns: 1fr; }
+  .heroContent, .container { width: min(100% - 2.5rem, var(--content-width)); }
+  .cta { width: min(100% - 2.5rem, var(--content-width)); }
+  .showcase { aspect-ratio: 4 / 3; }
+  :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta { width: 100%; min-height: 85svh; }
+  :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta::before {
+    width: min(100% - 1.5rem, 36rem);
+    aspect-ratio: 1.27;
+  }
+  :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .ctaContent { width: min(85%, 25.25rem); padding: 2rem 1.5rem; }
+}

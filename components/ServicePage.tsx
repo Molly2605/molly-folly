@@ -2,18 +2,20 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useArgentinaMode } from '@/components/ArgentinaModeProvider';
 import styles from './ServicePage.module.css';
 import { useLanguage } from './LanguageProvider';
 
 type ServiceItem = { title: string; titleEn?: string; description: string; descriptionEn?: string; note?: string; noteEn?: string };
 
 export type ServicePageContent = {
-  variant?: 'design';
+  variant?: 'design' | 'developer';
   title: string;
   titleEn?: string;
   subtitle: string;
   subtitleEn?: string;
   heroImage: string;
+  heroImageNormal?: string;
   introduction: string;
   introductionEn?: string;
   services: ServiceItem[];
@@ -26,12 +28,14 @@ export type ServicePageContent = {
 
 export default function ServicePage({ content }: { content: ServicePageContent }) {
   const { locale } = useLanguage();
+  const { isArgentinaMode } = useArgentinaMode();
   const isEnglish = locale === 'en';
+  const heroImage = !isArgentinaMode && content.heroImageNormal ? content.heroImageNormal : content.heroImage;
 
   return (
-    <main className={`${styles.page} ${content.variant === 'design' ? styles.designPage : ''}`}>
+    <main className={`${styles.page} ${content.variant === 'design' ? styles.designPage : ''} ${content.variant === 'developer' ? styles.developerPage : ''}`}>
       <section className={styles.hero}>
-        <Image src={content.heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
+        <Image src={heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
           <h1 data-heading="script-title">{isEnglish ? content.titleEn ?? content.title : content.title}</h1>
@@ -49,10 +53,12 @@ export default function ServicePage({ content }: { content: ServicePageContent }
         <ContentGrid title={isEnglish ? 'What you can expect' : 'Qué podés esperar'} items={content.outcomes} compact isEnglish={isEnglish} />
       </div>
       <section className={styles.cta}>
-        <p className={styles.eyebrow}>{isEnglish ? 'Have an idea?' : '¿Tenés una idea?'}</p>
-        <h2>{isEnglish ? "Let's talk about what you need to build." : 'Hablemos de lo que necesitás construir.'}</h2>
-        <p>{isEnglish ? 'We can think through a clear, useful, well-executed solution.' : 'Podemos pensar una solución clara, útil y bien ejecutada.'}</p>
-        <Link href="/contact">{isEnglish ? 'Contact me' : 'Contactarme'}</Link>
+        <div className={styles.ctaContent}>
+          <p className={styles.eyebrow}>{isEnglish ? 'Have an idea?' : '¿Tenés una idea?'}</p>
+          <h2>{isEnglish ? "Let's talk about what you need to build." : 'Hablemos de lo que necesitás construir.'}</h2>
+          <p>{isEnglish ? 'We can think through a clear, useful, well-executed solution.' : 'Podemos pensar una solución clara, útil y bien ejecutada.'}</p>
+          <Link href="/contact">{isEnglish ? 'Contact me' : 'Contactarme'}</Link>
+        </div>
       </section>
     </main>
   );

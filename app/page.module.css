@@ -30,6 +30,32 @@
   background: var(--color-background);
 }
 
+.heroBackground,
+.heroScrim {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.heroBackground {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.04);
+}
+
+.heroScrim {
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(8, 15, 31, .34), rgba(8, 15, 31, .58));
+}
+
+:global(html[data-theme='argentina']) .heroBackground,
+:global(html[data-theme='argentina']) .heroScrim {
+  display: none;
+}
+
 .hero::before {
   display: none;
 }
@@ -110,6 +136,15 @@
   letter-spacing: -.07em;
 }
 
+:global(html:not([data-theme='argentina'])) .heroTitle {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
 .normalName {
   display: grid;
   justify-items: center;
@@ -117,6 +152,13 @@
   gap: 0.14em;
   width: 100%;
   text-align: center;
+}
+
+.fullName {
+  display: block;
+  width: min(72vw, 660px);
+  height: auto;
+  object-fit: contain;
 }
 
 .argentinaName {
@@ -208,7 +250,32 @@
   line-height: 1.65;
 }
 
+:global(html:not([data-theme='argentina'])) .heroSubtitle {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+
 .heroActions { display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: center; justify-content: center; margin-top: 2rem; }
+
+:global(html:not([data-theme='argentina'])) .heroActions .primaryButton,
+:global(html:not([data-theme='argentina'])) .heroActions .textButton {
+  min-width: 12rem;
+}
+
+:global(html:not([data-theme='argentina'])) .heroActions .textButton {
+  color: #fff;
+  border-color: rgba(255, 255, 255, .8);
+  border-radius: 999px;
+  background: transparent;
+}
+
+:global(html:not([data-theme='argentina'])) .primaryButton,
+:global(html:not([data-theme='argentina'])) .textButton,
+:global(html:not([data-theme='argentina'])) .ctaButton,
+:global(html:not([data-theme='argentina'])) .serviceLinkText,
+:global(html:not([data-theme='argentina'])) .viewAll {
+  border-radius: 999px;
+}
 
 .primaryButton,
 .ctaButton {
@@ -254,39 +321,506 @@
   letter-spacing: 0.08em;
   text-decoration: none;
   text-transform: uppercase;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .heroActions .primaryButton:hover,
+:global(html:not([data-theme='argentina'])) .heroActions .primaryButton:focus-visible {
+  transform: translateY(-3px);
+  border-color: #17251a;
+  color: #ecaac4;
+  background: #17251a;
+  box-shadow: 0 8px 20px rgba(1, 18, 0, .2);
+}
+
+:global(html:not([data-theme='argentina'])) .heroActions .textButton:hover,
+:global(html:not([data-theme='argentina'])) .heroActions .textButton:focus-visible {
+  transform: translateY(-3px);
+  border-color: #ecaac4;
+  color: #17251a;
+  background: #ecaac4;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceLinkText {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceLink:hover .serviceLinkText,
+:global(html:not([data-theme='argentina'])) .serviceLink:focus-visible .serviceLinkText {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(1, 18, 0, .18);
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(1) .serviceLink:hover .serviceLinkText,
+:global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(1) .serviceLink:focus-visible .serviceLinkText {
+  border-color: #17251a;
+  color: #ecaac4;
+  background: #17251a;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(2) .serviceLink:hover .serviceLinkText,
+:global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(2) .serviceLink:focus-visible .serviceLinkText {
+  border-color: #ecaac4;
+  color: #17251a;
+  background: #ecaac4;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll {
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll:hover,
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll:focus-visible {
+  transform: translateY(-2px);
+  border-color: #ecaac4;
+  color: #17251a;
+  background: #ecaac4;
+  box-shadow: 0 8px 20px rgba(1, 18, 0, .2);
 }
 
 .textButton span, .primaryButton span { display: inline-block; margin-left: 0.35rem; transition: transform 180ms ease; }
 .textButton:hover span, .primaryButton:hover span { transform: translate(3px, -2px); }
 
 .servicesPreview,
-.portfolioPreview,
-.blogPreview,
 .cta {
   width: min(100% - 3rem, var(--content-width));
   margin: clamp(6rem, 13vw, 12rem) auto;
 }
 
-.servicesPreview {
+.editorialShowcase {
   display: grid;
-  gap: clamp(5rem, 9vw, 9rem);
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: 0 auto;
 }
 
-.serviceLink {
-  display: grid;
-  gap: clamp(1.5rem, 5vw, 5rem);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+.projectPanel,
+.blogPanel {
+  min-width: 0;
+  padding: clamp(2rem, 5vw, 5.5rem) clamp(1.5rem, 5.2vw, 6rem);
+}
+
+.projectPanel {
+  color: #f8f4e8;
+  background: var(--color-background);
+}
+
+.blogPanel {
+  color: #17251a;
+  background: var(--color-caramel);
+}
+
+.projectPanel .sectionHeader,
+.blogPanel .sectionHeader {
+  align-items: flex-start;
+  margin-bottom: 2.5rem;
+}
+
+.projectPanel .sectionHeader > div {
+  max-width: 34rem;
+}
+
+.projectPanel .sectionTitle,
+.blogPanel .sectionTitle {
+  color: inherit;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.75rem, 2.65vw, 2.6rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+.projectPanel .sectionTitle {
+  white-space: nowrap;
+}
+
+.projectPanel .portfolioGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 620px;
+  margin-inline: auto;
+  gap: 1.5rem;
+}
+
+.projectsIntro {
+  max-width: 34rem;
+  margin-top: 1rem;
+  color: rgba(248, 244, 232, .78);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.projectPanel .viewAll {
+  margin-top: 1.25rem;
+}
+
+.projectPanel .portfolioItem {
+  aspect-ratio: 4 / 5;
+}
+
+.blogPanel .sectionHeader {
+  flex-direction: column;
+  gap: 1rem;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionTitle {
+  color: #fff;
+}
+
+.blogPanel .blogIntro {
+  color: rgba(23, 37, 26, .72);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .viewAll {
+  color: #17251a;
+  border-color: #6d7a4d;
+  background: transparent;
+}
+
+.blogPanel .blogGrid {
+  grid-template-columns: 1fr;
+  gap: 1px;
+  border-color: rgba(23, 37, 26, .18);
+  background: rgba(23, 37, 26, .18);
+}
+
+.blogPanel .blogPost {
+  min-height: 0;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  color: #17251a;
+  background: var(--color-caramel);
+}
+
+.blogPanel .blogPost:hover {
+  background: #f8e8ee;
+}
+
+.blogPanel .blogPost h3,
+.blogPanel .blogPost > p:not(.blogDate) {
+  color: #17251a;
+}
+
+.blogPanel .blogTag,
+.blogPanel .blogDate {
+  color: #a54870 !important;
+}
+
+.blogPanel .readArticle {
+  color: #a54870 !important;
+}
+
+:global(html[data-theme='argentina']) .projectPanel,
+:global(html[data-theme='argentina']) .blogPanel {
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+}
+
+:global(html[data-theme='argentina']) .projectPanel .portfolioGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  margin-inline: 0;
+}
+
+:global(html[data-theme='argentina']) .projectPanel .portfolioItem {
+  aspect-ratio: 4 / 5;
+}
+
+:global(html[data-theme='argentina']) .blogPanel .blogGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:global(html[data-theme='argentina']) .blogPanel .blogPost {
+  min-height: 250px;
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+:global(html[data-theme='argentina']) .blogPanel .blogPost h3,
+:global(html[data-theme='argentina']) .blogPanel .blogPost > p:not(.blogDate) {
+  color: var(--color-text);
+}
+
+:global(html[data-theme='argentina']) .editorialShowcase {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(5rem, 9vw, 9rem);
+  width: min(100% - 3rem, var(--content-width));
+  margin: clamp(6rem, 13vw, 12rem) auto;
+}
+
+:global(html[data-theme='argentina']) .servicesPreview {
+  background: transparent;
+}
+
+:global(html[data-theme='argentina']) .projectPanel .sectionHeader,
+:global(html[data-theme='argentina']) .blogPanel .sectionHeader {
+  flex-direction: row;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+:global(html[data-theme='argentina']) .projectPanel .sectionTitle {
+  white-space: normal;
+}
+
+:global(html[data-theme='argentina']) .blogPanel .blogIntro {
+  color: var(--color-muted);
+}
+
+:global(html[data-theme='argentina']) .blogPanel .blogGrid {
+  border-color: var(--color-line);
+  background: var(--color-line);
+}
+
+:global(html[data-theme='argentina']) .projectPanel,
+:global(html[data-theme='argentina']) .blogPanel {
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.showcaseHeader {
+  display: flex;
+  min-height: 4rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+.projectPanel .sectionTitle,
+.blogPanel .sectionTitle {
+  color: inherit;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+:global(html[data-theme='argentina']) .projectPanel .sectionTitle,
+:global(html[data-theme='argentina']) .blogPanel .sectionTitle {
+  color: var(--color-text);
+}
+
+.showcaseLink {
+  display: inline-flex;
+  flex: none;
   align-items: center;
+  gap: .5rem;
+  padding-top: .55rem;
+  color: var(--color-accent);
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.projectList,
+.blogList {
+  display: grid;
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.projectRow {
+  display: grid;
+  grid-template-columns: minmax(120px, .9fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.8rem, 2vw, 1.5rem);
   color: inherit;
   text-decoration: none;
 }
 
-.serviceCard:nth-child(even) .serviceLink {
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+.projectThumb,
+.blogThumb {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: rgba(236, 170, 194, .16);
 }
 
-.serviceCard:nth-child(even) .serviceImage {
-  order: 2;
+.projectThumb {
+  aspect-ratio: 1.55;
+}
+
+.projectThumb :global(img),
+.blogThumb :global(img) {
+  transition: transform 350ms ease;
+}
+
+.projectRow:hover .projectThumb :global(img),
+.blogRow:hover .blogThumb :global(img) {
+  transform: scale(1.04);
+}
+
+.projectName {
+  font-size: clamp(.95rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.projectArrow {
+  color: var(--color-accent);
+  font-size: 1.25rem;
+}
+
+.blogPanel .blogIntro {
+  max-width: 27rem;
+  color: rgba(23, 37, 26, .72);
+  font-size: .95rem;
+}
+
+.blogRow {
+  display: grid;
+  grid-template-columns: minmax(125px, .85fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  color: #17251a;
+  text-decoration: none;
+}
+
+.blogThumb {
+  aspect-ratio: 1.55;
+}
+
+.blogRowCopy {
+  display: grid;
+  justify-items: start;
+  gap: .5rem;
+}
+
+.blogPanel .blogTag {
+  margin: 0;
+  padding: 0;
+  color: #a54870 !important;
+  background: transparent;
+  font-size: .62rem;
+}
+
+.blogRowTitle {
+  font-size: clamp(.98rem, 1.6vw, 1.3rem);
+  line-height: 1.35;
+}
+
+.blogPanel .blogDate {
+  color: rgba(23, 37, 26, .62);
+  font-size: .68rem;
+}
+
+.servicesPreview {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 36rem));
+  justify-content: center;
+  padding-block: clamp(3rem, 8vw, 7rem);
+  margin: clamp(5rem, 10vw, 9rem) auto 0;
+  background: url('/images/personal/pink-flowers.png') center / cover no-repeat;
+}
+
+.servicesPreview > .sectionHeader {
+  grid-column: 1 / -1;
+  justify-content: center;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  padding: 0 1.5rem;
+  text-align: center;
+}
+
+.servicesPreview > .sectionHeader > div {
+  max-width: 58rem;
+}
+
+.servicesPreview > .sectionHeader .sectionTitle {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2.3rem, 4vw, 3.4rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+.servicesIntro {
+  max-width: 48rem;
+  margin: 1rem auto 0;
+  color: var(--color-muted);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.servicesPreview > article {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  align-self: start;
+  place-items: center;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.servicesPreview > article:nth-of-type(1) {
+  color: #17251a;
+  background: var(--color-caramel);
+}
+
+.servicesPreview > article:nth-of-type(2) {
+  color: #f8f4e8;
+  background: var(--color-background);
+}
+
+.serviceContent {
+  display: grid;
+  justify-items: center;
+  color: inherit;
+  text-align: center;
+}
+
+.serviceDescription {
+  color: inherit;
+  opacity: .78;
+}
+
+.serviceLinkText {
+  color: var(--color-accent);
+  border-color: currentColor;
+}
+
+.servicesPreview > article:nth-of-type(1) .serviceLinkText {
+  color: #17251a;
+  border-color: #17251a;
+}
+
+.servicesPreview > article:nth-of-type(1) .serviceDescription {
+  color: #17251a;
+  opacity: 1;
+}
+
+:global(html[data-theme='argentina']) .serviceImage {
+  border-radius: var(--radius-lg);
+}
+
+:global(html[data-theme='argentina']) .serviceDescription {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+:global(html[data-theme='argentina']) .servicesIntro {
+  color: var(--color-muted);
+}
+
+.serviceLink,
+.serviceCard:nth-child(even) .serviceLink {
+  display: flex;
+  width: min(100%, 34rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.75rem, 2vw, 1.5rem);
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
 }
 
 .serviceImage,
@@ -297,16 +831,145 @@
 }
 
 .serviceImage {
-  aspect-ratio: 1080 / 648;
+  width: 50%;
+  max-width: 18rem;
+  aspect-ratio: 2 / 1;
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
 }
 
 :global(html:not([data-theme='argentina'])) .cta {
-  border: 1px solid var(--color-line);
-  color: var(--color-ink);
-  background: var(--color-sky);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  width: min(100% - 3rem, var(--content-width));
+  min-height: clamp(15rem, 22vw, 18rem);
+  margin: clamp(3rem, 6vw, 5rem) auto 0;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  color: #17251a;
+  background: transparent;
+  text-align: left;
+}
+
+:global(html:not([data-theme='argentina'])) .cta::before {
+  position: absolute;
+  inset: 0 calc(40% + clamp(0.5rem, 1vw, 0.75rem)) 0 0;
+  display: block;
+  content: '';
+  background: url('/images/personal/gif-pink-flowers.gif') center / cover no-repeat;
+  border-radius: 0.75rem;
+}
+
+:global(html:not([data-theme='argentina'])) .ctaEyebrow,
+:global(html:not([data-theme='argentina'])) .ctaTitle,
+:global(html:not([data-theme='argentina'])) .ctaText {
+  color: #17251a;
+}
+
+:global(html:not([data-theme='argentina'])) .ctaContent {
+  grid-column: 2;
+  width: 100%;
+  height: 100%;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 0.75rem;
+  background: #ecaac4;
+  text-align: left;
+}
+
+:global(html:not([data-theme='argentina'])) .ctaEyebrow {
+  margin-bottom: 0.9rem;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+:global(html:not([data-theme='argentina'])) .ctaTitle {
+  max-width: 100%;
+  margin: 0 0 0.65rem;
+  font-family: var(--font-manrope), Manrope, sans-serif;
+  font-size: clamp(1.8rem, 3.1vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+:global(html:not([data-theme='argentina'])) .ctaText {
+  max-width: 25rem;
+  margin: 0 0 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel,
+:global(html:not([data-theme='argentina'])) .blogPanel {
+  padding: clamp(2rem, 3.5vw, 4rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionHeader,
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionHeader {
+  margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 480px;
+  gap: clamp(0.65rem, 1.25vw, 1rem);
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem {
+  aspect-ratio: 4 / 5;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost {
+  padding: clamp(1rem, 1.75vw, 1.5rem);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost h3 {
+  margin-block: 0.75rem 0.5rem;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost > p:not(.blogDate) {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  :global(html:not([data-theme='argentina'])) .projectPanel,
+  :global(html:not([data-theme='argentina'])) .blogPanel {
+    padding: 2rem 1.25rem;
+  }
+
+  :global(html:not([data-theme='argentina'])) .projectPanel .portfolioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem {
+    aspect-ratio: 4 / 5;
+  }
+
+  :global(html:not([data-theme='argentina'])) .cta {
+    grid-template-columns: 1fr;
+    grid-template-rows: clamp(13rem, 55vw, 18rem) auto;
+    width: min(100% - 2rem, var(--content-width));
+    min-height: 0;
+    gap: 0.75rem;
+  }
+
+  :global(html:not([data-theme='argentina'])) .cta::before {
+    inset: 0 0 auto;
+    height: clamp(13rem, 55vw, 18rem);
+  }
+
+  :global(html:not([data-theme='argentina'])) .ctaContent {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+    height: auto;
+    padding: clamp(1.75rem, 7vw, 2.5rem);
+  }
 }
 
 .image {
@@ -349,16 +1012,17 @@
 }
 
 .serviceTitle {
-  margin-bottom: 1rem;
-  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  margin-bottom: .5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.75rem);
   line-height: 0.98;
 }
 
 .serviceDescription {
-  max-width: 500px;
+  max-width: 34rem;
+  margin-inline: auto;
   color: var(--color-muted);
-  font-size: 1.05rem;
-  line-height: 1.75;
+  font-size: clamp(.875rem, 1.2vw, 1rem);
+  line-height: 1.5;
 }
 
 .serviceLinkText,
@@ -366,7 +1030,7 @@
   display: inline-flex;
   align-items: center;
   gap: .65rem;
-  margin-top: 1.5rem;
+  margin-top: .5rem;
   padding: .9rem 1.25rem;
   color: var(--color-accent);
   font-family: var(--font-sans);
@@ -472,14 +1136,14 @@
   font-size: 0.8rem;
 }
 
+.projectCaption,
+.blogVisual {
+  display: none;
+}
+
 :global(html[data-theme='argentina']) .portfolioOverlay {
   background: var(--color-accent);
   color: var(--color-text);
-}
-
-.blogPreview {
-  margin-top: clamp(5rem, 12vw, 10rem);
-  margin-bottom: clamp(5rem, 12vw, 10rem);
 }
 
 .blogGrid {
@@ -618,7 +1282,32 @@
   box-shadow: 0 12px 28px rgba(212, 77, 92, 0.28);
 }
 
+:global(html:not([data-theme='argentina'])) .ctaButton,
+:global(html:not([data-theme='argentina'])) .ctaButton:hover {
+  color: var(--color-caramel);
+  border-color: var(--color-background);
+  background: var(--color-background);
+  box-shadow: none;
+}
+
+:global(html:not([data-theme='argentina'])) .ctaContent .ctaButton,
+:global(html:not([data-theme='argentina'])) .ctaContent .ctaButton:hover {
+  min-height: 2.2rem;
+  padding: 0.6rem 1.1rem;
+  color: #ecaac4;
+  border-color: #071709;
+  background: #071709;
+  font-size: 0.65rem;
+  box-shadow: none;
+}
+
 @media (max-width: 968px) {
+  .editorialShowcase { grid-template-columns: 1fr; }
+  .projectPanel,
+  .blogPanel { padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 7vw, 4rem); }
+  :global(html[data-theme='argentina']) .projectPanel,
+  :global(html[data-theme='argentina']) .blogPanel { padding: 0; }
+
   .portfolioGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
@@ -634,20 +1323,40 @@
 @media (max-width: 768px) {
   .home { padding-top: 5rem; }
   .hero { min-height: auto; }
-  .heroContent { width: min(100% - 2.5rem, var(--content-width)); padding: 3.5rem 0 4rem; }
+  .heroContent { width: min(100% - 2.5rem, var(--content-width)); padding: 5.5rem 0 4rem; }
   .heroTitle { font-size: clamp(3rem, 15vw, 4.6rem); }
+  .fullName { width: min(78vw, 540px); }
   .marineVisual { right: -34%; width: 135%; opacity: .48; object-position: 70% 45%; }
-  .serviceLink,
-  .serviceCard:nth-child(even) .serviceLink { grid-template-columns: 1fr; }
-  .serviceCard:nth-child(even) .serviceImage { order: initial; }
+  .servicesPreview > .sectionHeader { margin-bottom: 2rem; }
+  .servicesPreview > article { padding: 1rem; }
+  .servicesPreview > article:nth-of-type(1),
+  .servicesPreview > article:nth-of-type(2) {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
   .portfolioGrid,
   .blogGrid { grid-template-columns: 1fr; }
-  .portfolioItem { aspect-ratio: 4 / 5; }
+  .projectPanel .sectionHeader,
+  .blogPanel .sectionHeader { margin-bottom: 2rem; }
+  .projectPanel .portfolioGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .projectPanel .portfolioItem { aspect-ratio: 4 / 5; }
+  .blogPanel .blogGrid { grid-template-columns: 1fr; }
+  :global(html[data-theme='argentina']) .projectPanel .portfolioGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :global(html[data-theme='argentina']) .projectPanel .portfolioItem { aspect-ratio: 16 / 10; }
+  :global(html[data-theme='argentina']) .blogPanel .blogGrid { grid-template-columns: 1fr; }
+  :global(html[data-theme='argentina']) .editorialShowcase { width: min(100% - 2.5rem, var(--content-width)); }
+  :global(html[data-theme='argentina']) .portfolioItem { aspect-ratio: 4 / 5; }
+  :global(html[data-theme='argentina']) .projectPanel .sectionHeader,
+  :global(html[data-theme='argentina']) .blogPanel .sectionHeader {
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
   .sectionHeader { align-items: start; flex-direction: column; gap: 1rem; }
   .servicesPreview,
-  .portfolioPreview,
-  .blogPreview,
   .cta { width: min(100% - 2.5rem, var(--content-width)); }
+  .servicesPreview { width: 100%; }
 }
 
 :global(html[data-theme='argentina']) .home {
@@ -712,4 +1421,525 @@
 @media (max-width: 768px) {
   :global(html[data-theme='argentina']) .heroTitle::before { top: -1.85rem; }
   :global(html[data-theme='argentina']) .home::before { opacity: .25; }
+}
+
+:global(html:not([data-theme='argentina'])) .editorialShowcase {
+  display: grid;
+  width: min(100% - 3rem, var(--content-width));
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(3.5rem, 7vw, 6rem);
+  margin: clamp(4rem, 8vw, 8rem) auto;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel {
+  display: grid;
+  grid-template-columns: minmax(13rem, .8fr) minmax(0, 1.7fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  padding: 0;
+  color: #f8f4e8;
+  background: transparent;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionHeader {
+  display: block;
+  margin: 0;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionHeader > div {
+  max-width: 23rem;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionTitle,
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionTitle {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: -.045em;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionTitle {
+  white-space: normal;
+}
+
+:global(html:not([data-theme='argentina'])) .projectsIntro {
+  margin-top: .75rem;
+  color: rgba(248, 244, 232, .82);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll {
+  margin-top: 2rem;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: none;
+  margin: 0;
+  gap: clamp(.75rem, 1.5vw, 1.25rem);
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem {
+  display: block;
+  aspect-ratio: auto;
+  overflow: visible;
+  border-radius: 0;
+  color: #f8f4e8;
+  background: transparent;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioImage {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: .35rem;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioImage :global(img) {
+  transition: transform 350ms ease, filter 350ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem:hover .portfolioImage :global(img),
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem:focus-visible .portfolioImage :global(img) {
+  transform: scale(1.05);
+  filter: brightness(.82);
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioOverlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  min-height: 0;
+  border-radius: inherit;
+  background: rgba(236, 170, 196, .84);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem:hover .portfolioOverlay,
+:global(html:not([data-theme='argentina'])) .projectPanel .portfolioItem:focus-visible .portfolioOverlay {
+  opacity: 1;
+}
+
+:global(html:not([data-theme='argentina'])) .projectCaption {
+  display: block;
+  padding-top: .55rem;
+}
+
+:global(html:not([data-theme='argentina'])) .projectCaption .projectName {
+  font-size: .9rem;
+  font-weight: 500;
+}
+
+:global(html:not([data-theme='argentina'])) .projectCaption .portfolioCategory {
+  color: rgba(248, 244, 232, .75);
+  font-size: .72rem;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: .85rem;
+  color: #17251a;
+  background: #ecaac4;
+}
+
+:global(html:not([data-theme='argentina'])) .blogVisual {
+  position: relative;
+  display: block;
+  min-height: 25rem;
+  overflow: hidden;
+}
+
+:global(html:not([data-theme='argentina'])) .blogContent {
+  min-width: 0;
+  padding: clamp(1.5rem, 3.2vw, 3rem);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionHeader {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionTitle {
+  color: #17251a;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogIntro {
+  max-width: 27rem;
+  margin-top: .5rem;
+  color: rgba(23, 37, 26, .78);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .viewAll {
+  flex: none;
+  padding: .8rem 1.25rem;
+  border: 1px solid #17251a;
+  border-radius: 999px;
+  color: #17251a;
+  background: #ecaac4;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .viewAll:hover,
+:global(html:not([data-theme='argentina'])) .blogPanel .viewAll:focus-visible {
+  border-color: #17251a;
+  color: #ecaac4;
+  background: #17251a;
+  transform: translateY(-2px);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogGrid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  border: 0;
+  background: transparent;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost {
+  min-height: 0;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1.25rem;
+  color: #17251a;
+  background: transparent;
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost:hover,
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost:focus-visible {
+  background: rgba(255, 255, 255, .3);
+  box-shadow: 0 10px 28px rgba(23, 37, 26, .08);
+  transform: translateY(-2px);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost h3,
+:global(html:not([data-theme='argentina'])) .blogPanel .blogPost > p:not(.blogDate) {
+  color: #17251a;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogTag {
+  margin-bottom: .75rem;
+  padding: .35rem .6rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogTag[data-category='Formación'] {
+  color: var(--color-background) !important;
+  background: var(--color-accent);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogTag[data-category='Eventos'] {
+  color: var(--color-text) !important;
+  background: var(--color-surface);
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .blogTag[data-category='Trabajos'] {
+  color: var(--color-background) !important;
+  background: var(--color-muted);
+}
+
+@media (max-width: 968px) {
+  :global(html:not([data-theme='argentina'])) .projectPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(html:not([data-theme='argentina'])) .projectPanel .portfolioGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  :global(html:not([data-theme='argentina'])) .editorialShowcase {
+    width: min(100% - 2.5rem, var(--content-width));
+  }
+
+  :global(html:not([data-theme='argentina'])) .blogPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :global(html:not([data-theme='argentina'])) .blogVisual {
+    min-height: 15rem;
+  }
+}
+
+@media (max-width: 560px) {
+  :global(html:not([data-theme='argentina'])) .projectPanel .portfolioGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :global(html:not([data-theme='argentina'])) .blogContent {
+    padding: 1.4rem;
+  }
+
+  :global(html:not([data-theme='argentina'])) .blogPanel .sectionHeader {
+    flex-direction: column;
+  }
+}
+
+:global(html[data-theme='argentina']) .servicesPreview {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding-block: clamp(3rem, 7vw, 6rem);
+  margin-top: clamp(3rem, 7vw, 6rem);
+  background: transparent;
+}
+
+:global(html[data-theme='argentina']) .servicesPreview > .sectionHeader {
+  margin-bottom: 0;
+}
+
+:global(html[data-theme='argentina']) .servicesPreview > .sectionHeader .sectionTitle,
+:global(html[data-theme='argentina']) .serviceTitle,
+:global(html[data-theme='argentina']) .serviceDescription,
+:global(html[data-theme='argentina']) .serviceLinkText {
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+}
+
+:global(html[data-theme='argentina']) .projectPanel .sectionTitle,
+:global(html[data-theme='argentina']) .blogPanel .sectionTitle {
+  color: var(--color-text);
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+  font-weight: 700;
+}
+
+:global(html[data-theme='argentina']) .projectsIntro,
+:global(html[data-theme='argentina']) .blogPanel .blogIntro {
+  color: var(--color-text);
+  font-family: var(--font-montserrat), Montserrat, sans-serif;
+}
+
+:global(html[data-theme='argentina']) .servicesPreview > article {
+  width: min(100% - 3rem, var(--content-width));
+  aspect-ratio: auto;
+  min-height: 0;
+  justify-self: center;
+  padding: 0;
+  color: var(--color-text);
+  background: transparent;
+}
+
+:global(html[data-theme='argentina']) .serviceLink,
+:global(html[data-theme='argentina']) .serviceCard:nth-child(even) .serviceLink {
+  width: 100%;
+  max-width: none;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 6vw, 5rem);
+  text-align: left;
+}
+
+:global(html[data-theme='argentina']) .serviceCard:nth-of-type(1) .serviceLink {
+  flex-direction: row-reverse;
+}
+
+:global(html[data-theme='argentina']) .serviceCard:nth-of-type(2) .serviceLink {
+  flex-direction: row;
+}
+
+:global(html[data-theme='argentina']) .serviceImage {
+  width: min(44%, 27rem);
+  max-width: none;
+  flex: 0 1 27rem;
+  aspect-ratio: 2 / 1;
+}
+
+:global(html[data-theme='argentina']) .serviceContent {
+  flex: 1 1 0;
+  justify-items: start;
+  text-align: left;
+}
+
+:global(html[data-theme='argentina']) .serviceDescription {
+  max-width: 34rem;
+  margin-inline: 0;
+  color: var(--color-muted);
+}
+
+:global(html[data-theme='argentina']) .serviceLinkText {
+  color: var(--color-accent);
+}
+
+:global(html[data-theme='argentina']) .servicesPreview > article:nth-of-type(1) .serviceLinkText {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  :global(html[data-theme='argentina']) .servicesPreview > article {
+    width: min(100% - 2.5rem, var(--content-width));
+  }
+
+  :global(html[data-theme='argentina']) .serviceLink,
+  :global(html[data-theme='argentina']) .serviceCard:nth-child(even) .serviceLink {
+    gap: 1.25rem;
+  }
+
+  :global(html[data-theme='argentina']) .serviceImage {
+    width: 42%;
+    flex-basis: 42%;
+  }
+}
+
+@media (max-width: 480px) {
+  :global(html[data-theme='argentina']) .serviceLink,
+  :global(html[data-theme='argentina']) .serviceCard:nth-child(even) .serviceLink {
+    gap: .85rem;
+  }
+
+  :global(html[data-theme='argentina']) .serviceTitle {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+  }
+
+  :global(html[data-theme='argentina']) .serviceDescription {
+    font-size: .8rem;
+  }
+
+  :global(html[data-theme='argentina']) .serviceLinkText {
+    padding: .65rem .8rem;
+    font-size: .72rem;
+  }
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview {
+  grid-template-columns: repeat(2, minmax(0, 38rem));
+  column-gap: clamp(1rem, 1.5vw, 1.5rem);
+  padding-inline: clamp(1.25rem, 5.8vw, 5rem);
+  background: url('/images/personal/pink-flowers.png') center / cover no-repeat;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > .sectionHeader .sectionTitle {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-weight: 400;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > .sectionHeader .sectionTitle::before,
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionTitle::before,
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionTitle::before {
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  content: '';
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > .sectionHeader .sectionTitle::before,
+:global(html:not([data-theme='argentina'])) .projectPanel .sectionTitle::before {
+  background: #ecaac4;
+}
+
+:global(html:not([data-theme='argentina'])) .blogPanel .sectionTitle::before {
+  background: #17251a;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > .sectionHeader {
+  justify-content: flex-start;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  text-align: left;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > .sectionHeader > div {
+  max-width: 30rem;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesIntro {
+  max-width: 23rem;
+  margin: .75rem 0 0;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+:global(html:not([data-theme='argentina'])) .servicesPreview > article {
+  aspect-ratio: 1.58 / 1;
+  border-radius: .75rem;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceLink {
+  height: 100%;
+  flex-direction: column;
+  text-align: center;
+  gap: .9rem;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceContent {
+  width: 100%;
+  flex: 1;
+  grid-template-rows: auto 1fr auto;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceImage {
+  width: 40%;
+  max-width: 14rem;
+  aspect-ratio: 2 / 1;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceTitle {
+  margin-bottom: .35rem;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.55rem, 2.5vw, 2rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceContent > h2,
+:global(html:not([data-theme='argentina'])) .serviceContent > p {
+  transform: none;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceDescription {
+  max-width: 25rem;
+  font-size: .88rem;
+  line-height: 1.5;
+}
+
+:global(html:not([data-theme='argentina'])) .serviceLinkText {
+  margin-top: .75rem;
+  padding: .6rem 1.1rem;
+  border-radius: 999px;
+  font-size: .68rem;
+}
+
+@media (max-width: 768px) {
+  :global(html:not([data-theme='argentina'])) .servicesPreview > article {
+    min-height: 21rem;
+    aspect-ratio: auto;
+  }
+
+  :global(html:not([data-theme='argentina'])) .serviceImage {
+    width: min(48%, 14rem);
+  }
+}
+
+@media (min-width: 969px) {
+  :global(html:not([data-theme='argentina'])) .projectPanel .sectionHeader,
+  :global(html:not([data-theme='argentina'])) .blogPanel .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  :global(html:not([data-theme='argentina'])) .projectPanel .sectionHeader > div,
+  :global(html:not([data-theme='argentina'])) .blogPanel .sectionHeader > div {
+    min-height: 12.5rem;
+  }
+
+  :global(html:not([data-theme='argentina'])) .projectPanel .viewAll {
+    margin-top: 2rem;
+  }
 }

@@ -5,7 +5,15 @@
   right: 0;
   z-index: 1000;
   padding: 0;
-  transition: padding 0.3s ease;
+  transition: padding 0.3s ease, transform 0.3s ease;
+}
+
+.navbar.hidden {
+  transform: translateY(-100%);
+}
+
+.navbar.hidden:focus-within {
+  transform: translateY(0);
 }
 
 .navbar.scrolled {
@@ -28,6 +36,12 @@
 .navbar.scrolled .container {
   background: color-mix(in srgb, var(--color-background) 96%, transparent);
   box-shadow: 0 14px 38px rgba(5, 35, 24, 0.26);
+}
+
+:global(html:not([data-theme='argentina'])) .container,
+:global(html:not([data-theme='argentina'])) .navbar.scrolled .container {
+  border-bottom-color: transparent;
+  box-shadow: none;
 }
 
 /* LOGO */
@@ -396,4 +410,10 @@
     transform: rotate(-45deg) translate(7px, -7px);
   }
 
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar {
+    transition: none;
+  }
 }

@@ -12,7 +12,6 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CursorDot from "@/components/CursorDot";
-import NormalModeParticles from "@/components/NormalModeParticles";
 
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ArgentinaModeProvider } from "@/components/ArgentinaModeProvider";
@@ -140,7 +139,6 @@ export default function RootLayout({
         <CursorDot />
 
         <ArgentinaModeProvider>
-          <NormalModeParticles />
           <LanguageProvider>
             <Navbar />
 

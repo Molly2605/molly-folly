@@ -9,23 +9,26 @@ export default function Footer() {
       <div className={styles.container}>
         <div className={styles.content}>
           <div className={`${styles.section} ${styles.brandSection}`}>
-            <Link href="/" className={styles.logo} aria-label="Ir al inicio">
-              <Image
-                src="/images/personal/mollyfolly-logo-ver-pink.png"
-                alt="Milagros Belén Lasschar"
-                width={64}
-                height={64}
-              />
-            </Link>
-            <h3 className={styles.title} data-heading="brand">
-              <span className={styles.normalFooterName}>
-                <span className={styles.footerNameTop}>Milagros Belén</span>
-                <span className={styles.footerSurnameRow}>
-                  <span className={styles.footerLasschar}><span className={styles.footerL}>L</span><span className={styles.footerSurname}>asschar.</span></span>
-                </span>
-              </span>
-              <span className={styles.argentinaFooterName}>Milagros Belén <span className={styles.surname}>Lasschar.</span></span>
-            </h3>
+            <div className={styles.brandMark}>
+              <Link href="/" className={styles.logo} aria-label="Ir al inicio">
+                <Image
+                  src="/images/personal/mollyfolly-logo-ver-pink.png"
+                  alt="Molly Folly"
+                  width={64}
+                  height={64}
+                />
+              </Link>
+              <h3 className={styles.title} data-heading="brand">
+                <Image
+                  src="/images/personal/full-name-curive.png"
+                  alt="Milagros Belén Lasschar"
+                  width={1200}
+                  height={600}
+                  sizes="(max-width: 768px) 60vw, 192px"
+                  className={styles.signatureName}
+                />
+              </h3>
+            </div>
             <p className={styles.description}>
               <TranslatedText es="Interfaces claras, funcionales y con intención." en="Clear, functional interfaces with intention." />
             </p>
@@ -69,7 +72,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} Milagros Belén Lasschar. <TranslatedText es="Todos los derechos reservados." en="All rights reserved." />
+            © {new Date().getFullYear()}. <TranslatedText es="Todos los derechos reservados." en="All rights reserved." />
           </p>
           <div className={styles.legal}>
             <Link href="/privacy"><TranslatedText es="Privacidad" en="Privacy" /></Link>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
+import Image from 'next/image';
 import styles from './HomeReveal.module.css';
 
 type HomeRevealProps = {
@@ -77,18 +78,15 @@ export default function HomeReveal({ children, images }: HomeRevealProps) {
         <div className={`${styles.curtain} ${styles.curtainLeft}`} />
         <div className={`${styles.curtain} ${styles.curtainRight}`} />
         <div className={styles.loaderContent} role="status" aria-live="polite">
-          <p className={styles.name}>
-            <span className={styles.editorialName}>
-              <span className={styles.loaderNameTop}>Milagros Belén</span>
-              <span className={styles.loaderSurnameRow}>
-                <span className={styles.loaderLasschar}>
-                  <span className={styles.loaderL}>L</span>
-                  <span className={styles.loaderSurname}>asschar.</span>
-                </span>
-              </span>
-            </span>
-            <span className={styles.argentinaName}><span className={styles.nameFirst}>Milagros Belén</span> <span className={styles.nameLast}>Lasschar.</span></span>
-          </p>
+          <Image
+            src="/images/personal/full-name-curive.png"
+            alt="Milagros Belén Lasschar"
+            width={1200}
+            height={600}
+            priority
+            sizes="(max-width: 768px) 72vw, 480px"
+            className={styles.loaderName}
+          />
           <div className={styles.throbber} aria-label="Cargando inicio">
             <span />
             <span />

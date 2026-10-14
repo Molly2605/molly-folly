@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 };
 
 const content: ServicePageContent = {
+  variant: 'developer',
   title: 'Software Development',
   titleEn: 'Software Development',
 
@@ -25,6 +26,8 @@ const content: ServicePageContent = {
     '',
 
   heroImage: '/images/personal/portada-software-dev.png',
+
+  heroImageNormal: '/images/personal/gif-leafs.gif',
 
   introduction:
     'Como Software Developer, desarrollo productos y soluciones digitales con React, Next.js y TypeScript. Trabajo desde los requerimientos hasta la implementación de interfaces, integración con APIs, testing y mejora continua, cuidando la accesibilidad, el rendimiento y la experiencia de usuario.',

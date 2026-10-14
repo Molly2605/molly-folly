@@ -15,15 +15,43 @@ export default function Navbar() {
   const { isArgentinaMode, toggleArgentinaMode } = useArgentinaMode();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isNavHidden, setIsNavHidden] = useState(false);
   const [openMenu, setOpenMenu] = useState<MenuKey>(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const updateNavigation = () => setIsScrolled(window.scrollY > 12);
+    let lastDirectionCheckY = window.scrollY;
+
+    const updateNavigation = () => {
+      const currentScrollY = window.scrollY;
+      setIsScrolled(currentScrollY > 12);
+
+      if (currentScrollY <= 80) {
+        setIsNavHidden(false);
+        lastDirectionCheckY = currentScrollY;
+        return;
+      }
+
+      if (isMobileMenuOpen || openMenu) {
+        setIsNavHidden(false);
+        lastDirectionCheckY = currentScrollY;
+        return;
+      }
+
+      const scrollDelta = currentScrollY - lastDirectionCheckY;
+      if (scrollDelta > 8) {
+        setIsNavHidden(true);
+        lastDirectionCheckY = currentScrollY;
+      } else if (scrollDelta < -8) {
+        setIsNavHidden(false);
+        lastDirectionCheckY = currentScrollY;
+      }
+    };
+
     updateNavigation();
     window.addEventListener('scroll', updateNavigation, { passive: true });
     return () => window.removeEventListener('scroll', updateNavigation);
-  }, []);
+  }, [isMobileMenuOpen, openMenu]);
 
   useEffect(() => {
     const closeOnDesktop = () => {
@@ -46,7 +74,7 @@ export default function Navbar() {
   };
 
   return (
-    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`} aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
+    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''} ${isNavHidden ? styles.hidden : ''}`} aria-label={locale === 'en' ? 'Main navigation' : 'Navegación principal'}>
       <div className={styles.container}>
         <Link href="/" className={styles.logo} aria-label={locale === 'en' ? 'Go home' : 'Ir al inicio'} onClick={closeAll}>
           <Image

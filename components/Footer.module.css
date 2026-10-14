@@ -35,10 +35,16 @@
   gap: 1rem;
 }
 
+.brandMark {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 .logo {
   display: block;
+  flex: 0 0 auto;
   width: fit-content;
-  margin-bottom: 1rem;
 }
 
 .logo img {
@@ -49,95 +55,23 @@
 }
 
 .title {
-  font-family: var(--font-manrope), Manrope, sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1;
   margin-bottom: 0;
-  color: var(--color-text);
+  line-height: 0;
 }
 
-.normalFooterName {
-  display: grid;
-  justify-items: start;
-  gap: 0.18em;
+.signatureName {
+  display: block;
+  width: min(100%, 12rem);
+  height: auto;
+}
+
+:global(html[data-theme='argentina']) .signatureName {
+  filter: brightness(0);
 }
 
 :global(html:not([data-theme='argentina'])) .sectionTitle {
   font-family: var(--font-sans);
   font-weight: 700;
-}
-
-.argentinaFooterName {
-  display: none;
-  font-family: var(--font-sans);
-  font-size: .75em;
-  font-weight: 700;
-}
-
-.footerSurnameRow {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.footerNameTop,
-.footerSurnameRow,
-.footerLasschar,
-.footerL,
-.footerSurname {
-  font-family: var(--font-manrope), Manrope, sans-serif;
-  font-size: 1em;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.footerNameTop {
-  display: block;
-  font-size: 0.72em;
-  color: inherit;
-}
-
-.footerLasschar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.05em;
-  color: var(--color-caramel);
-  font-size: 0.72em;
-  font-style: normal;
-}
-
-.footerL {
-  display: inline-block;
-  font-size: 1em;
-  font-style: normal;
-  transform: none;
-}
-
-.footerSurname {
-  display: inline-block;
-  font-size: 0.98em;
-}
-
-.surname {
-  color: var(--color-accent-warm);
-  font-family: var(--font-playfair);
-  font-weight: 700;
-  font-style: italic;
-}
-
-:global(html[data-theme='argentina']) .surname {
-  font-family: var(--font-sans);
-}
-
-:global(html[data-theme='argentina']) .normalFooterName {
-  display: none;
-}
-
-:global(html[data-theme='argentina']) .argentinaFooterName {
-  display: inline;
 }
 
 .description {

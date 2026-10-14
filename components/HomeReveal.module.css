@@ -46,94 +46,11 @@
   transition: opacity 180ms ease, transform 300ms ease;
 }
 
-.loaderContent .name {
-  display: grid;
-  gap: 0.2em;
-  font-size: clamp(1.7rem, 7vw, 2.75rem);
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.argentinaName {
-  display: none;
-}
-
-.editorialName {
-  display: grid;
-  justify-items: center;
-  gap: 0.18em;
-  font-family: var(--font-manrope), Manrope, sans-serif;
-}
-
-.loaderNameTop,
-.loaderSurnameRow,
-.loaderLasschar,
-.loaderL,
-.loaderSurname {
-  font-family: var(--font-manrope), Manrope, sans-serif;
-  font-size: 1em;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.06em;
-}
-
-.loaderNameTop {
+.loaderName {
   display: block;
-  font-size: 1em;
-  color: inherit;
-}
-
-.loaderSurnameRow {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.loaderLasschar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.05em;
-  color: var(--color-ink);
-}
-
-.loaderL {
-  display: inline-block;
-  font-size: 1em;
-  font-weight: 700;
-  transform: none;
-}
-
-.loaderSurname {
-  display: inline-block;
-  font-size: 0.98em;
-} 
-
-.nameFirst {
-  font-family: var(--font-sans);
-  font-size: .78em;
-  font-weight: 700;
-  letter-spacing: -.075em;
-}
-
-.nameLast {
-  color: var(--color-accent);
-  font-family: var(--font-playfair);
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: -.04em;
-}
-
-:global(html[data-theme='argentina']) .nameLast {
-  font-family: var(--font-sans);
-}
-
-:global(html[data-theme='argentina']) .editorialName {
-  display: none;
-}
-
-:global(html[data-theme='argentina']) .argentinaName {
-  display: inline;
+  width: min(72vw, 30rem);
+  height: auto;
+  filter: brightness(0);
 }
 
 .throbber {
@@ -146,7 +63,7 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 999px;
-  background: var(--color-accent);
+  background: #6d7a4d;
   animation: pulse 900ms ease-in-out infinite;
 }
 

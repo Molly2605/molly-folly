@@ -199,6 +199,53 @@
   border: 1px solid color-mix(in srgb, var(--color-muted) 40%, transparent);
 }
 
+:global(html:not([data-theme='argentina'])) .formContainer {
+  border-color: rgba(236, 170, 196, .95);
+  background: rgba(236, 170, 196, .88);
+}
+
+:global(html:not([data-theme='argentina'])) .formContainer .label {
+  color: var(--color-background);
+}
+
+:global(html:not([data-theme='argentina'])) .formContainer .input {
+  border-radius: 999px;
+}
+
+:global(html:not([data-theme='argentina'])) .formContainer .textarea {
+  border-radius: 1.25rem;
+}
+
+:global(html:not([data-theme='argentina'])) .formContainer .input,
+:global(html:not([data-theme='argentina'])) .formContainer .textarea {
+  border-color: rgba(1, 18, 0, .22);
+  background: rgba(255, 255, 255, .62);
+  color: var(--color-background);
+}
+
+:global(html:not([data-theme='argentina'])) .formContainer .input:focus,
+:global(html:not([data-theme='argentina'])) .formContainer .textarea:focus {
+  border-color: var(--color-background);
+  background: rgba(255, 255, 255, .82);
+}
+
+:global(html:not([data-theme='argentina'])) .submitButton {
+  border-color: var(--color-background);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+:global(html:not([data-theme='argentina'])) .submitButton:hover:not(:disabled) {
+  border-color: var(--color-surface);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+:global(html:not([data-theme='argentina'])) .submitButton:focus-visible {
+  outline: 2px solid var(--color-background);
+  outline-offset: 3px;
+}
+
 @media (max-width: 968px) {
   .content {
     grid-template-columns: 1fr;

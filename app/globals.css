@@ -85,10 +85,10 @@
   --font-playfair: "Playfair Display", Georgia, serif;
   --font-serif: var(--font-manrope), Manrope, sans-serif;
   --font-sans: var(--font-manrope), Manrope, sans-serif;
-  --color-background: #080F1F;
+  --color-background: #011200;
   --color-surface: #17243A;
   --color-text: #F3F6FB;
-  --color-accent: #7D83CF;
+  --color-accent: #ECAAC2;
   --color-accent-warm: #ECAAC2;
   --color-sky: #C5C9EF;
   --color-muted: #C3CDDC;
@@ -166,7 +166,7 @@ body {
 @media (prefers-reduced-motion: no-preference) {
   [data-scroll-reveal] {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(28px) scale(0.97);
     transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
     will-change: opacity, transform;
   }

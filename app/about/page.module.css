@@ -142,6 +142,11 @@
   text-align: center;
   padding: clamp(2rem, 4vw, 3.5rem) 1.5rem;
   background: var(--color-background);
+  transition: background-color 240ms ease;
+}
+
+:global(html:not([data-theme='argentina'])) .valueItem:hover {
+  background: rgba(236, 170, 196, .45);
 }
 
 .valueTitle {
