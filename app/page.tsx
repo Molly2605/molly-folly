@@ -39,7 +39,7 @@ const services = [
 
 const projects = [
   { href: '/portfolio/latitud-sur', image: '/images/work/latitud-sur/latitud-sur-preview.png', title: 'LATITUD SUR', category: 'UX/UI · Desarrollo', categoryEn: 'UX/UI · Development' },
-  { href: '/portfolio/ikigai', image: '/images/work/ikigai/ikigai-preview.png', title: 'IKIGAI', category: 'Branding · UX/UI' },
+  { href: '/portfolio/ikigai', image: '/images/work/ikigai/ikigai-show-preview.png', title: 'IKIGAI', category: 'Branding · UX/UI' },
   { href: '/portfolio/keynova', image: '/images/work/keynova/keynova-preview.png', title: 'KEYNOVA', category: 'Desarrollo web', categoryEn: 'Web development' },
 ];
 

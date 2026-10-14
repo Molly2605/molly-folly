@@ -6,6 +6,7 @@ import { portfolioItems } from '../data';
 import styles from './project.module.css';
 import { TranslatedText } from '@/components/LanguageProvider';
 import ProjectCarousel from '@/components/ProjectCarousel';
+import HomeReveal from '@/components/HomeReveal';
 
 type ProjectPageProps = { params: { slug: string } };
 
@@ -23,9 +24,16 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const categories = Array.isArray(project.category) ? project.category : [project.category];
+  const pageImages = [
+    project.hideProjectHeroImage ? undefined : project.heroImage,
+    ...project.gallery,
+    ...(project.brandManual ?? []),
+    ...(project.caseStudy ?? []),
+  ].filter((image): image is string => Boolean(image));
 
   return (
-    <main className={styles.project}>
+    <HomeReveal images={pageImages}>
+      <main className={styles.project}>
       <div className={styles.container}>
         <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
         <section className={styles.hero}>
@@ -44,9 +52,11 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             <h1 className={styles.title}>{project.title}</h1>
             <p className={styles.description}><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
           </div>
-          <div className={styles.heroImage}>
-            <Image src={project.heroImage} alt={`Vista principal del proyecto ${project.title}`} fill priority sizes="(max-width: 1200px) 100vw, 1200px" className={styles.image} />
-          </div>
+          {!project.hideProjectHeroImage && (
+            <div className={styles.heroImage}>
+              <Image src={project.heroImage} alt={`Vista principal del proyecto ${project.title}`} fill priority sizes="(max-width: 1200px) 100vw, 1200px" className={styles.image} />
+            </div>
+          )}
         </section>
 
         <section className={styles.overview}>
@@ -64,7 +74,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         {project.brandManual && (
           <section className={styles.section} aria-labelledby="brand-manual-title">
             <div className={styles.sectionHeader}>
-              <p className={styles.eyebrow}>IA:MÆV</p>
+              <p className={styles.eyebrow}>{project.title}</p>
               <h2 id="brand-manual-title"><TranslatedText es="Manual de marca" en="Brand manual" /></h2>
             </div>
             <ProjectCarousel images={project.brandManual} title={project.title} label="Manual de marca" />
@@ -104,6 +114,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
       </div>
-    </main>
+      </main>
+    </HomeReveal>
   );
 }

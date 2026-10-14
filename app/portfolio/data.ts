@@ -18,6 +18,7 @@ export interface PortfolioItem {
     lastGalleryImageIsBranding?: boolean;
     brandManual?: string[];
     caseStudy?: string[];
+    hideProjectHeroImage?: boolean;
 }
 
 export const portfolioItems: PortfolioItem[] = [
@@ -76,15 +77,29 @@ export const portfolioItems: PortfolioItem[] = [
         category: 'UX/UI',
 
         previewImage:
-            '/images/work/ikigai/ikigai-preview.png',
+            '/images/work/ikigai/ikigai-show-preview.png',
 
         heroImage:
-            '/images/work/ikigai/ikigai-show-1.png',
+            '/images/work/ikigai/ikigai-show-preview.png',
 
-        gallery: [
+        gallery: [],
 
-            '/images/work/ikigai/ikigai-show-2.png',
-            '/images/work/ikigai/ikigai-show-branding.png',
+        hideProjectHeroImage: true,
+
+        brandManual: [
+            '/images/work/ikigai/ikigai-manual-marca-1.png',
+            '/images/work/ikigai/ikigai-manual-marca-2.png',
+            '/images/work/ikigai/ikigai-manual-marca-3.png',
+            '/images/work/ikigai/ikigai-manual-marca-4.png',
+            '/images/work/ikigai/ikigai-manual-marca-5.png',
+            '/images/work/ikigai/ikigai-manual-marca-6.png',
+            '/images/work/ikigai/ikigai-manual-marca-7.png',
+            '/images/work/ikigai/ikigai-manual-marca-8.png',
+            '/images/work/ikigai/ikigai-manual-marca-9.png?v=2',
+            '/images/work/ikigai/ikigai-manual-marca-10.png',
+            '/images/work/ikigai/ikigai-manual-marca-11.png',
+            '/images/work/ikigai/ikigai-manual-marca-12.png',
+            '/images/work/ikigai/ikigai-manual-marca-13.png',
         ],
 
         description:
