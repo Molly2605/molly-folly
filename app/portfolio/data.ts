@@ -24,6 +24,78 @@ export interface PortfolioItem {
 export const portfolioItems: PortfolioItem[] = [
 
     {
+        id: 6,
+        slug: 'ia-maev',
+        title: 'IA:MÆV',
+        category: 'UX/UI',
+
+        previewImage:
+            '/images/work/maev-ia/maev-preview.png',
+
+        heroImage:
+            '/images/work/maev-ia/manual-de-marca-maev-1.png',
+
+        gallery: [],
+
+        lastGalleryImageIsBranding: false,
+        brandManual: [
+            '/images/work/maev-ia/manual-de-marca-maev-1.png',
+            '/images/work/maev-ia/manual-de-marca-maev-2.png',
+            '/images/work/maev-ia/manual-de-marca-maev-3.png',
+            '/images/work/maev-ia/manual-de-marca-maev-4.png',
+            '/images/work/maev-ia/manual-de-marca-maev-5.png',
+            '/images/work/maev-ia/manual-de-marca-maev-6.png',
+            '/images/work/maev-ia/manual-de-marca-maev-7.png',
+            '/images/work/maev-ia/manual-de-marca-maev-8.png',
+            '/images/work/maev-ia/manual-de-marca-maev-9.png',
+            '/images/work/maev-ia/manual-de-marca-maev-10.png',
+            '/images/work/maev-ia/manual-de-marca-maev-11.png',
+            '/images/work/maev-ia/manual-de-marca-maev-12.png',
+            '/images/work/maev-ia/manual-de-marca-maev-13.png',
+        ],
+
+        description:
+            'IA:MÆV es un caso de estudio de UX/UI enfocado en el diseño de una aplicación móvil impulsada por inteligencia artificial para ayudar a los usuarios a elegir outfits personalizados según su estilo, ocasión y clima. El proyecto abarcó todo el proceso de diseño centrado en el usuario, desde la investigación y definición del problema hasta el prototipado, validación con usuarios y creación de un Design System.',
+        descriptionEn:
+            'IA:MÆV is a UX/UI case study focused on designing an AI-powered mobile app that helps users choose personalized outfits based on their style, occasion, and weather. The project covered the complete user-centered design process, from research and problem definition to prototyping, user validation, and the creation of a design system.',
+
+
+        role: [
+            'UX Research',
+            'UX Designer',
+            'UI Designer',
+            'Product Designer',
+        ],
+
+        timeline: '2 meses',
+
+        tools: [
+            'Figma',
+            'FigJam',
+            'Design Thinking',
+            'Desk Research',
+            'Benchmarking',
+            'User Interviews',
+            'User Personas',
+            'Empathy Maps',
+            'Point of View (POV)',
+            'Information Architecture',
+            'Card Sorting',
+            'Optimal Workshop',
+            'User Flows',
+            'Wireframing',
+            'Interactive Prototyping',
+            'Usability Testing',
+            'Heuristic Evaluation',
+            'Atomic Design',
+            'Design System',
+            'UI Kit',
+        ],
+
+        live: 'https://www.figma.com/proto/Pqq85SCqXK72M3C13MnWVR/Asistente-de-moda-AI?node-id=2-2&t=mgsMpodkCsD3O2FZ-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
+    },
+
+    {
         id: 5,
         slug: 'keynova',
         title: 'KEYNOVA',
@@ -268,78 +340,6 @@ export const portfolioItems: PortfolioItem[] = [
         live: 'https://e-commerce-molly.netlify.app/',
 
         github: 'https://github.com/Molly2605/e-commerce-ada',
-    },
-
-    {
-        id: 6,
-        slug: 'ia-maev',
-        title: 'IA:MÆV',
-        category: 'UX/UI',
-
-        previewImage:
-            '/images/work/maev-ia/maev-preview.png',
-
-        heroImage:
-            '/images/work/maev-ia/manual-de-marca-maev-1.png',
-
-        gallery: [],
-
-        lastGalleryImageIsBranding: false,
-        brandManual: [
-            '/images/work/maev-ia/manual-de-marca-maev-1.png',
-            '/images/work/maev-ia/manual-de-marca-maev-2.png',
-            '/images/work/maev-ia/manual-de-marca-maev-3.png',
-            '/images/work/maev-ia/manual-de-marca-maev-4.png',
-            '/images/work/maev-ia/manual-de-marca-maev-5.png',
-            '/images/work/maev-ia/manual-de-marca-maev-6.png',
-            '/images/work/maev-ia/manual-de-marca-maev-7.png',
-            '/images/work/maev-ia/manual-de-marca-maev-8.png',
-            '/images/work/maev-ia/manual-de-marca-maev-9.png',
-            '/images/work/maev-ia/manual-de-marca-maev-10.png',
-            '/images/work/maev-ia/manual-de-marca-maev-11.png',
-            '/images/work/maev-ia/manual-de-marca-maev-12.png',
-            '/images/work/maev-ia/manual-de-marca-maev-13.png',
-        ],
-
-        description:
-            'IA:MÆV es un caso de estudio de UX/UI enfocado en el diseño de una aplicación móvil impulsada por inteligencia artificial para ayudar a los usuarios a elegir outfits personalizados según su estilo, ocasión y clima. El proyecto abarcó todo el proceso de diseño centrado en el usuario, desde la investigación y definición del problema hasta el prototipado, validación con usuarios y creación de un Design System.',
-        descriptionEn:
-            'IA:MÆV is a UX/UI case study focused on designing an AI-powered mobile app that helps users choose personalized outfits based on their style, occasion, and weather. The project covered the complete user-centered design process, from research and problem definition to prototyping, user validation, and the creation of a design system.',
-
-
-        role: [
-            'UX Research',
-            'UX Designer',
-            'UI Designer',
-            'Product Designer',
-        ],
-
-        timeline: '2 meses',
-
-        tools: [
-            'Figma',
-            'FigJam',
-            'Design Thinking',
-            'Desk Research',
-            'Benchmarking',
-            'User Interviews',
-            'User Personas',
-            'Empathy Maps',
-            'Point of View (POV)',
-            'Information Architecture',
-            'Card Sorting',
-            'Optimal Workshop',
-            'User Flows',
-            'Wireframing',
-            'Interactive Prototyping',
-            'Usability Testing',
-            'Heuristic Evaluation',
-            'Atomic Design',
-            'Design System',
-            'UI Kit',
-        ],
-
-        live: 'https://www.figma.com/proto/Pqq85SCqXK72M3C13MnWVR/Asistente-de-moda-AI?node-id=2-2&t=mgsMpodkCsD3O2FZ-0&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
     },
 
 ];

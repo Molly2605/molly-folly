@@ -12,6 +12,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CursorDot from "@/components/CursorDot";
+import PageLoader from "@/components/PageLoader";
 
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ArgentinaModeProvider } from "@/components/ArgentinaModeProvider";
@@ -137,6 +138,7 @@ export default function RootLayout({
         />
 
         <CursorDot />
+        <PageLoader />
 
         <ArgentinaModeProvider>
           <LanguageProvider>

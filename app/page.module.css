@@ -1916,6 +1916,10 @@
 }
 
 @media (max-width: 768px) {
+  :global(html:not([data-theme='argentina'])) .servicesPreview {
+    row-gap: 1rem;
+  }
+
   :global(html:not([data-theme='argentina'])) .servicesPreview > article {
     min-height: 21rem;
     aspect-ratio: auto;

@@ -49,13 +49,11 @@ const blogTranslations: Record<string, { title: string; excerpt: string }> = {
   'encuentro-openai-agentes-ia-umet': { title: 'Event: OpenAI Build Week', excerpt: 'A day to explore the latest OpenAI developments, connect with the tech community, and keep learning about artificial intelligence.' },
 };
 
-const homeImages = ["/images/personal/gif-leafs.gif", "/images/personal/full-name-curive.png", ...services.map(({ image }) => image), ...projects.map(({ image }) => image)];
-
 export default function Home() {
   return (
-    <HomeReveal images={homeImages}>
+    <HomeReveal>
       <div className={styles.home}>
-        <section className={styles.hero} aria-labelledby="hero-title" data-scroll-reveal>
+        <section className={styles.hero} aria-labelledby="hero-title">
           <Image
             src="/images/personal/gif-leafs.gif"
             alt=""
@@ -67,15 +65,6 @@ export default function Home() {
           />
           <div className={styles.heroScrim} aria-hidden="true" />
           <div className={styles.heroGlow} aria-hidden="true" />
-          <Image
-            src="/images/personal/holographic-whale.svg"
-            alt=""
-            fill
-            priority
-            sizes="(max-width: 768px) 100vw, 70vw"
-            className={styles.marineVisual}
-            aria-hidden="true"
-          />
           <div className={styles.heroContent}>
             <div className={styles.heroCopy}>
               <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">

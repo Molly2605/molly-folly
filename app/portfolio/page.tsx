@@ -18,10 +18,8 @@ export default function Portfolio() {
     : portfolioItems.filter((item) =>
       (Array.isArray(item.category) ? item.category : [item.category]).includes(filter)
     );
-  const pageImages = filteredItems.map((item) => item.previewImage);
-
   return (
-    <HomeReveal images={pageImages}>
+    <HomeReveal>
       <div className={styles.portfolio}>
         <div className={styles.container}>
           <section className={styles.header}>

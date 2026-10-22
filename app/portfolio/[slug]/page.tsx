@@ -24,15 +24,8 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const categories = Array.isArray(project.category) ? project.category : [project.category];
-  const pageImages = [
-    project.hideProjectHeroImage ? undefined : project.heroImage,
-    ...project.gallery,
-    ...(project.brandManual ?? []),
-    ...(project.caseStudy ?? []),
-  ].filter((image): image is string => Boolean(image));
-
   return (
-    <HomeReveal images={pageImages}>
+    <HomeReveal>
       <main className={styles.project}>
       <div className={styles.container}>
         <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
