@@ -164,6 +164,7 @@
   font-style: normal;
   line-height: 1.05;
   text-align: center;
+  text-transform: uppercase;
 }
 
 :global(html:not([data-theme='argentina'])) .itemTitle {

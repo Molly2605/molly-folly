@@ -14,12 +14,19 @@
   padding: 0 2rem 8rem;
 }
 
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
 .backButton {
   display: inline-flex;
   min-height: 50px;
   align-items: center;
   gap: .65rem;
-  margin-bottom: 4rem;
   padding: .75rem 1.25rem;
   border: 1px solid var(--color-accent);
   color: var(--color-accent);
@@ -39,7 +46,7 @@
 }
 
 .hero {
-  margin-bottom: 8rem;
+  margin-bottom: 4rem;
 }
 
 .category {
@@ -66,24 +73,18 @@
   font-weight: 300;
 }
 
-.heroImage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16/9;
-  margin-top: 4rem;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-}
-
 .image {
   object-fit: cover;
 }
 
 .overview {
-  display: grid;
-  grid-template-columns: 300px 1fr;
-  gap: 6rem;
   margin-bottom: 8rem;
+}
+
+.sidebar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
 }
 
 .sidebar span {
@@ -93,7 +94,7 @@
 }
 
 .sidebar div {
-  margin-bottom: 2rem;
+  margin-bottom: 0;
 }
 
 .sidebar p,
@@ -107,7 +108,6 @@
   margin-top: 0.35rem;
 }
 
-.content h2,
 .section h2 {
   font-family: var(--font-serif);
   font-size: 2.5rem;
@@ -116,7 +116,6 @@
   color: var(--color-muted);
 }
 
-.content p,
 .section p {
   color: var(--color-text);
   line-height: 1.9;
@@ -178,7 +177,12 @@
 
 .cta {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
+}
+
+.topCta {
+  justify-content: flex-end;
 }
 
 .cta a {
@@ -200,12 +204,23 @@
 }
 
 @media (max-width: 900px) {
-  .overview {
+  .sidebar {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 1.5rem;
   }
 
   .title {
     font-size: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .topBar {
+    flex-wrap: wrap;
+  }
+
+  .topCta {
+    width: 100%;
+    justify-content: flex-start;
   }
 }

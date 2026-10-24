@@ -24,11 +24,25 @@ export default function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   const categories = Array.isArray(project.category) ? project.category : [project.category];
+  const projectLinks = (
+    <>
+      {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer"><TranslatedText es={project.liveLabelEs ?? 'Ver proyecto'} en={project.liveLabelEn ?? 'View project'} /></a>}
+      {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver código" en="View code" /></a>}
+    </>
+  );
+
   return (
     <HomeReveal>
       <main className={styles.project}>
       <div className={styles.container}>
-        <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
+        <div className={styles.topBar}>
+          <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
+          {(project.live || project.github) && (
+            <nav className={`${styles.cta} ${styles.topCta}`} aria-label="Project links">
+              {projectLinks}
+            </nav>
+          )}
+        </div>
         <section className={styles.hero}>
           <div className={styles.heroContent}>
             <p className={styles.category}>
@@ -45,23 +59,14 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             <h1 className={styles.title}>{project.title}</h1>
             <p className={styles.description}><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
           </div>
-          {!project.hideProjectHeroImage && (
-            <div className={styles.heroImage}>
-              <Image src={project.heroImage} alt={`Vista principal del proyecto ${project.title}`} fill priority sizes="(max-width: 1200px) 100vw, 1200px" className={styles.image} />
-            </div>
-          )}
         </section>
 
         <section className={styles.overview}>
           <aside className={styles.sidebar} aria-label="Project details">
             <div><span><TranslatedText es="Rol" en="Role" /></span><ul>{project.role.map((role) => <li key={role}>{role}</li>)}</ul></div>
-            <div><span><TranslatedText es="Duración" en="Timeline" /></span><p>{project.timeline}</p></div>
+            {project.timeline && <div><span><TranslatedText es="Duración" en="Timeline" /></span><p>{project.timeline}</p></div>}
             <div><span><TranslatedText es="Herramientas" en="Tools" /></span><ul>{project.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul></div>
           </aside>
-          <div className={styles.content}>
-            <h2><TranslatedText es="Sobre el proyecto" en="About the project" /></h2>
-            <p><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
-          </div>
         </section>
 
         {project.brandManual && (
@@ -71,6 +76,16 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               <h2 id="brand-manual-title"><TranslatedText es="Manual de marca" en="Brand manual" /></h2>
             </div>
             <ProjectCarousel images={project.brandManual} title={project.title} label="Manual de marca" />
+          </section>
+        )}
+
+        {project.presentation && (
+          <section className={styles.section} aria-labelledby="presentation-title">
+            <div className={styles.sectionHeader}>
+              <p className={styles.eyebrow}>{project.title}</p>
+              <h2 id="presentation-title"><TranslatedText es="Presentación del proyecto" en="Project presentation" /></h2>
+            </div>
+            <ProjectCarousel images={project.presentation} title={project.title} label="Presentación del proyecto" />
           </section>
         )}
 
@@ -102,8 +117,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
         {(project.live || project.github) && (
           <section className={styles.cta} aria-label="Project links">
-            {project.live && <a href={project.live} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver proyecto" en="View project" /> ↗</a>}
-            {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer"><TranslatedText es="Ver código" en="View code" /> ↗</a>}
+            {projectLinks}
           </section>
         )}
       </div>

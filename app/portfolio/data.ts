@@ -6,22 +6,63 @@ export interface PortfolioItem {
     title: string;
     category: PortfolioCategory | PortfolioCategory[];
     previewImage: string;
-    heroImage: string;
     gallery: string[];
     description: string;
     descriptionEn?: string;
     role: string[];
-    timeline: string;
+    timeline?: string;
     tools: string[];
     live?: string;
+    liveLabelEs?: string;
+    liveLabelEn?: string;
     github?: string;
     lastGalleryImageIsBranding?: boolean;
     brandManual?: string[];
     caseStudy?: string[];
-    hideProjectHeroImage?: boolean;
+    presentation?: string[];
 }
 
 export const portfolioItems: PortfolioItem[] = [
+
+    {
+        id: 7,
+        slug: 'legion-lunari',
+        title: 'Legion Lunari',
+        category: 'UX/UI',
+
+        previewImage:
+            '/images/work/legion-lunari/legion-lunari-preview.png',
+
+        gallery: [],
+
+        description:
+            'Proyecto de diseño gráfico e identidad visual para Legion Lunari. La presentación reúne las piezas visuales desarrolladas para el proyecto.',
+        descriptionEn:
+            'A graphic design and visual identity project for Legion Lunari. The presentation brings together the visual pieces created for the project.',
+
+        role: ['Graphic Designer', 'Visual Identity Designer'],
+
+        tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+
+        live: 'https://legionlunari.org/',
+        liveLabelEs: 'Ver web',
+        liveLabelEn: 'View website',
+
+        presentation: [
+            '/images/work/legion-lunari/legion-lunari-presentation-1.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-2.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-3.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-4.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-5.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-6.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-7.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-8.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-9.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-10.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-11.png',
+            '/images/work/legion-lunari/legion-lunari-presentation-12.png',
+        ],
+    },
 
     {
         id: 6,
@@ -31,9 +72,6 @@ export const portfolioItems: PortfolioItem[] = [
 
         previewImage:
             '/images/work/maev-ia/maev-preview.png',
-
-        heroImage:
-            '/images/work/maev-ia/manual-de-marca-maev-1.png',
 
         gallery: [],
 
@@ -104,9 +142,6 @@ export const portfolioItems: PortfolioItem[] = [
         previewImage:
             '/images/work/keynova/keynova-preview.png',
 
-        heroImage:
-            '/images/work/keynova/keynova-show1.png',
-
         gallery: [
             '/images/work/keynova/keynova-show2.png',
             '/images/work/keynova/keynova-show3.png',
@@ -151,12 +186,7 @@ export const portfolioItems: PortfolioItem[] = [
         previewImage:
             '/images/work/ikigai/ikigai-show-preview.png',
 
-        heroImage:
-            '/images/work/ikigai/ikigai-show-preview.png',
-
         gallery: [],
-
-        hideProjectHeroImage: true,
 
         brandManual: [
             '/images/work/ikigai/ikigai-manual-marca-1.png',
@@ -203,9 +233,6 @@ export const portfolioItems: PortfolioItem[] = [
         previewImage:
             '/images/personal/portfolio-img.png',
 
-        heroImage:
-            '/images/personal/portfolio-show-1.png',
-
         gallery: [
             '/images/personal/portfolio-show-2.png',
             '/images/personal/portfolio-show-3.png',
@@ -249,10 +276,6 @@ export const portfolioItems: PortfolioItem[] = [
         // Imagen de la grilla
         previewImage:
             '/images/work/latitud-sur/latitud-sur-preview.png',
-
-        // Imagen grande de la portada
-        heroImage:
-            '/images/work/latitud-sur/latitud-sur-show-1.png',
 
         // Galería
         gallery: [
@@ -302,9 +325,6 @@ export const portfolioItems: PortfolioItem[] = [
 
         previewImage:
             '/images/work/e-shop/shop-img.png',
-
-        heroImage:
-            '/images/work/e-shop/shop-preview-1.png',
 
         gallery: [
             '/images/work/e-shop/shop-preview-2.png',
