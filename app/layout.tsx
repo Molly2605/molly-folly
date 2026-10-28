@@ -51,6 +51,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     "https://milagros-lasschar-portfolio.netlify.app"
   ),
+  applicationName: "Milagros Belén Lasschar",
 
   title: {
     default:
@@ -62,17 +63,32 @@ export const metadata: Metadata = {
     "Portfolio de Milagros Belén Lasschar: Software Developer y diseñadora UX/UI, con experiencia como Salesforce CRM Administrator y Salesforce Developer. React, Next.js y soluciones digitales.",
 
   icons: {
-    icon: "/images/personal/favicon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/favicon.png",
   },
 
   openGraph: {
     type: "website",
     locale: "es_AR",
+    siteName: "Milagros Belén Lasschar",
     title:
       "Milagros Belén Lasschar | Software Developer y Diseñadora UX/UI",
     description:
       "Software Developer y diseñadora UX/UI, con experiencia como Salesforce CRM Administrator y Salesforce Developer. Especializada en React, Next.js y productos digitales.",
   },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Milagros Belén Lasschar",
+  alternateName: "Molly Folly",
+  url: "https://milagros-lasschar-portfolio.netlify.app/",
+  inLanguage: "es-AR",
 };
 
 const personSchema = {
@@ -128,6 +144,13 @@ export default function RootLayout({
                 } catch (error) {}
               })();
             `,
+          }}
+        />
+
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(websiteSchema),
           }}
         />
 
