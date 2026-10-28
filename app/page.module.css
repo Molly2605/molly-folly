@@ -56,6 +56,19 @@
   display: none;
 }
 
+:global(html[data-contrast='high']) .heroBackground {
+  display: none;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .home,
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .hero {
+  background: #000;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .heroScrim {
+  display: none;
+}
+
 .hero::before {
   display: none;
 }
@@ -333,12 +346,26 @@
   box-shadow: 0 8px 20px rgba(1, 18, 0, .2);
 }
 
+:global(html[data-contrast='high']) .heroActions .primaryButton,
+:global(html[data-contrast='high']) .heroActions .primaryButton:hover,
+:global(html[data-contrast='high']) .heroActions .primaryButton:focus-visible {
+  border-color: #ffeb3b;
+  color: #000000 !important;
+  background: #ffeb3b;
+}
+
 :global(html:not([data-theme='argentina'])) .heroActions .textButton:hover,
 :global(html:not([data-theme='argentina'])) .heroActions .textButton:focus-visible {
   transform: translateY(-3px);
   border-color: #ecaac4;
   color: #17251a;
   background: #ecaac4;
+}
+
+:global(html[data-contrast='high']) .heroActions .textButton:hover,
+:global(html[data-contrast='high']) .heroActions .textButton:focus-visible {
+  border-color: #000;
+  background: #000;
 }
 
 :global(html:not([data-theme='argentina'])) .serviceLinkText {
@@ -864,6 +891,61 @@
   border-radius: 0.75rem;
 }
 
+:global(html[data-contrast='high']) .cta::before {
+  display: none;
+}
+
+:global(html[data-contrast='high']) .ctaContent {
+  border: 1px solid #ffeb3b;
+  color: #000;
+  background: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .ctaContent :is(.ctaEyebrow, .ctaTitle, .ctaText) {
+  color: #000 !important;
+}
+
+:global(html[data-contrast='high']) .ctaContent .ctaButton,
+:global(html[data-contrast='high']) .ctaContent .ctaButton:hover,
+:global(html[data-contrast='high']) .ctaContent .ctaButton:focus-visible {
+  border-color: #000;
+  color: #ffeb3b !important;
+  background: #000;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .ctaContent {
+  border: 1px solid #ffeb3b;
+  background: #ffeb3b;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .cta {
+  border: 1px solid #fff;
+  color: #fff;
+  background: #000;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .ctaContent {
+  border: 0;
+  background: #000;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .ctaContent :is(.ctaEyebrow, .ctaTitle, .ctaText) {
+  color: #fff !important;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .ctaContent .ctaButton {
+  border-color: #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .ctaContent .ctaButton:hover,
+:global(html[data-theme='argentina'][data-contrast='high']) .ctaContent .ctaButton:focus-visible {
+  border-color: #fff;
+  color: #fff !important;
+  background: #000;
+}
+
 :global(html:not([data-theme='argentina'])) .ctaEyebrow,
 :global(html:not([data-theme='argentina'])) .ctaTitle,
 :global(html:not([data-theme='argentina'])) .ctaText {
@@ -942,6 +1024,20 @@
     padding: 2rem 1.25rem;
   }
 
+  :global(html:not([data-theme='argentina'])) .heroBackground,
+  :global(html:not([data-theme='argentina'])) .cta::before {
+    display: none;
+  }
+
+  :global(html:not([data-theme='argentina'])) .cta {
+    grid-template-rows: auto;
+    background: transparent;
+  }
+
+  :global(html:not([data-theme='argentina'])) .ctaContent {
+    grid-row: 1;
+  }
+
   :global(html:not([data-theme='argentina'])) .projectPanel .portfolioGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -958,14 +1054,8 @@
     gap: 0.75rem;
   }
 
-  :global(html:not([data-theme='argentina'])) .cta::before {
-    inset: 0 0 auto;
-    height: clamp(13rem, 55vw, 18rem);
-  }
-
   :global(html:not([data-theme='argentina'])) .ctaContent {
     grid-column: 1;
-    grid-row: 2;
     width: 100%;
     height: auto;
     padding: clamp(1.75rem, 7vw, 2.5rem);
@@ -1521,6 +1611,14 @@
   opacity: 1;
 }
 
+:global(html[data-contrast='high']) .projectPanel .portfolioOverlay {
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .projectPanel .portfolioOverlay .portfolioTitle {
+  color: #ffeb3b !important;
+}
+
 :global(html:not([data-theme='argentina'])) .projectCaption {
   display: block;
   padding-top: .55rem;
@@ -1655,6 +1753,90 @@
   background: var(--color-muted);
 }
 
+:global(html[data-contrast='high']) .blogPanel {
+  border: 0;
+  color: #fff;
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .blogPanel .blogVisual {
+  border-right: 1px solid #fff;
+}
+
+:global(html[data-contrast='high']) .blogPanel .sectionTitle,
+:global(html[data-contrast='high']) .blogPanel .blogIntro,
+:global(html[data-contrast='high']) .blogPanel .blogPost h3,
+:global(html[data-contrast='high']) .blogPanel .blogPost > p {
+  color: #fff !important;
+}
+
+:global(html[data-contrast='high']) .blogPanel .sectionTitle::before {
+  background: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .blogPanel .viewAll,
+:global(html[data-contrast='high']) .blogPanel .viewAll:hover,
+:global(html[data-contrast='high']) .blogPanel .viewAll:focus-visible {
+  border-color: #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .blogPanel .blogPost:hover,
+:global(html[data-contrast='high']) .blogPanel .blogPost:focus-visible {
+  background: transparent;
+  box-shadow: none;
+}
+
+.blogDivider {
+  display: none;
+}
+
+:global(html[data-contrast='high']) .blogPanel .blogDivider {
+  display: block;
+  width: calc(100% - 3rem);
+  height: 0;
+  justify-self: center;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid #808080;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .blogPanel .blogGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .blogPanel .blogDivider {
+  display: none;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .blogPanel .blogPost:hover {
+  transform: none;
+  background: #000;
+  box-shadow: none;
+}
+
+:global(html[data-contrast='high']) .blogPanel .blogTag,
+:global(html[data-contrast='high']) .blogPanel .blogTag[data-category] {
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .blogPanel .readArticle {
+  color: #ffeb3b !important;
+}
+
+:global(html[data-contrast='high']) .projectPanel .portfolioImage {
+  border: 1px solid #fff;
+}
+
+:global(html[data-contrast='high']) .projectPanel .viewAll:hover,
+:global(html[data-contrast='high']) .projectPanel .viewAll:focus-visible {
+  border-color: #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
 @media (max-width: 968px) {
   :global(html:not([data-theme='argentina'])) .projectPanel {
     grid-template-columns: minmax(0, 1fr);
@@ -1676,6 +1858,15 @@
 
   :global(html:not([data-theme='argentina'])) .blogVisual {
     min-height: 15rem;
+  }
+
+  :global(html[data-contrast='high']) .blogPanel .blogVisual {
+    border-right: 0;
+    border-bottom: 1px solid #fff;
+  }
+
+  :global(html[data-theme='argentina'][data-contrast='high']) .blogPanel .blogGrid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1847,6 +2038,12 @@
   background: #17251a;
 }
 
+:global(html[data-contrast='high']) .servicesPreview > .sectionHeader .sectionTitle::before,
+:global(html[data-contrast='high']) .projectPanel .sectionTitle::before,
+:global(html[data-contrast='high']) .blogPanel .sectionTitle::before {
+  background: #ffeb3b;
+}
+
 :global(html:not([data-theme='argentina'])) .servicesPreview > .sectionHeader {
   justify-content: flex-start;
   margin: 0 0 1.5rem;
@@ -1908,11 +2105,69 @@
   line-height: 1.5;
 }
 
+:global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(1) :is(.serviceTitle, .serviceDescription),
+:global(html[data-contrast='high']) .servicesPreview > article:nth-of-type(1) :is(.serviceTitle, .serviceDescription) {
+  color: #000 !important;
+}
+
 :global(html:not([data-theme='argentina'])) .serviceLinkText {
   margin-top: .75rem;
   padding: .6rem 1.1rem;
   border-radius: 999px;
   font-size: .68rem;
+}
+
+:global(html[data-contrast='high']) .servicesPreview > article:nth-of-type(1) .serviceLinkText,
+:global(html[data-contrast='high']) .servicesPreview > article:nth-of-type(1) .serviceLink:focus-visible .serviceLinkText {
+  border-color: #000;
+  color: #ffeb3b !important;
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .servicesPreview > article:nth-of-type(2) .serviceLink:hover .serviceLinkText,
+:global(html[data-contrast='high']) .servicesPreview > article:nth-of-type(2) .serviceLink:focus-visible .serviceLinkText {
+  border-color: #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .heroActions .textButton {
+  border-color: #fff;
+  color: #fff !important;
+  background: #000;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .heroActions .textButton:hover,
+:global(html[data-theme='argentina'][data-contrast='high']) .heroActions .textButton:focus-visible {
+  border-color: transparent;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(1) :is(.serviceTitle, .serviceDescription) {
+  color: #fff !important;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .serviceLinkText {
+  border: 1px solid #fff;
+  color: #fff !important;
+  background: #000;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(1) .serviceLinkText,
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(2) .serviceLinkText {
+  border-color: #fff;
+  color: #fff !important;
+  background: #000;
+}
+
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(1) .serviceLink:hover .serviceLinkText,
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(1) .serviceLink:focus-visible .serviceLinkText,
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(2) .serviceLink:hover .serviceLinkText,
+:global(html[data-theme='argentina'][data-contrast='high']) .servicesPreview > article:nth-of-type(2) .serviceLink:focus-visible .serviceLinkText {
+  border-color: transparent;
+  color: #000 !important;
+  background: #ffeb3b;
 }
 
 @media (max-width: 768px) {

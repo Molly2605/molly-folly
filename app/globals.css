@@ -200,8 +200,8 @@ html[data-theme='argentina'] {
   --color-background: #f4f0e6;
   --color-surface: #ffffff;
   --color-text: #17213d;
-  --color-accent: #4a76c5;
-  --color-accent-warm: #c5a45a;
+  --color-accent: #3f639f;
+  --color-accent-warm: #80631f;
   --color-muted: #1a2e5a;
   --color-paper: #f4f0e6;
   --color-caramel: #C6B39A;
@@ -211,6 +211,66 @@ html[data-theme='argentina'] {
   --radius-md: 6px;
   --radius-lg: 8px;
   background: var(--color-background);
+}
+
+html[data-theme='argentina'] :is(
+  button,
+  [role='button'],
+  [class*='Button'],
+  [class*='serviceLinkText'],
+  [class*='viewAll'],
+  [class*='contactLink']
+) {
+  border-radius: 8px !important;
+}
+
+html[data-text-size='large'] {
+  font-size: 112.5%;
+}
+
+html[data-text-size='larger'] {
+  font-size: 125%;
+}
+
+html[data-contrast='high'] {
+  --color-background: #000000;
+  --color-surface: #000000;
+  --color-text: #ffffff;
+  --color-accent: #ffeb3b;
+  --color-accent-warm: #ffeb3b;
+  --color-muted: #ffffff;
+  --color-paper: #ffffff;
+  --color-ink: #000000;
+  --color-line: #ffffff;
+  --color-caramel: #ffeb3b;
+  color-scheme: dark;
+}
+
+html[data-contrast='high'] body {
+  background-color: #000000;
+  color: #ffffff !important;
+}
+
+html[data-contrast='high'] body :is(h1, h2, h3, h4, h5, h6, p, li, label, legend, small, strong, em, span, time) {
+  color: #ffffff !important;
+}
+
+html[data-contrast='high'] body a,
+html[data-contrast='high'] body button[aria-pressed='true'] {
+  color: #ffeb3b !important;
+}
+
+html[data-contrast='high'] body button,
+html[data-contrast='high'] body input,
+html[data-contrast='high'] body textarea,
+html[data-contrast='high'] body select {
+  border-color: #ffffff;
+  color: #ffffff;
+  background-color: #000000;
+}
+
+html[data-contrast='high'] :focus-visible {
+  outline-color: #ffeb3b;
 }
 
 html[data-theme='argentina'] body {
@@ -347,6 +407,25 @@ textarea {
 :focus-visible {
   outline: 3px solid var(--color-text);
   outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 3000;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-md);
+  color: var(--color-background);
+  background: var(--color-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
 }
 
 ::selection {

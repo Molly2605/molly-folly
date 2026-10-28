@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import HomeReveal from '@/components/HomeReveal';
@@ -58,7 +59,7 @@ export default function Home() {
             src="/images/personal/gif-leafs.gif"
             alt=""
             fill
-            priority
+            loading="lazy"
             sizes="100vw"
             className={styles.heroBackground}
             aria-hidden="true"
@@ -175,13 +176,16 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
                 <Link href="/blog" className={styles.viewAll}><TranslatedText es="Ver blog" en="View blog" /></Link>
               </div>
               <div className={styles.blogGrid}>
-                {blogPosts.slice(0, 2).map((post) => {
+                {blogPosts.slice(0, 2).map((post, index) => {
                   const category = getBlogCategory(post);
                   return (
-                    <Link key={post.slug} href={`/blog/${post.slug}`} className={styles.blogPost}>
-                      <span className={styles.blogTag} data-category={category}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
-                      <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span className={styles.readArticle}><TranslatedText es="Leer artículo" en="Read article" /></span>
-                    </Link>
+                    <Fragment key={post.slug}>
+                      {index > 0 && <hr className={styles.blogDivider} aria-hidden="true" />}
+                      <Link href={`/blog/${post.slug}`} className={styles.blogPost}>
+                        <span className={styles.blogTag} data-category={category}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
+                        <p className={styles.blogDate}>{post.date}</p><h3><TranslatedText es={post.title} en={blogTranslations[post.slug]?.title ?? post.title} /></h3><p><TranslatedText es={post.excerpt} en={blogTranslations[post.slug]?.excerpt ?? post.excerpt} /></p><span className={styles.readArticle}><TranslatedText es="Leer artículo" en="Read article" /></span>
+                      </Link>
+                    </Fragment>
                   );
                 })}
               </div>

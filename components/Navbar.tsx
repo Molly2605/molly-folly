@@ -133,7 +133,7 @@ export default function Navbar() {
           >
             <span>{isArgentinaMode ? 'Modo argentino' : 'Tocá para argentinizar'}</span>
           </button>
-          <div className={styles.languageSelector} aria-label={locale === 'en' ? 'Language selector' : 'Selector de idioma'}>
+          <div className={styles.languageSelector} role="group" aria-label={locale === 'en' ? 'Language selector' : 'Selector de idioma'}>
             <button type="button" className={locale === 'es' ? styles.activeLanguage : ''} onClick={() => setLocale('es')} aria-pressed={locale === 'es'} lang="es">ES</button>
             <span aria-hidden="true">/</span>
             <button type="button" className={locale === 'en' ? styles.activeLanguage : ''} onClick={() => setLocale('en')} aria-pressed={locale === 'en'} lang="en">EN</button>

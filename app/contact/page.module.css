@@ -246,6 +246,33 @@
   outline-offset: 3px;
 }
 
+:global(html[data-contrast='high']) .formContainer {
+  border-color: #fff;
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .formContainer .input,
+:global(html[data-contrast='high']) .formContainer .textarea,
+:global(html[data-contrast='high']) .formContainer .input:focus,
+:global(html[data-contrast='high']) .formContainer .textarea:focus {
+  border-color: #fff;
+  background: #000;
+  color: #fff;
+}
+
+:global(html[data-contrast='high']) .formContainer .submitButton,
+:global(html[data-contrast='high']) .formContainer .submitButton:focus-visible {
+  border-color: #ffeb3b;
+  background: #ffeb3b;
+  color: #000 !important;
+}
+
+:global(html[data-contrast='high']) .formContainer .submitButton:hover:not(:disabled) {
+  border-color: #fff;
+  background: #000;
+  color: #fff !important;
+}
+
 @media (max-width: 968px) {
   .content {
     grid-template-columns: 1fr;

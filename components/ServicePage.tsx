@@ -33,7 +33,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
   const heroImage = !isArgentinaMode && content.heroImageNormal ? content.heroImageNormal : content.heroImage;
 
   return (
-    <main className={`${styles.page} ${content.variant === 'design' ? styles.designPage : ''} ${content.variant === 'developer' ? styles.developerPage : ''}`}>
+    <div className={`${styles.page} ${content.variant === 'design' ? styles.designPage : ''} ${content.variant === 'developer' ? styles.developerPage : ''}`}>
       <section className={styles.hero}>
         <Image src={heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
         <div className={styles.heroOverlay} />
@@ -60,7 +60,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
           <Link href="/contact">{isEnglish ? 'Contact me' : 'Contactarme'}</Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
 

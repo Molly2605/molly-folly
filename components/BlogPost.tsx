@@ -25,11 +25,11 @@ export default function BlogPost({ slug }: { slug: string }) {
       <h1>{post.title}</h1>
       {post.subtitle && <p className={styles.subtitle}>{post.subtitle}</p>}
       {post.image ? (
-        <div className={styles.featureImage} role="img" aria-label={post.title}>
-          <Image src={post.image} alt="" fill sizes="(max-width: 800px) 100vw, 800px" priority />
+        <div className={styles.featureImage}>
+          <Image src={post.image} alt={`Imagen del artículo: ${post.title}`} fill sizes="(max-width: 800px) 100vw, 800px" priority />
         </div>
       ) : (
-        <div className={`${styles.featureImage} ${styles.imagePlaceholder}`} role="img" aria-label="Espacio reservado para una fotografía" />
+        <div className={`${styles.featureImage} ${styles.imagePlaceholder}`} aria-hidden="true" />
       )}
       <div className={styles.articleContent}>
         {post.content.split(/\n\s*\n/).map((block, index) => {

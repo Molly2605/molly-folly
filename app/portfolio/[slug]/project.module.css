@@ -45,6 +45,11 @@
   border-color: var(--color-accent);
 }
 
+:global(html:not([data-theme='argentina'])) .backButton,
+:global(html:not([data-theme='argentina'])) .cta a {
+  border-radius: 999px;
+}
+
 .hero {
   margin-bottom: 4rem;
 }
@@ -133,15 +138,6 @@
   margin-bottom: 2rem;
 }
 
-.eyebrow {
-  margin-bottom: 0;
-  color: var(--color-accent);
-  font-size: .82rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
 .process {
   display: flex;
   gap: 1rem;
@@ -197,6 +193,42 @@
 .cta a:hover {
   background: var(--color-muted);
   color: var(--color-background);
+}
+
+:global(html[data-contrast='high']) .backButton,
+:global(html[data-contrast='high']) .cta a {
+  border-radius: 999px;
+}
+
+:global(html[data-contrast='high']) .backButton {
+  border-color: #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .backButton:hover,
+:global(html[data-contrast='high']) .backButton:focus-visible {
+  border-color: #fff;
+  color: #fff !important;
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .cta a {
+  border-color: #ffeb3b;
+  color: #ffeb3b !important;
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .cta a:hover,
+:global(html[data-contrast='high']) .cta a:focus-visible {
+  border-color: #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-theme='argentina']) .backButton,
+:global(html[data-theme='argentina']) .cta a {
+  border-radius: 8px !important;
 }
 
 .maev .galleryItem:last-child {

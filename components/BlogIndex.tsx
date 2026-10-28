@@ -15,7 +15,7 @@ export default function BlogIndex() {
     : blogPosts.filter((post) => getBlogCategory(post) === selectedCategory);
 
   return (
-    <main className={styles.blog}>
+    <div className={styles.blog}>
       <div className={styles.container}>
         <section className={styles.header}>
           <h1 className={styles.title} data-heading="script-title">Blog</h1>
@@ -62,6 +62,6 @@ export default function BlogIndex() {
           })}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

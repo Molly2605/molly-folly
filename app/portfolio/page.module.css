@@ -98,6 +98,18 @@
   border-radius: 999px;
 }
 
+:global(html[data-theme='argentina']) .filters {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+:global(html[data-theme='argentina']) .filters .filterButton {
+  border-color: var(--color-line);
+  border-radius: 8px;
+}
+
 /* Grid */
 .grid {
   display: grid;
@@ -214,6 +226,38 @@
 
 .item:focus-visible .overlay {
   opacity: 1;
+}
+
+:global(html[data-contrast='high']) .filters {
+  border-color: transparent;
+  background: transparent;
+}
+
+:global(html[data-contrast='high']) .filters .filterButton {
+  border-color: #fff;
+  color: #fff;
+}
+
+:global(html[data-contrast='high']) .filters .filterButton.active {
+  border-color: #ffeb3b;
+  background: #ffeb3b;
+  color: #000 !important;
+}
+
+:global(html[data-contrast='high']) .item {
+  border: 1px solid #fff;
+  background: #000;
+}
+
+:global(html[data-contrast='high']) .overlay,
+:global(html[data-contrast='high']) .item:hover .overlay,
+:global(html[data-contrast='high']) .item:focus-visible .overlay {
+  background: #000;
+  color: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .itemTitle {
+  color: #ffeb3b !important;
 }
 
 @keyframes reveal { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }

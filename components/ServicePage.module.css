@@ -1,6 +1,7 @@
 .page { padding-top: 5.75rem; overflow: hidden; }
 .hero { position: relative; display: grid; min-height: min(700px, calc(88svh - 5.75rem)); place-items: center; overflow: hidden; isolation: isolate; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
 .heroImage, .showcaseImage { object-fit: cover; }
+:global(html[data-contrast='high']) .heroImage { display: none; }
 .heroOverlay { position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, color-mix(in srgb, var(--color-background) 90%, transparent), color-mix(in srgb, var(--color-background) 30%, transparent)); }
 .heroContent { width: min(100% - 3rem, var(--content-width)); color: var(--color-text); animation: reveal 700ms cubic-bezier(.2, .8, .2, 1) both; }
 :global(html:not([data-theme='argentina'])) .designPage .heroContent h1 { color: var(--color-accent); }
@@ -16,6 +17,7 @@
 .card { min-height: 255px; padding: clamp(1.5rem, 4vw, 3rem); background: var(--color-background); transition: background-color 240ms ease, transform 240ms ease; }
 .card:hover { background: var(--color-surface); }
 :global(html:not([data-theme='argentina'])) :is(.designPage, .developerPage) .section .card:hover { background: rgba(236, 170, 196, .45); }
+:global(html[data-contrast='high']) :is(.designPage, .developerPage) .section .card:hover { background: #000; }
 .number { display: block; margin-bottom: 1.5rem; color: var(--color-accent); font-family: var(--font-serif); font-size: 1.25rem; }
 .card h3 { margin-bottom: .75rem; color: var(--color-text); font-family: var(--font-serif); font-size: 1.65rem; }
 .card p { color: var(--color-muted); line-height: 1.7; }
@@ -65,12 +67,22 @@
 :global(html:not([data-theme='argentina'])) .designPage .cta::before {
   background: url('/images/personal/gif-leafs.gif') center / cover no-repeat;
 }
+:global(html[data-contrast='high']) :is(.designPage, .developerPage) .cta::before {
+  display: none;
+}
 :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .ctaContent {
   position: relative;
   width: min(100%, 25.25rem);
   padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 2.75rem);
   border-radius: 1rem;
   background: #ecaac4;
+}
+:global(html[data-contrast='high']) :is(.developerPage, .designPage) .ctaContent {
+  border: 1px solid #ffeb3b;
+  background: #ffeb3b;
+}
+:global(html[data-contrast='high']) :is(.developerPage, .designPage) .ctaContent :is(.eyebrow, h2, p) {
+  color: #000 !important;
 }
 :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta .eyebrow {
   margin-bottom: .9rem;
@@ -104,6 +116,38 @@
   color: var(--color-text);
   background: var(--color-background);
   transform: none;
+}
+:global(html[data-contrast='high']) :is(.developerPage, .designPage) .cta a,
+:global(html[data-contrast='high']) :is(.developerPage, .designPage) .cta a:hover,
+:global(html[data-contrast='high']) :is(.developerPage, .designPage) .cta a:focus-visible {
+  border: 1px solid #000;
+  color: #ffeb3b !important;
+  background: #000;
+}
+:global(html[data-theme='argentina'][data-contrast='high']) :is(.developerPage, .designPage) .ctaContent {
+  border: 0;
+  color: #000;
+  background: #ffeb3b;
+}
+:global(html[data-theme='argentina'][data-contrast='high']) :is(.developerPage, .designPage) .cta {
+  border: 0;
+  color: #000;
+  background: #ffeb3b;
+}
+:global(html[data-theme='argentina'][data-contrast='high']) :is(.developerPage, .designPage) .ctaContent :is(.eyebrow, h2, p) {
+  color: #000 !important;
+}
+:global(html[data-theme='argentina'][data-contrast='high']) :is(.developerPage, .designPage) .cta a {
+  border: 1px solid #000;
+  color: #ffeb3b !important;
+  background: #000;
+}
+:global(html[data-theme='argentina'][data-contrast='high']) :is(.developerPage, .designPage) .cta a:hover,
+:global(html[data-theme='argentina'][data-contrast='high']) :is(.developerPage, .designPage) .cta a:focus-visible {
+  border-color: #000;
+  color: #ffeb3b !important;
+  background: #000;
+  transform: translateY(-2px);
 }
 :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta a:focus-visible {
   outline: 2px solid currentColor;

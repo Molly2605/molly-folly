@@ -92,6 +92,11 @@
   white-space: nowrap;
 }
 
+:global(html[data-contrast='high']) .menuItem,
+:global(html[data-contrast='high']) .dropdownItem {
+  color: #ffeb3b !important;
+}
+
 .menuItem:hover {
   color: var(--color-accent-warm);
 }
@@ -303,8 +308,7 @@
     right: 0.75rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    padding-right: 0;
+    align-items: stretch;
     gap: 1.8rem;
     background: color-mix(in srgb, var(--color-background) 98%, transparent);
     padding: 1.6rem 1.5rem;
@@ -330,23 +334,24 @@
 
   .menuItem {
     font-size: 1.15rem;
-    justify-content: flex-end;
-    width: 150px;
-    text-align: right;
+    justify-content: flex-start;
+    width: 100%;
+    padding-left: 1rem;
+    text-align: left;
   }
 
   /* DROPDOWNS MOBILE */
   .dropdown {
-    width: 150px;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
+    align-items: stretch;
   }
 
   .dropdownMenu {
     position: static;
-    width: 150px;
-    align-items: flex-end;
+    width: 100%;
+    align-items: stretch;
     display: flex;
     flex-direction: column;
     background: transparent;
@@ -358,7 +363,7 @@
     overflow: hidden;
     transform: none;
     transition: all .3s ease;
-    text-align: right;
+    text-align: left;
     pointer-events: none;
   }
 
@@ -370,11 +375,11 @@
   }
 
   .dropdownItem {
-    width: 150px;
+    width: 100%;
     font-size: 1rem;
-    padding: .6rem 0;
-    text-align: right;
-    border-right: 1px solid var(--color-accent-warm);
+    padding: .6rem 0 .6rem 2rem;
+    text-align: left;
+    border-right: none;
     border-left: none;
   }
 

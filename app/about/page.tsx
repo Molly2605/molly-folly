@@ -19,7 +19,7 @@ export default function About() {
             <div className={styles.portrait}>
               <Image
                 src="/images/personal/milagros-lasschar-photo-2.png"
-                alt="Portrait"
+                alt="Retrato de Milagros Belén Lasschar"
                 fill
                 className={styles.portraitImage}
                 sizes="(max-width: 968px) 100vw, 40vw"

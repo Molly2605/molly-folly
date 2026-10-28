@@ -216,8 +216,6 @@
 
 :global(html:not([data-theme='argentina'])) .list > a:hover .post {
   transform: translateY(-3px);
-  border-color: rgba(236, 170, 196, .55);
-  background: rgba(236, 170, 196, .14);
   box-shadow: 0 8px 24px rgba(23, 37, 26, .07);
 }
 
@@ -233,6 +231,20 @@
 :global(html:not([data-theme='argentina'])) .postMeta {
   margin-top: auto;
   padding-top: .5rem;
+}
+
+:global(html[data-contrast='high']) .tagFormación,
+:global(html[data-contrast='high']) .tagFormación[data-category='Formación'],
+:global(html[data-contrast='high']) .tagTrabajos,
+:global(html[data-contrast='high']) .tagTrabajos[data-category='Trabajos'] {
+  color: #000 !important;
+}
+
+:global(html[data-contrast='high']) .tagEventos,
+:global(html[data-contrast='high']) .tagEventos[data-category='Eventos'] {
+  border: 1px solid #fff;
+  color: #fff !important;
+  background: #000;
 }
 
 @media (max-width: 768px) {

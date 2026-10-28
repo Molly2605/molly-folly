@@ -11,7 +11,7 @@
   bottom: 0;
   width: 50.5%;
   background: var(--color-caramel);
-  transition: transform 750ms cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 400ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .curtainLeft {

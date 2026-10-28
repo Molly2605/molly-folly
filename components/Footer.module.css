@@ -123,6 +123,10 @@
   background: var(--color-caramel);
 }
 
+:global(html[data-contrast='high']) .contactLink {
+  color: #000 !important;
+}
+
 .contactLink:hover {
   border-color: var(--color-text);
   color: var(--color-background);

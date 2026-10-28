@@ -78,7 +78,7 @@ const certificates = [
 
 export default function Education() {
   return (
-    <main className={styles.education}>
+    <div className={styles.education}>
       <div className={styles.container}>
         <section className={styles.header}>
           <h1 className={styles.title}><TranslatedText es="Formación y certificaciones" en="Education and certifications" /></h1>
@@ -108,6 +108,6 @@ export default function Education() {
           ))}
         </section>
       </div>
-    </main>
+    </div>
   );
 }

@@ -16,6 +16,7 @@ import PageLoader from "@/components/PageLoader";
 
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { ArgentinaModeProvider } from "@/components/ArgentinaModeProvider";
+import AccessibilityTools from "@/components/AccessibilityTools";
 
 /* import "@n8n/chat/style.css"; */
 
@@ -142,9 +143,12 @@ export default function RootLayout({
 
         <ArgentinaModeProvider>
           <LanguageProvider>
+            <AccessibilityTools />
             <Navbar />
 
-            <main className="min-h-screen">{children}</main>
+            <main id="main-content" className="min-h-screen" tabIndex={-1}>
+              {children}
+            </main>
 
             {/* 🤖 <LumyChat /> */}
 

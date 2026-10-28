@@ -33,7 +33,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <HomeReveal>
-      <main className={styles.project}>
+      <div className={styles.project}>
       <div className={styles.container}>
         <div className={styles.topBar}>
           <Link href="/portfolio" className={styles.backButton}>← <TranslatedText es="Volver al portfolio" en="Back to portfolio" /></Link>
@@ -72,7 +72,6 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         {project.brandManual && (
           <section className={styles.section} aria-labelledby="brand-manual-title">
             <div className={styles.sectionHeader}>
-              <p className={styles.eyebrow}>{project.title}</p>
               <h2 id="brand-manual-title"><TranslatedText es="Manual de marca" en="Brand manual" /></h2>
             </div>
             <ProjectCarousel images={project.brandManual} title={project.title} label="Manual de marca" />
@@ -82,7 +81,6 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         {project.presentation && (
           <section className={styles.section} aria-labelledby="presentation-title">
             <div className={styles.sectionHeader}>
-              <p className={styles.eyebrow}>{project.title}</p>
               <h2 id="presentation-title"><TranslatedText es="Presentación del proyecto" en="Project presentation" /></h2>
             </div>
             <ProjectCarousel images={project.presentation} title={project.title} label="Presentación del proyecto" />
@@ -92,7 +90,6 @@ export default function ProjectPage({ params }: ProjectPageProps) {
         {project.caseStudy && (
           <section className={styles.section} aria-labelledby="case-study-title">
             <div className={styles.sectionHeader}>
-              <p className={styles.eyebrow}>UX/UI</p>
               <h2 id="case-study-title"><TranslatedText es="Caso de estudio" en="Case study" /></h2>
             </div>
             <ProjectCarousel images={project.caseStudy} title={project.title} label="Caso de estudio UX/UI" />
@@ -121,7 +118,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           </section>
         )}
       </div>
-      </main>
+      </div>
     </HomeReveal>
   );
 }

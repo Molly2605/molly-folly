@@ -49,6 +49,20 @@
 .tagEventos { color: var(--color-text); background: var(--color-surface); }
 .tagTrabajos { color: var(--color-background); background: var(--color-muted); }
 
+:global(html[data-contrast='high']) .tagFormación,
+:global(html[data-contrast='high']) .tagFormación[data-category='Formación'],
+:global(html[data-contrast='high']) .tagTrabajos,
+:global(html[data-contrast='high']) .tagTrabajos[data-category='Trabajos'] {
+  color: #000 !important;
+}
+
+:global(html[data-contrast='high']) .tagEventos,
+:global(html[data-contrast='high']) .tagEventos[data-category='Eventos'] {
+  border: 1px solid #fff;
+  color: #fff !important;
+  background: #000;
+}
+
 .postPage h1 {
   margin-bottom: 0.75rem;
   color: var(--color-text);
@@ -134,4 +148,16 @@
 
 :global(html:not([data-theme='argentina'])) .linkedinButton {
   border-radius: 999px;
+}
+
+:global(html[data-contrast='high']) .linkedinButton {
+  border: 1px solid #ffeb3b;
+  color: #000 !important;
+  background: #ffeb3b;
+}
+
+:global(html[data-contrast='high']) .linkedinButton:hover {
+  border-color: #fff;
+  color: #fff !important;
+  background: #000;
 }
