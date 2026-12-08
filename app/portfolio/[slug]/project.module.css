@@ -29,7 +29,8 @@
   gap: .65rem;
   padding: .75rem 1.25rem;
   border: 1px solid var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-foreground);
+  background: var(--color-accent);
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 700;
@@ -40,9 +41,14 @@
 }
 
 .backButton:hover {
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
   border-color: var(--color-accent);
+}
+
+.backButton:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 :global(html:not([data-theme='argentina'])) .backButton,
@@ -197,14 +203,14 @@
 
 :global(html:not([data-theme='argentina']):not([data-contrast='high'])) .cta a {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
 }
 
 :global(html:not([data-theme='argentina']):not([data-contrast='high'])) .cta a:hover,
 :global(html:not([data-theme='argentina']):not([data-contrast='high'])) .cta a:focus-visible {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
   transform: translateY(-2px);
 }

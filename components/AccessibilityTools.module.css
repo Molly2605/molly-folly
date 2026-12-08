@@ -28,7 +28,7 @@
   gap: 0.4rem;
   padding: 0.75rem 1rem;
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
   box-shadow: 0 4px 20px rgb(0 0 0 / 25%);
 }
@@ -63,6 +63,25 @@
   display: none;
 }
 
+.palettePanel {
+  position: fixed;
+  top: 4.5rem;
+  right: max(1rem, env(safe-area-inset-right));
+  width: min(22rem, calc(100vw - 2rem));
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .title {
   font-size: 1.25rem;
 }
@@ -87,6 +106,48 @@
   gap: 0.5rem;
 }
 
+.paletteOptions {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.paletteButton {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.paletteButton[aria-pressed='true'] {
+  border-color: var(--color-accent);
+}
+
+.paletteSwatch {
+  display: block;
+  width: 3rem;
+  height: 0.85rem;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-text) 24%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--palette-background) 0 33%, var(--palette-support) 33% 66%, var(--palette-accent) 66% 100%);
+}
+
+.paletteButton[data-palette='vino-lima'] { --palette-background: #4A1022; --palette-support: #F2C9CF; --palette-accent: #B6F23A; }
+.paletteButton[data-palette='oliva-chicle'] { --palette-background: #3D4220; --palette-support: #F3E7B3; --palette-accent: #FF5FA8; }
+.paletteButton[data-palette='terracota-cielo'] { --palette-background: #A8452B; --palette-support: #F6D3BF; --palette-accent: #1A93F0; }
+.paletteButton[data-palette='carbon-turquesa'] { --palette-background: #1C1D21; --palette-support: #C9CCD3; --palette-accent: #19D3C5; }
+.paletteButton[data-palette='azul-vainilla'] { --palette-background: #A9BCD0; --palette-support: #3A2418; --palette-accent: #FFE08A; }
+
 .optionButton {
   min-width: 3.25rem;
   padding: 0.5rem 0.75rem;
@@ -95,7 +156,7 @@
 .optionButton[aria-pressed='true'],
 .settingButton[aria-pressed='true'] {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
 }
 
@@ -133,15 +194,17 @@
 
 :global(html:not([data-contrast='high'])) .toggle:hover,
 :global(html:not([data-contrast='high'])) .settingButton:hover,
-:global(html:not([data-contrast='high'])) .optionButton:hover {
+:global(html:not([data-contrast='high'])) .optionButton:hover,
+:global(html:not([data-contrast='high'])) .paletteButton:hover {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
 }
 
 .toggle:focus-visible,
 .settingButton:focus-visible,
-.optionButton:focus-visible {
+.optionButton:focus-visible,
+.paletteButton:focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }
@@ -154,5 +217,11 @@
 
   .panel {
     padding: 1rem;
+  }
+
+  .palettePanel {
+    top: 4rem;
+    right: max(0.75rem, env(safe-area-inset-right));
+    width: min(22rem, calc(100vw - 1.5rem));
   }
 }

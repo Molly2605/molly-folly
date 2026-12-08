@@ -6,9 +6,21 @@ import { useLanguage } from './LanguageProvider';
 import styles from './AccessibilityTools.module.css';
 
 type TextSize = 'normal' | 'large' | 'larger';
+type PaletteId = 'vino-lima' | 'oliva-chicle' | 'terracota-cielo' | 'carbon-turquesa' | 'azul-vainilla';
 type SpeechStatus = 'idle' | 'speaking' | 'paused';
 
 const textSizeOptions: TextSize[] = ['normal', 'large', 'larger'];
+const colorPalettes: Array<{ id: PaletteId; es: string; en: string }> = [
+  { id: 'vino-lima', es: 'Vino & lima', en: 'Wine & lime' },
+  { id: 'oliva-chicle', es: 'Oliva & chicle', en: 'Olive & bubblegum' },
+  { id: 'terracota-cielo', es: 'Terracota & cielo', en: 'Terracotta & sky' },
+  { id: 'carbon-turquesa', es: 'Carbón & turquesa', en: 'Charcoal & turquoise' },
+  { id: 'azul-vainilla', es: 'Azul & vainilla', en: 'Blue & vanilla' },
+];
+
+function isPaletteId(value: string | null): value is PaletteId {
+  return colorPalettes.some((palette) => palette.id === value);
+}
 
 function splitIntoChunks(text: string, maxWords = 120) {
   const words = text.split(/\s+/);
@@ -25,7 +37,9 @@ export default function AccessibilityTools() {
   const { locale } = useLanguage();
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [isPaletteOpen, setIsPaletteOpen] = useState(false);
   const [textSize, setTextSize] = useState<TextSize>('normal');
+  const [palette, setPalette] = useState<PaletteId>('vino-lima');
   const [highContrast, setHighContrast] = useState(false);
   const [speechStatus, setSpeechStatus] = useState<SpeechStatus>('idle');
   const [speechSupported, setSpeechSupported] = useState(false);
@@ -33,6 +47,25 @@ export default function AccessibilityTools() {
   const [preferenceError, setPreferenceError] = useState('');
   const speechChunks = useRef<string[]>([]);
   const speechIndex = useRef(0);
+
+  useEffect(() => {
+    let savedPalette: string | null = null;
+    try {
+      savedPalette = window.localStorage.getItem('portfolio-color-palette');
+    } catch {
+      // The default palette still works for this visit if storage is unavailable.
+    }
+
+    const nextPalette: PaletteId = isPaletteId(savedPalette) ? savedPalette : 'vino-lima';
+    setPalette(nextPalette);
+    document.documentElement.dataset.palette = nextPalette;
+  }, []);
+
+  useEffect(() => {
+    const togglePalettes = () => setIsPaletteOpen((open) => !open);
+    window.addEventListener('toggle-palette-selector', togglePalettes);
+    return () => window.removeEventListener('toggle-palette-selector', togglePalettes);
+  }, []);
 
   const stopReading = useCallback(() => {
     speechChunks.current = [];
@@ -129,6 +162,21 @@ export default function AccessibilityTools() {
     }
   };
 
+  const changePalette = (nextPalette: PaletteId) => {
+    setPalette(nextPalette);
+    document.documentElement.dataset.palette = nextPalette;
+    try {
+      window.localStorage.setItem('portfolio-color-palette', nextPalette);
+      setPreferenceError('');
+    } catch {
+      setPreferenceError(
+        locale === 'en'
+          ? 'This palette will only be kept for this visit.'
+          : 'Esta paleta se mantendrá solo durante esta visita.',
+      );
+    }
+  };
+
   const toggleContrast = () => {
     const nextContrast = !highContrast;
     setHighContrast(nextContrast);
@@ -176,6 +224,42 @@ export default function AccessibilityTools() {
       </a>
 
       <div className={styles.tools}>
+        <section
+          className={`${styles.panel} ${styles.palettePanel}`}
+          id="palette-panel"
+          aria-labelledby="palette-title"
+          hidden={!isPaletteOpen}
+        >
+          <h2 className={styles.title} id="palette-title">
+            {isEnglish ? 'Choose your palette' : 'Elegí tu paleta'}
+          </h2>
+          <fieldset className={styles.group}>
+            <legend className={styles.visuallyHidden}>
+              {isEnglish ? 'Available palettes' : 'Paletas disponibles'}
+            </legend>
+            <div className={styles.paletteOptions}>
+              {colorPalettes.map((option) => (
+                <button
+                  className={styles.paletteButton}
+                  key={option.id}
+                  type="button"
+                  data-palette={option.id}
+                  onClick={() => changePalette(option.id)}
+                  aria-pressed={palette === option.id}
+                >
+                  <span className={styles.paletteSwatch} aria-hidden="true" />
+                  <span>{isEnglish ? option.en : option.es}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <p className={styles.helpText}>
+            {isEnglish
+              ? 'Palettes are suspended while high contrast is on.'
+              : 'Las paletas quedan suspendidas mientras está activo el alto contraste.'}
+          </p>
+        </section>
+
           <section
             className={styles.panel}
             id="accessibility-panel"
@@ -271,31 +355,33 @@ export default function AccessibilityTools() {
             <p className={styles.helpText} aria-live="polite">{preferenceError}</p>
           </section>
 
-        <button
-          className={styles.toggle}
-          type="button"
-          aria-expanded={isOpen}
-          aria-controls="accessibility-panel"
-          onClick={() => setIsOpen((open) => !open)}
-        >
-          <svg
-            className={styles.toggleIcon}
-            viewBox="0 0 24 24"
-            fill="none"
-            aria-hidden="true"
+        <div className={styles.triggers}>
+          <button
+            className={styles.toggle}
+            type="button"
+            aria-expanded={isOpen}
+            aria-controls="accessibility-panel"
+            onClick={() => setIsOpen((open) => !open)}
           >
-            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
-            <circle cx="12" cy="7.5" r="1.5" fill="currentColor" />
-            <path
-              d="M12 10v5m-4-3 4-2 4 2m-6 7 2-4 2 4"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          {isEnglish ? 'Accessibility' : 'Accesibilidad'}
-        </button>
+            <svg
+              className={styles.toggleIcon}
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" />
+              <circle cx="12" cy="7.5" r="1.5" fill="currentColor" />
+              <path
+                d="M12 10v5m-4-3 4-2 4 2m-6 7 2-4 2 4"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {isEnglish ? 'Accessibility' : 'Accesibilidad'}
+          </button>
+        </div>
       </div>
     </>
   );

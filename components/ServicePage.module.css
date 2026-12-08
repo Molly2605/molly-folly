@@ -35,8 +35,8 @@
 :global(html:not([data-theme='argentina'])) .ctaContent > p:not(.eyebrow) { color: var(--color-ink); }
 .cta a { display: inline-flex; min-height: 48px; align-items: center; padding: .75rem 1.25rem; border-radius: 999px; color: var(--color-text); background: var(--color-background); font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; transition: transform 180ms ease, background-color 180ms ease; }
 .cta a:hover { background: var(--color-surface); transform: translateY(-2px); }
-:global(html:not([data-theme='argentina'])) .cta a { color: var(--color-background); background: var(--color-accent); }
-:global(html:not([data-theme='argentina'])) .cta a:hover { color: var(--color-background); background: var(--color-accent); }
+:global(html:not([data-theme='argentina'])) .cta a { color: var(--color-accent-foreground); background: var(--color-accent); }
+:global(html:not([data-theme='argentina'])) .cta a:hover { color: var(--color-accent-foreground); background: var(--color-accent); }
 :global(html:not([data-theme='argentina'])) .developerPage .container > .compact { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 :global(html:not([data-theme='argentina'])) :is(.developerPage, .designPage) .cta {
   position: relative;
@@ -109,13 +109,13 @@
   min-height: 44px;
   padding: .5rem .75rem;
   border: 1px solid var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
   font-size: .55rem;
 }
 :global(html:not([data-theme='argentina']):not([data-contrast='high'])) :is(.developerPage, .designPage) .cta a:hover,
 :global(html:not([data-theme='argentina']):not([data-contrast='high'])) :is(.developerPage, .designPage) .cta a:focus-visible {
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
   transform: none;
 }

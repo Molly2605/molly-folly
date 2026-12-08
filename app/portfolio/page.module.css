@@ -104,7 +104,7 @@
 
 :global(html:not([data-theme='argentina']):not([data-contrast='high'])) .filterButton.active {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
 }
 

@@ -248,6 +248,43 @@
   letter-spacing: inherit;
 }
 
+.paletteTrigger {
+  display: inline-grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background);
+  cursor: pointer;
+}
+
+.paletteIcon {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  background: conic-gradient(#f44336, #ff9800, #ffeb3b, #4caf50, #03a9f4, #3f51b5, #9c27b0, #f44336);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.paletteTrigger:hover .paletteIcon {
+  transform: rotate(18deg);
+}
+
+.paletteTrigger:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+:global(html[data-contrast='high']) .paletteTrigger {
+  border-color: #ffeb3b;
+  background: #000;
+}
+
 :global(html:not([data-contrast='high'])) .languageSelector {
   gap: .15rem;
   padding: .2rem;
@@ -282,7 +319,7 @@
 :global(html:not([data-contrast='high'])) .languageSelector .activeLanguage,
 :global(html:not([data-contrast='high'])) .languageSelector .activeLanguage:hover {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
   box-shadow: none;
 }

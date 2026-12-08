@@ -17,7 +17,9 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
   return (
     <article className={styles.postPage}>
-      <Link href="/blog" className={styles.backLink}><TranslatedText es="Volver al blog" en="Back to blog" /></Link>
+      <Link href="/blog" className={styles.backLink}>
+        <TranslatedText es="Volver al blog" en="Back to blog" />
+      </Link>
       <div className={styles.meta}>
         <span className={`${styles.tag} ${styles[`tag${category}`]}`}><TranslatedText es={category} en={category === 'Formación' ? 'Training' : category === 'Eventos' ? 'Events' : 'Work'} /></span>
         <span>{post.date}</span>

@@ -61,7 +61,7 @@
 .filterButton:hover,
 .activeFilter {
   border-color: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-accent);
 }
 
@@ -119,22 +119,22 @@
   text-transform: uppercase;
 }
 
-.tagFormación { color: var(--color-background); background: var(--color-accent); }
+.tagFormación { color: var(--color-accent-foreground); background: var(--color-accent); }
 .tagEventos { color: var(--color-text); background: var(--color-surface); }
 .tagTrabajos { color: var(--color-background); background: var(--color-muted); }
 
 :global(html:not([data-contrast='high'])) .tagFormación {
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-category-training);
 }
 
 :global(html:not([data-contrast='high'])) .tagEventos {
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-category-events);
 }
 
 :global(html:not([data-contrast='high'])) .tagTrabajos {
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
   background: var(--color-category-work);
 }
 

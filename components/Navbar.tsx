@@ -122,6 +122,17 @@ export default function Navbar() {
         </div>
 
         <div className={styles.actions}>
+          <button
+            type="button"
+            className={styles.paletteTrigger}
+            aria-label={locale === 'en' ? 'Choose color palette' : 'Elegir paleta de colores'}
+            title={locale === 'en' ? 'Color palettes' : 'Paletas de colores'}
+            aria-controls="palette-panel"
+            onClick={() => window.dispatchEvent(new Event('toggle-palette-selector'))}
+          >
+            <span className={styles.paletteIcon} aria-hidden="true" />
+          </button>
+
           <div className={styles.languageSelector} role="group" aria-label={locale === 'en' ? 'Language selector' : 'Selector de idioma'}>
             <button type="button" className={locale === 'es' ? styles.activeLanguage : ''} onClick={() => setLocale('es')} aria-pressed={locale === 'es'} lang="es">ES</button>
             <span aria-hidden="true">/</span>

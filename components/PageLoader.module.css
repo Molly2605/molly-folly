@@ -10,7 +10,7 @@
   top: 0;
   bottom: 0;
   width: 50.5%;
-  background: var(--color-caramel);
+  background: var(--color-background);
   transition: transform 400ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
@@ -29,7 +29,7 @@
   left: 50%;
   display: grid;
   gap: 1rem;
-  color: var(--color-ink);
+  color: #000;
   text-align: center;
   transform: translate(-50%, -50%);
   transition: opacity 180ms ease, transform 300ms ease;
@@ -52,7 +52,7 @@
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 999px;
-  background: #6d7a4d;
+  background: var(--color-accent);
   animation: pulse 900ms ease-in-out infinite;
 }
 

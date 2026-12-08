@@ -219,27 +219,27 @@
 
 :global(html:not([data-theme='argentina'])) .formContainer .input,
 :global(html:not([data-theme='argentina'])) .formContainer .textarea {
-  border-color: color-mix(in srgb, var(--color-ink) 22%, transparent);
-  background: rgba(255, 255, 255, .62);
-  color: var(--color-background);
+  border-color: color-mix(in srgb, var(--color-text) 34%, transparent);
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
 :global(html:not([data-theme='argentina'])) .formContainer .input:focus,
 :global(html:not([data-theme='argentina'])) .formContainer .textarea:focus {
-  border-color: var(--color-background);
-  background: rgba(255, 255, 255, .82);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-background) 88%, var(--color-surface));
 }
 
 :global(html:not([data-theme='argentina'])) .submitButton {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
 }
 
 :global(html:not([data-theme='argentina'])) .submitButton:hover:not(:disabled) {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
 }
 
 :global(html:not([data-theme='argentina'])) .submitButton:focus-visible {

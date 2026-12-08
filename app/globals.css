@@ -89,6 +89,8 @@
   --color-surface: #F2C9CF;
   --color-text: #F2C9CF;
   --color-accent: #B6F23A;
+  --color-accent-foreground: #4A1022;
+  --color-accent-filter: brightness(0) saturate(100%) invert(88%) sepia(62%) saturate(812%) hue-rotate(31deg) brightness(101%) contrast(97%);
   --color-accent-warm: #B6F23A;
   --color-sky: #F2C9CF;
   --color-muted: #F2C9CF;
@@ -107,6 +109,101 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  color-scheme: dark;
+}
+
+html[data-palette='oliva-chicle'] {
+  --color-background: #3D4220;
+  --color-surface: #F3E7B3;
+  --color-text: #F3E7B3;
+  --color-accent: #FF5FA8;
+  --color-accent-foreground: #000000;
+  --color-accent-filter: brightness(0) saturate(100%) invert(47%) sepia(90%) saturate(1718%) hue-rotate(293deg) brightness(105%) contrast(102%);
+  --color-accent-warm: #FF5FA8;
+  --color-sky: #F3E7B3;
+  --color-muted: #F3E7B3;
+  --color-paper: #F3E7B3;
+  --color-ink: #3D4220;
+  --color-line: color-mix(in srgb, #F3E7B3 55%, transparent);
+  --color-caramel: #F3E7B3;
+  --color-boho: #3D4220;
+  --color-rubine: #FF5FA8;
+  --color-tamarind: #3D4220;
+  --color-italian-roast: #3D4220;
+}
+
+html[data-palette='terracota-cielo'] {
+  --color-background: #A8452B;
+  --color-surface: #F6D3BF;
+  --color-text: #F6D3BF;
+  --color-accent: #1A93F0;
+  --color-accent-foreground: #000000;
+  --color-accent-filter: brightness(0) saturate(100%) invert(49%) sepia(96%) saturate(2612%) hue-rotate(188deg) brightness(98%) contrast(94%);
+  --color-accent-warm: #1A93F0;
+  --color-sky: #F6D3BF;
+  --color-muted: #F6D3BF;
+  --color-paper: #F6D3BF;
+  --color-ink: #A8452B;
+  --color-line: color-mix(in srgb, #F6D3BF 55%, transparent);
+  --color-caramel: #F6D3BF;
+  --color-boho: #A8452B;
+  --color-rubine: #1A93F0;
+  --color-tamarind: #A8452B;
+  --color-italian-roast: #A8452B;
+}
+
+html[data-palette='carbon-turquesa'] {
+  --color-background: #1C1D21;
+  --color-surface: #C9CCD3;
+  --color-text: #C9CCD3;
+  --color-accent: #19D3C5;
+  --color-accent-foreground: #1C1D21;
+  --color-accent-filter: brightness(0) saturate(100%) invert(69%) sepia(55%) saturate(1290%) hue-rotate(126deg) brightness(95%) contrast(101%);
+  --color-accent-warm: #19D3C5;
+  --color-sky: #C9CCD3;
+  --color-muted: #C9CCD3;
+  --color-paper: #C9CCD3;
+  --color-ink: #1C1D21;
+  --color-line: color-mix(in srgb, #C9CCD3 55%, transparent);
+  --color-caramel: #C9CCD3;
+  --color-boho: #1C1D21;
+  --color-rubine: #19D3C5;
+  --color-tamarind: #1C1D21;
+  --color-italian-roast: #1C1D21;
+}
+
+html[data-palette='azul-vainilla'] {
+  --color-background: #A9BCD0;
+  --color-surface: #3A2418;
+  --color-text: #3A2418;
+  --color-accent: #FFE08A;
+  --color-accent-foreground: #3A2418;
+  --color-accent-filter: brightness(0) saturate(100%) invert(90%) sepia(36%) saturate(491%) hue-rotate(335deg) brightness(104%) contrast(101%);
+  --color-accent-warm: #FFE08A;
+  --color-sky: #3A2418;
+  --color-muted: #3A2418;
+  --color-paper: #3A2418;
+  --color-ink: #A9BCD0;
+  --color-line: color-mix(in srgb, #3A2418 55%, transparent);
+  --color-caramel: #3A2418;
+  --color-boho: #A9BCD0;
+  --color-rubine: #FFE08A;
+  --color-tamarind: #A9BCD0;
+  --color-italian-roast: #A9BCD0;
+}
+
+html[data-palette='vino-lima'] {
+  color-scheme: dark;
+}
+
+html[data-palette='oliva-chicle'],
+html[data-palette='terracota-cielo'],
+html[data-palette='carbon-turquesa'] {
+  color-scheme: dark;
+}
+
+html[data-palette='azul-vainilla'] {
+  color-scheme: light;
 }
 
 html:not([data-theme='argentina']) h1,
@@ -240,6 +337,7 @@ html[data-contrast='high'] {
   --color-surface: #000000;
   --color-text: #ffffff;
   --color-accent: #ffeb3b;
+  --color-accent-foreground: #000000;
   --color-accent-warm: #ffeb3b;
   --color-muted: #ffffff;
   --color-paper: #ffffff;
@@ -433,7 +531,7 @@ textarea {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--color-accent-foreground);
 }
 
 a,
