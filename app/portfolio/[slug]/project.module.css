@@ -195,6 +195,20 @@
   color: var(--color-background);
 }
 
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .cta a {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .cta a:hover,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .cta a:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+  transform: translateY(-2px);
+}
+
 :global(html[data-contrast='high']) .backButton,
 :global(html[data-contrast='high']) .cta a {
   border-radius: 999px;

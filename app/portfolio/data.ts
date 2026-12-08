@@ -39,7 +39,7 @@ export const portfolioItems: PortfolioItem[] = [
             'Proyecto de diseño gráfico e identidad visual para Legion Lunari. La presentación reúne las piezas visuales desarrolladas para el proyecto.',
         descriptionEn:
             'A graphic design and visual identity project for Legion Lunari. The presentation brings together the visual pieces created for the project.',
-
+/*  */
         role: ['Graphic Designer', 'Visual Identity Designer'],
 
         tools: ['Adobe Illustrator', 'Adobe Photoshop'],

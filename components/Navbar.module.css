@@ -248,10 +248,48 @@
   letter-spacing: inherit;
 }
 
-.languageSelector button:hover { color: var(--color-text); }
-
-.activeLanguage {
+:global(html:not([data-contrast='high'])) .languageSelector {
+  gap: .15rem;
+  padding: .2rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
   color: var(--color-text);
+  background: var(--color-background);
+}
+
+:global(html:not([data-contrast='high'])) .languageSelector > span {
+  display: none;
+}
+
+:global(html:not([data-contrast='high'])) .languageSelector button {
+  width: 2rem;
+  min-width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: var(--color-background);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+:global(html:not([data-contrast='high'])) .languageSelector button:hover {
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+:global(html:not([data-contrast='high'])) .languageSelector .activeLanguage,
+:global(html:not([data-contrast='high'])) .languageSelector .activeLanguage:hover {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+  box-shadow: none;
+}
+
+:global(html:not([data-contrast='high'])) .languageSelector button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 :global(html[data-theme='argentina']) .container {

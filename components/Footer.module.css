@@ -117,12 +117,6 @@
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
-:global(html:not([data-theme='argentina'])) .contactLink {
-  border-color: var(--color-caramel);
-  color: var(--color-background);
-  background: var(--color-caramel);
-}
-
 :global(html[data-contrast='high']) .contactLink {
   color: #000 !important;
 }
@@ -135,9 +129,9 @@
 }
 
 :global(html:not([data-theme='argentina'])) .contactLink:hover {
-  border-color: var(--color-caramel);
+  border-color: var(--color-accent);
   color: var(--color-background);
-  background: var(--color-caramel);
+  background: var(--color-accent);
 }
 
 .contactLink span {

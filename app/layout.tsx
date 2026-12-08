@@ -133,21 +133,6 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased">
         <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  document.documentElement.dataset.theme =
-                    window.localStorage.getItem('portfolio-argentina-mode') === 'true'
-                      ? 'argentina'
-                      : '';
-                } catch (error) {}
-              })();
-            `,
-          }}
-        />
-
-        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(websiteSchema),

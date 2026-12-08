@@ -123,6 +123,21 @@
 .tagEventos { color: var(--color-text); background: var(--color-surface); }
 .tagTrabajos { color: var(--color-background); background: var(--color-muted); }
 
+:global(html:not([data-contrast='high'])) .tagFormación {
+  color: var(--color-background);
+  background: var(--color-category-training);
+}
+
+:global(html:not([data-contrast='high'])) .tagEventos {
+  color: var(--color-background);
+  background: var(--color-category-events);
+}
+
+:global(html:not([data-contrast='high'])) .tagTrabajos {
+  color: var(--color-background);
+  background: var(--color-category-work);
+}
+
 .postTitle {
   font-family: var(--font-serif);
   font-size: 1.8rem;

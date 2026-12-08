@@ -18,7 +18,7 @@ export default function About() {
           <div className={styles.imageSection}>
             <div className={styles.portrait}>
               <Image
-                src="/images/personal/milagros-lasschar-photo-2.png"
+                src="/images/personal/molly-retrato.png"
                 alt="Retrato de Milagros Belén Lasschar"
                 fill
                 className={styles.portraitImage}

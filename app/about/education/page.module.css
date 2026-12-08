@@ -62,7 +62,7 @@
   aspect-ratio: 3074 / 2174;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 .image {

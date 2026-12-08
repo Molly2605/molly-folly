@@ -30,6 +30,18 @@
   background: var(--color-background);
 }
 
+.heroFrame {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: inherit;
+  align-items: center;
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--color-background);
+}
+
 .heroBackground,
 .heroScrim {
   position: absolute;
@@ -43,30 +55,20 @@
 .heroBackground {
   object-fit: cover;
   object-position: center;
-  transform: scale(1.04);
 }
 
 .heroScrim {
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(8, 15, 31, .34), rgba(8, 15, 31, .58));
+  background: linear-gradient(90deg, rgba(74, 16, 34, .34), rgba(74, 16, 34, .5));
 }
 
-:global(html[data-theme='argentina']) .heroBackground,
-:global(html[data-theme='argentina']) .heroScrim {
-  display: none;
-}
-
-:global(html[data-contrast='high']) .heroBackground {
+:global(html[data-contrast='high']) .heroBackground,
+:global(html[data-contrast='high']) .heroScrim {
   display: none;
 }
 
 :global(html[data-contrast='high']:not([data-theme='argentina'])) .home,
 :global(html[data-contrast='high']:not([data-theme='argentina'])) .hero {
   background: #000;
-}
-
-:global(html[data-contrast='high']:not([data-theme='argentina'])) .heroScrim {
-  display: none;
 }
 
 .hero::before {
@@ -98,6 +100,8 @@
 
 .heroContent {
   display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
   position: relative;
   z-index: 1;
   width: min(100% - 3rem, 980px);
@@ -111,7 +115,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 100%;
+  width: min(100%, 1000px);
   text-align: center;
   animation: enterUp 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -142,7 +146,7 @@
 }
 
 .heroTitle {
-  max-width: 900px;
+  max-width: 100%;
   margin-bottom: 1.5rem;
   font-size: clamp(4rem, 10vw, 9.5rem);
   line-height: .78;
@@ -152,26 +156,34 @@
 :global(html:not([data-theme='argentina'])) .heroTitle {
   position: relative;
   z-index: 1;
-  display: grid;
-  justify-items: center;
+  display: block;
   max-width: 100%;
-  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: clamp(1rem, 2vw, 2rem);
 }
 
 .normalName {
-  display: grid;
-  justify-items: center;
-  align-items: center;
-  gap: 0.14em;
+  display: block;
   width: 100%;
-  text-align: center;
 }
 
 .fullName {
   display: block;
-  width: min(72vw, 660px);
+  width: min(100%, 920px);
   height: auto;
   object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(88%) sepia(62%) saturate(812%) hue-rotate(31deg) brightness(101%) contrast(97%);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .argentinaName {
@@ -276,8 +288,8 @@
 }
 
 :global(html:not([data-theme='argentina'])) .heroActions .textButton {
-  color: #fff;
-  border-color: rgba(255, 255, 255, .8);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
   border-radius: 999px;
   background: transparent;
 }
@@ -340,9 +352,9 @@
 :global(html:not([data-theme='argentina'])) .heroActions .primaryButton:hover,
 :global(html:not([data-theme='argentina'])) .heroActions .primaryButton:focus-visible {
   transform: translateY(-3px);
-  border-color: #17251a;
-  color: #ecaac4;
-  background: #17251a;
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
   box-shadow: 0 8px 20px rgba(1, 18, 0, .2);
 }
 
@@ -357,9 +369,9 @@
 :global(html:not([data-theme='argentina'])) .heroActions .textButton:hover,
 :global(html:not([data-theme='argentina'])) .heroActions .textButton:focus-visible {
   transform: translateY(-3px);
-  border-color: #ecaac4;
-  color: #17251a;
-  background: #ecaac4;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: transparent;
 }
 
 :global(html[data-contrast='high']) .heroActions .textButton:hover,
@@ -380,16 +392,16 @@
 
 :global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(1) .serviceLink:hover .serviceLinkText,
 :global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(1) .serviceLink:focus-visible .serviceLinkText {
-  border-color: #17251a;
-  color: #ecaac4;
-  background: #17251a;
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
 }
 
 :global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(2) .serviceLink:hover .serviceLinkText,
 :global(html:not([data-theme='argentina'])) .servicesPreview > article:nth-of-type(2) .serviceLink:focus-visible .serviceLinkText {
-  border-color: #ecaac4;
-  color: #17251a;
-  background: #ecaac4;
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
 }
 
 :global(html:not([data-theme='argentina'])) .projectPanel .viewAll {
@@ -399,9 +411,9 @@
 :global(html:not([data-theme='argentina'])) .projectPanel .viewAll:hover,
 :global(html:not([data-theme='argentina'])) .projectPanel .viewAll:focus-visible {
   transform: translateY(-2px);
-  border-color: #ecaac4;
-  color: #17251a;
-  background: #ecaac4;
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
   box-shadow: 0 8px 20px rgba(1, 18, 0, .2);
 }
 
@@ -428,12 +440,12 @@
 }
 
 .projectPanel {
-  color: #f8f4e8;
+  color: var(--color-text);
   background: var(--color-background);
 }
 
 .blogPanel {
-  color: #17251a;
+  color: var(--color-ink);
   background: var(--color-caramel);
 }
 
@@ -470,7 +482,7 @@
 .projectsIntro {
   max-width: 34rem;
   margin-top: 1rem;
-  color: rgba(248, 244, 232, .78);
+  color: color-mix(in srgb, var(--color-text) 78%, transparent);
   font-size: 1rem;
   line-height: 1.7;
 }
@@ -512,17 +524,51 @@
 .blogPanel .blogPost {
   min-height: 0;
   padding: clamp(1.25rem, 2.5vw, 2rem);
-  color: #17251a;
-  background: var(--color-caramel);
+  color: var(--color-ink);
+  background: var(--color-surface);
 }
 
 .blogPanel .blogPost:hover {
-  background: #f8e8ee;
+  background: var(--color-accent);
 }
 
 .blogPanel .blogPost h3,
 .blogPanel .blogPost > p:not(.blogDate) {
-  color: #17251a;
+  color: var(--color-ink);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .blogPanel,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .blogPanel .blogPost {
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .blogPanel .blogPost h3,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .blogPanel .blogPost > p:not(.blogDate) {
+  color: var(--color-ink);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .blogPanel .sectionTitle {
+  color: var(--color-ink);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .blogPanel .blogTag,
+:global(html:not([data-theme='argentina'])) .blogPanel .blogDate,
+:global(html:not([data-theme='argentina'])) .blogPanel .readArticle {
+  color: var(--color-ink) !important;
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+}
+
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll:hover,
+:global(html:not([data-theme='argentina'])) .projectPanel .viewAll:focus-visible {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
 }
 
 .blogPanel .blogTag,
@@ -788,12 +834,12 @@
 }
 
 .servicesPreview > article:nth-of-type(1) {
-  color: #17251a;
-  background: var(--color-caramel);
+  color: var(--color-text);
+  background: var(--color-background);
 }
 
 .servicesPreview > article:nth-of-type(2) {
-  color: #f8f4e8;
+  color: var(--color-text);
   background: var(--color-background);
 }
 
@@ -815,8 +861,8 @@
 }
 
 .servicesPreview > article:nth-of-type(1) .serviceLinkText {
-  color: #17251a;
-  border-color: #17251a;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .servicesPreview > article:nth-of-type(1) .serviceDescription {
@@ -1024,7 +1070,6 @@
     padding: 2rem 1.25rem;
   }
 
-  :global(html:not([data-theme='argentina'])) .heroBackground,
   :global(html:not([data-theme='argentina'])) .cta::before {
     display: none;
   }
@@ -1359,9 +1404,9 @@
 }
 
 :global(html:not([data-theme='argentina'])) .ctaButton:hover {
-  color: var(--color-ink);
-  border-color: var(--color-caramel);
-  background: var(--color-caramel);
+  color: var(--color-background);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
   box-shadow: none;
 }
 
@@ -1372,21 +1417,21 @@
   box-shadow: 0 12px 28px rgba(212, 77, 92, 0.28);
 }
 
-:global(html:not([data-theme='argentina'])) .ctaButton,
-:global(html:not([data-theme='argentina'])) .ctaButton:hover {
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .ctaButton,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .ctaButton:hover {
   color: var(--color-caramel);
   border-color: var(--color-background);
   background: var(--color-background);
   box-shadow: none;
 }
 
-:global(html:not([data-theme='argentina'])) .ctaContent .ctaButton,
-:global(html:not([data-theme='argentina'])) .ctaContent .ctaButton:hover {
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .ctaContent .ctaButton,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .ctaContent .ctaButton:hover {
   min-height: 2.2rem;
   padding: 0.6rem 1.1rem;
-  color: #ecaac4;
-  border-color: #071709;
-  background: #071709;
+  color: var(--color-background);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
   font-size: 0.65rem;
   box-shadow: none;
 }
@@ -1413,9 +1458,11 @@
 @media (max-width: 768px) {
   .home { padding-top: 5rem; }
   .hero { min-height: auto; }
+  .heroFrame { width: 100%; min-height: auto; }
   .heroContent { width: min(100% - 2.5rem, var(--content-width)); padding: 5.5rem 0 4rem; }
+  .heroCopy { align-items: center; }
   .heroTitle { font-size: clamp(3rem, 15vw, 4.6rem); }
-  .fullName { width: min(78vw, 540px); }
+  .fullName { width: min(100%, 680px); }
   .marineVisual { right: -34%; width: 135%; opacity: .48; object-position: 70% 45%; }
   .servicesPreview > .sectionHeader { margin-bottom: 2rem; }
   .servicesPreview > article { padding: 1rem; }
@@ -1447,6 +1494,61 @@
   .servicesPreview,
   .cta { width: min(100% - 2.5rem, var(--content-width)); }
   .servicesPreview { width: 100%; }
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .heroFrame {
+  width: 100%;
+  min-height: inherit;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: #000;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .hero {
+  padding: 0;
+  display: flex;
+  min-height: min(800px, calc(100svh - 5.75rem));
+  align-items: center;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .heroContent {
+  grid-template-columns: 1fr;
+  width: min(100% - 3rem, 980px);
+  padding: clamp(4.5rem, 8vw, 7rem) 0;
+  text-align: center;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .heroCopy {
+  align-items: center;
+  text-align: center;
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .heroTitle {
+  display: grid;
+  justify-items: center;
+  max-width: 100%;
+  margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+:global(html[data-contrast='high']:not([data-theme='argentina'])) .fullName {
+  width: min(72vw, 660px);
+  filter: none;
+}
+
+@media (max-width: 768px) {
+  :global(html[data-contrast='high']:not([data-theme='argentina'])) .hero {
+    min-height: auto;
+  }
+
+  :global(html[data-contrast='high']:not([data-theme='argentina'])) .heroContent {
+    width: min(100% - 2.5rem, var(--content-width));
+    padding: 5.5rem 0 4rem;
+  }
+
+  :global(html[data-contrast='high']:not([data-theme='argentina'])) .fullName {
+    width: min(78vw, 540px);
+  }
 }
 
 :global(html[data-theme='argentina']) .home {
@@ -1679,10 +1781,10 @@
 :global(html:not([data-theme='argentina'])) .blogPanel .viewAll {
   flex: none;
   padding: .8rem 1.25rem;
-  border: 1px solid #17251a;
+  border: 1px solid var(--color-accent);
   border-radius: 999px;
-  color: #17251a;
-  background: #ecaac4;
+  color: var(--color-background);
+  background: var(--color-accent);
   font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: .04em;
@@ -1692,9 +1794,9 @@
 
 :global(html:not([data-theme='argentina'])) .blogPanel .viewAll:hover,
 :global(html:not([data-theme='argentina'])) .blogPanel .viewAll:focus-visible {
-  border-color: #17251a;
-  color: #ecaac4;
-  background: #17251a;
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
   transform: translateY(-2px);
 }
 
@@ -1718,7 +1820,8 @@
 
 :global(html:not([data-theme='argentina'])) .blogPanel .blogPost:hover,
 :global(html:not([data-theme='argentina'])) .blogPanel .blogPost:focus-visible {
-  background: rgba(255, 255, 255, .3);
+  color: var(--color-background);
+  background: var(--color-accent);
   box-shadow: 0 10px 28px rgba(23, 37, 26, .08);
   transform: translateY(-2px);
 }
@@ -1740,17 +1843,17 @@
 
 :global(html:not([data-theme='argentina'])) .blogPanel .blogTag[data-category='Formación'] {
   color: var(--color-background) !important;
-  background: var(--color-accent);
+  background: var(--color-category-training);
 }
 
 :global(html:not([data-theme='argentina'])) .blogPanel .blogTag[data-category='Eventos'] {
-  color: var(--color-text) !important;
-  background: var(--color-surface);
+  color: var(--color-background) !important;
+  background: var(--color-category-events);
 }
 
 :global(html:not([data-theme='argentina'])) .blogPanel .blogTag[data-category='Trabajos'] {
   color: var(--color-background) !important;
-  background: var(--color-muted);
+  background: var(--color-category-work);
 }
 
 :global(html[data-contrast='high']) .blogPanel {
@@ -2129,6 +2232,36 @@
   border-color: #ffeb3b;
   color: #000 !important;
   background: #ffeb3b;
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(1) {
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(1) :is(.serviceTitle, .serviceDescription) {
+  color: var(--color-text) !important;
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(1) .serviceLinkText {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(1) .serviceLink:hover .serviceLinkText,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(1) .serviceLink:focus-visible .serviceLinkText {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(2) .serviceLinkText,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(2) .serviceLink:hover .serviceLinkText,
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .servicesPreview > article:nth-of-type(2) .serviceLink:focus-visible .serviceLinkText {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
 }
 
 :global(html[data-theme='argentina'][data-contrast='high']) .heroActions .textButton {

@@ -73,6 +73,10 @@
   flex-wrap: wrap;
 }
 
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .filters {
+  border-color: var(--color-accent);
+}
+
 .filterButton {
   background: none;
   border: 1px solid transparent;
@@ -96,6 +100,12 @@
   color: var(--color-background);
   background: var(--color-text);
   border-radius: 999px;
+}
+
+:global(html:not([data-theme='argentina']):not([data-contrast='high'])) .filterButton.active {
+  border-color: var(--color-accent);
+  color: var(--color-background);
+  background: var(--color-accent);
 }
 
 :global(html[data-theme='argentina']) .filters {

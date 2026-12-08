@@ -55,88 +55,46 @@ export default function Home() {
     <HomeReveal>
       <div className={styles.home}>
         <section className={styles.hero} aria-labelledby="hero-title">
-          <Image
-            src="/images/personal/gif-leafs.gif"
-            alt=""
-            fill
-            loading="lazy"
-            sizes="100vw"
-            className={styles.heroBackground}
-            aria-hidden="true"
-          />
-          <div className={styles.heroScrim} aria-hidden="true" />
-          <div className={styles.heroGlow} aria-hidden="true" />
-          <div className={styles.heroContent}>
-            <div className={styles.heroCopy}>
-              <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
-                <span className={styles.normalName}>
-                  <Image src="/images/personal/full-name-curive.png" alt="Milagros Belén Lasschar" width={1200} height={600} priority sizes="(max-width: 768px) 88vw, 760px" className={styles.fullName} />
-                </span>
-                <span className={styles.argentinaName}>
-                  <span className={styles.nameFirst}>Milagros Belén</span>{' '}
-                  <span className={styles.italic}>Lasschar.</span>
-                </span>
-              </h1>
-              <p className={styles.heroSubtitle}><TranslatedText
-                es="¡Hola! ¡Bienvenida/o! Me llaman Molly.
+          <div className={styles.heroFrame}>
+            <Image
+              src="/images/personal/gif-leafs.gif"
+              alt=""
+              fill
+              sizes="(max-width: 768px) 100vw, 95vw"
+              className={styles.heroBackground}
+              aria-hidden="true"
+            />
+            <div className={styles.heroScrim} aria-hidden="true" />
+            <div className={styles.heroContent}>
+              <div className={styles.heroCopy}>
+                <h1 id="hero-title" className={styles.heroTitle} data-heading="hero">
+                  <span className={styles.normalName}>
+                    <span className={styles.visuallyHidden}>Milagros Belén Lasschar</span>
+                    <Image src="/images/personal/full-name-curive.png" alt="" width={1200} height={600} priority sizes="(max-width: 768px) 88vw, 900px" className={styles.fullName} aria-hidden="true" />
+                  </span>
+                  <span className={styles.argentinaName}>
+                    <span className={styles.nameFirst}>Milagros Belén</span>{' '}
+                    <span className={styles.italic}>Lasschar.</span>
+                  </span>
+                </h1>
+                <p className={styles.heroSubtitle}><TranslatedText
+                  es="¡Hola! ¡Bienvenida/o! Me llaman Molly.
                  Soy Software Developer y diseñadora UX/UI, con experiencia como Administradora CRM Salesforce y Salesforce Developer.
 
 Además de mi trabajo profesional, acá comparto proyectos, aprendizajes, ideas y cosas que voy creando o ayudando a resolver para diferentes personas en el día a día."
-                en="Hi! Welcome! They call me Molly.
+                  en="Hi! Welcome! They call me Molly.
 
 I'm a Software Developer and UX/UI Designer, with experience as a Salesforce CRM Administrator and Salesforce Developer.
 
 Besides my professional work, I share projects, things I'm learning, ideas, and things I create or help different people solve in my day-to-day life."
-              /></p>
-              <div className={styles.heroActions}>
-                <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
-                <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /></Link>
+                /></p>
+                <div className={styles.heroActions}>
+                  <Link href="/portfolio" className={styles.primaryButton}><TranslatedText es="Explorar proyectos" en="Explore projects" /></Link>
+                  <Link href="/contact" className={styles.textButton}><TranslatedText es="Hablemos" en="Let’s talk" /></Link>
+                </div>
               </div>
             </div>
           </div>
-        </section>
-
-        <section className={styles.servicesPreview} aria-label="¿Qué hago? / What I do" data-scroll-reveal>
-          <div className={styles.sectionHeader}>
-            <div>
-              <h2 className={styles.sectionTitle}><TranslatedText es="¿Qué hago?" en="What I do" /></h2>
-              <p className={styles.servicesIntro}>
-                <TranslatedText
-                  es="Trabajo en equipos de producto y tecnología, combinando diseño UX/UI y desarrollo de software para crear experiencias digitales."
-                  en="I work with product and technology teams, combining UX/UI design and software development to build digital experiences."
-                />
-              </p>
-            </div>
-          </div>
-          {services.map((service) => (
-            <article className={styles.serviceCard} key={service.href} data-scroll-reveal>
-              <Link href={service.href} className={styles.serviceLink}>
-                <div className={styles.serviceImage}>
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 968px) 100vw, 50vw"
-                    className={`${styles.image} ${styles.imageDefault}`}
-                  />
-
-                  <Image
-                    src={service.hoverImage}
-                    alt=""
-                    fill
-                    sizes="(max-width: 968px) 100vw, 50vw"
-                    className={`${styles.image} ${styles.imageHover}`}
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className={styles.serviceContent}>
-                  <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
-                  <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
-                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /></span>
-                </div>
-              </Link>
-            </article>
-          ))}
         </section>
 
         <section className={styles.editorialShowcase} aria-label="Proyectos y blog / Projects and blog" data-scroll-reveal>
@@ -192,6 +150,49 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
             </div>
           </div>
         </section>
+        <section className={styles.servicesPreview} aria-label="¿Qué hago? / What I do" data-scroll-reveal>
+          <div className={styles.sectionHeader}>
+            <div>
+              <h2 className={styles.sectionTitle}><TranslatedText es="¿Qué hago?" en="What I do" /></h2>
+              <p className={styles.servicesIntro}>
+                <TranslatedText
+                  es="Trabajo en equipos de producto y tecnología, combinando diseño UX/UI y desarrollo de software para crear experiencias digitales."
+                  en="I work with product and technology teams, combining UX/UI design and software development to build digital experiences."
+                />
+              </p>
+            </div>
+          </div>
+          {services.map((service) => (
+            <article className={styles.serviceCard} key={service.href} data-scroll-reveal>
+              <Link href={service.href} className={styles.serviceLink}>
+                <div className={styles.serviceImage}>
+                  <Image
+                    src={service.image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 968px) 100vw, 50vw"
+                    className={`${styles.image} ${styles.imageDefault}`}
+                  />
+
+                  <Image
+                    src={service.hoverImage}
+                    alt=""
+                    fill
+                    sizes="(max-width: 968px) 100vw, 50vw"
+                    className={`${styles.image} ${styles.imageHover}`}
+                    aria-hidden="true"
+                  />
+                </div>
+                <div className={styles.serviceContent}>
+                  <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
+                  <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
+                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /></span>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </section>
+
         <HomeCallToAction />
       </div>
     </HomeReveal>

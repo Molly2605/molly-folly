@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 
 type ArgentinaModeContextValue = {
   isArgentinaMode: boolean;
@@ -10,21 +10,19 @@ type ArgentinaModeContextValue = {
 const ArgentinaModeContext = createContext<ArgentinaModeContextValue | null>(null);
 
 export function ArgentinaModeProvider({ children }: { children: ReactNode }) {
-  const [isArgentinaMode, setIsArgentinaMode] = useState(false);
+  const isArgentinaMode = false;
 
   useEffect(() => {
-    const isSavedModeActive = window.localStorage.getItem('portfolio-argentina-mode') === 'true';
-    document.documentElement.dataset.theme = isSavedModeActive ? 'argentina' : '';
-    setIsArgentinaMode(isSavedModeActive);
+    delete document.documentElement.dataset.theme;
+    try {
+      window.localStorage.removeItem('portfolio-argentina-mode');
+    } catch {
+      // The disabled theme remains unavailable when storage is blocked.
+    }
   }, []);
 
   const toggleArgentinaMode = () => {
-    setIsArgentinaMode((isActive) => {
-      const nextMode = !isActive;
-      document.documentElement.dataset.theme = nextMode ? 'argentina' : '';
-      window.localStorage.setItem('portfolio-argentina-mode', String(nextMode));
-      return nextMode;
-    });
+    // Kept as a no-op so existing internal consumers cannot activate the theme.
   };
 
   return (
@@ -39,3 +37,19 @@ export function useArgentinaMode() {
   if (!context) throw new Error('useArgentinaMode must be used within ArgentinaModeProvider');
   return context;
 }
+
+/* Temporarily disabled former implementation, retained for restoration:
+ * const [isArgentinaMode, setIsArgentinaMode] = useState(false);
+ * useEffect(() => {
+ *   const saved = window.localStorage.getItem('portfolio-argentina-mode') === 'true';
+ *   document.documentElement.dataset.theme = saved ? 'argentina' : '';
+ *   setIsArgentinaMode(saved);
+ * }, []);
+ * const toggleArgentinaMode = () => setIsArgentinaMode((active) => {
+ *   const next = !active;
+ *   document.documentElement.dataset.theme = next ? 'argentina' : '';
+ *   window.localStorage.setItem('portfolio-argentina-mode', String(next));
+ *   return next;
+ * });
+ * Argentina-specific styles remain in place in the CSS files.
+ */

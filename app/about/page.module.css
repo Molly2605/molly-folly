@@ -67,7 +67,7 @@
   overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: 54% 46% 39% 61% / 44% 39% 61% 56%;
-  box-shadow: 18px 20px 0 rgba(211, 150, 140, .13);
+  box-shadow: 18px 20px 0 color-mix(in srgb, var(--color-surface) 13%, transparent);
 }
 
 .portraitImage {
@@ -77,6 +77,22 @@
 
 .portrait:hover .portraitImage {
   transform: scale(1.05);
+}
+
+:global(html:not([data-contrast='high'])) .portrait {
+  aspect-ratio: 4 / 5;
+  border: 3px solid var(--color-surface);
+  border-radius: 1.25rem;
+  background: var(--color-background);
+}
+
+:global(html:not([data-contrast='high'])) .portraitImage {
+  object-fit: contain;
+  transition: none;
+}
+
+:global(html:not([data-contrast='high'])) .portrait:hover .portraitImage {
+  transform: none;
 }
 
 .textSection {
@@ -146,7 +162,7 @@
 }
 
 :global(html:not([data-theme='argentina'])) .valueItem:hover {
-  background: rgba(236, 170, 196, .45);
+  background: color-mix(in srgb, var(--color-surface) 45%, transparent);
 }
 
 .valueTitle {

@@ -6,13 +6,11 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import styles from './Navbar.module.css';
 import { useLanguage } from './LanguageProvider';
-import { useArgentinaMode } from '@/components/ArgentinaModeProvider';
 
 type MenuKey = 'services' | 'about' | null;
 
 export default function Navbar() {
   const { locale, setLocale } = useLanguage();
-  const { isArgentinaMode, toggleArgentinaMode } = useArgentinaMode();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isNavHidden, setIsNavHidden] = useState(false);
@@ -124,15 +122,6 @@ export default function Navbar() {
         </div>
 
         <div className={styles.actions}>
-          <button
-            type="button"
-            className={`${styles.argentinaToggle} ${isArgentinaMode ? styles.argentinaModeActive : ''}`}
-            onClick={toggleArgentinaMode}
-            aria-label={isArgentinaMode ? 'Desactivar modo argentino' : 'Activar modo argentino'}
-            aria-pressed={isArgentinaMode}
-          >
-            <span>{isArgentinaMode ? 'Modo argentino' : 'Tocá para argentinizar'}</span>
-          </button>
           <div className={styles.languageSelector} role="group" aria-label={locale === 'en' ? 'Language selector' : 'Selector de idioma'}>
             <button type="button" className={locale === 'es' ? styles.activeLanguage : ''} onClick={() => setLocale('es')} aria-pressed={locale === 'es'} lang="es">ES</button>
             <span aria-hidden="true">/</span>
