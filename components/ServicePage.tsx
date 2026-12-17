@@ -35,7 +35,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
   return (
     <div className={`${styles.page} ${content.variant === 'design' ? styles.designPage : ''} ${content.variant === 'developer' ? styles.developerPage : ''}`}>
       <section className={styles.hero}>
-        <Image src={heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} />
+        <Image src={heroImage} alt="" fill priority sizes="100vw" className={styles.heroImage} unoptimized={heroImage.endsWith('.gif')} />
         <div className={styles.heroOverlay} />
         <div className={styles.heroContent}>
           <h1 data-heading="script-title">{isEnglish ? content.titleEn ?? content.title : content.title}</h1>

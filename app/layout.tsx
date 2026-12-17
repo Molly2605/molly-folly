@@ -131,7 +131,7 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} ${montserrat.variable} ${manrope.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased">
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

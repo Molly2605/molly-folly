@@ -13,7 +13,7 @@ const content: ServicePageContent = {
   subtitle: '',
   subtitleEn: '',
   heroImage: '/images/personal/portada-disign-graphic.png',
-  heroImageNormal: '/images/personal/gif-pink-flowers.gif',
+  heroImageNormal: '/images/personal/gif-pink-flowers-optimized.gif',
   introduction: 'El diseño no es solo cómo se ve: es cómo funciona y cómo se siente. Creo sistemas visuales e interfaces con propósito, accesibles y fáciles de usar.',
   introductionEn: 'Design is not only how something looks: it is how it works and feels. I create purposeful, accessible, easy-to-use visual systems and interfaces.',
   services: [

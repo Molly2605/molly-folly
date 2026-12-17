@@ -937,7 +937,7 @@
   inset: 0 calc(40% + clamp(0.5rem, 1vw, 0.75rem)) 0 0;
   display: block;
   content: '';
-  background: url('/images/personal/gif-pink-flowers.gif') center / cover no-repeat;
+  background: url('/images/personal/gif-pink-flowers-optimized.gif') center / cover no-repeat;
   border-radius: 0.75rem;
 }
 

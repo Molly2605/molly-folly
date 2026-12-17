@@ -9,8 +9,9 @@ export function generateStaticParams() {
   return blogPosts.map(({ slug }) => ({ slug }));
 }
 
-export default function PostPage({ params }: { params: { slug: string } }) {
-  const post = blogPosts.find((item) => item.slug === params.slug);
+export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = blogPosts.find((item) => item.slug === slug);
   if (!post) notFound();
 
   const category = getBlogCategory(post);

@@ -8,19 +8,21 @@ import { TranslatedText } from '@/components/LanguageProvider';
 import ProjectCarousel from '@/components/ProjectCarousel';
 import HomeReveal from '@/components/HomeReveal';
 
-type ProjectPageProps = { params: { slug: string } };
+type ProjectPageProps = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return portfolioItems.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: ProjectPageProps): Metadata {
-  const project = portfolioItems.find((item) => item.slug === params.slug);
+export async function generateMetadata({ params }: ProjectPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = portfolioItems.find((item) => item.slug === slug);
   return { title: project?.title ?? 'Project not found', description: project?.descriptionEn ?? project?.description };
 }
 
-export default function ProjectPage({ params }: ProjectPageProps) {
-  const project = portfolioItems.find((item) => item.slug === params.slug);
+export default async function ProjectPage({ params }: ProjectPageProps) {
+  const { slug } = await params;
+  const project = portfolioItems.find((item) => item.slug === slug);
   if (!project) notFound();
 
   const categories = Array.isArray(project.category) ? project.category : [project.category];

@@ -57,11 +57,12 @@ export default function Home() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroFrame}>
             <Image
-              src="/images/personal/gif-leafs.gif"
+              src="/images/personal/gif-leafs-optimized.gif"
               alt=""
               fill
               sizes="(max-width: 768px) 100vw, 95vw"
               className={styles.heroBackground}
+              unoptimized
               aria-hidden="true"
             />
             <div className={styles.heroScrim} aria-hidden="true" />

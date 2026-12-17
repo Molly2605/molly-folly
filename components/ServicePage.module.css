@@ -62,10 +62,10 @@
   transform: translate(-50%, -50%);
 }
 :global(html:not([data-theme='argentina'])) .developerPage .cta::before {
-  background: url('/images/personal/gif-pink-flowers.gif') center / cover no-repeat;
+  background: url('/images/personal/gif-pink-flowers-optimized.gif') center / cover no-repeat;
 }
 :global(html:not([data-theme='argentina'])) .designPage .cta::before {
-  background: url('/images/personal/gif-leafs.gif') center / cover no-repeat;
+  background: url('/images/personal/gif-leafs-optimized.gif') center / cover no-repeat;
 }
 :global(html[data-contrast='high']) :is(.designPage, .developerPage) .cta::before {
   display: none;

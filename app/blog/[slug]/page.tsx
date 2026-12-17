@@ -4,6 +4,7 @@ export function generateStaticParams() {
   return generateBlogPostParams();
 }
 
-export default function BlogArticlePage({ params }: { params: { slug: string } }) {
-  return <BlogPost slug={params.slug} />;
+export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  return <BlogPost slug={slug} />;
 }
