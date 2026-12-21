@@ -44,7 +44,7 @@ export default function Blog() {
               <Link key={post.slug} href={`/blog/${post.slug}`}>
                 <article className={styles.post}>
                   {post.image ? (
-                    <div className={styles.imageWrapper}>
+                    <div className={`${styles.imageWrapper} ${post.imageFit === 'contain' ? styles.containThumbnail : ''}`} data-image-ratio={post.imageRatio}>
                       <Image src={post.image} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className={styles.image} />
                     </div>
                   ) : (

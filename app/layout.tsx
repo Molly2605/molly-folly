@@ -46,7 +46,6 @@ const manrope = Manrope({
   display: "swap",
 });
 
-
 export const metadata: Metadata = {
   metadataBase: new URL(
     "https://milagros-lasschar-portfolio.netlify.app"

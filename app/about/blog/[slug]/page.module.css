@@ -132,6 +132,18 @@
   object-fit: cover;
 }
 
+.containImage {
+  aspect-ratio: 1495 / 1052;
+  background: transparent;
+}
+
+.containImage[data-image-ratio='dynamicInterfaces'] { aspect-ratio: 1055 / 816; }
+.containImage[data-image-ratio='googleUx'] { aspect-ratio: 3074 / 2174; }
+
+.containImage img {
+  object-fit: contain;
+}
+
 .imagePlaceholder {
   border: 1px dashed var(--color-line);
   background: color-mix(in srgb, var(--color-surface) 12%, transparent);

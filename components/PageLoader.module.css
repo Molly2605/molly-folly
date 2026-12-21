@@ -42,6 +42,11 @@
   filter: brightness(0);
 }
 
+:global(html[data-palette='vino-lima']) .loaderName,
+:global(html[data-palette='carbon-turquesa']) .loaderName {
+  filter: brightness(0) invert(1);
+}
+
 .throbber {
   display: flex;
   justify-content: center;

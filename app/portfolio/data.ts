@@ -6,6 +6,8 @@ export interface PortfolioItem {
     title: string;
     category: PortfolioCategory | PortfolioCategory[];
     previewImage: string;
+    heroImage?: string;
+    heroImageAlt?: string;
     gallery: string[];
     description: string;
     descriptionEn?: string;
@@ -20,9 +22,142 @@ export interface PortfolioItem {
     brandManual?: string[];
     caseStudy?: string[];
     presentation?: string[];
+    galleryLayout?: 'two-columns' | 'moca-grid';
+    galleryAlt?: string[];
+    storySections?: { titleEs: string; titleEn: string; bodyEs: string; bodyEn: string; image?: string; imageAlt?: string; layout?: 'columns' | 'cards' }[];
+    typographySpecimens?: { family: string; weight: string; lines: string[] }[];
+}
+
+export type ProjectSkillGroup = {
+    key: string;
+    titleEs: string;
+    titleEn: string;
+    skills: string[];
+};
+
+const skillGroupDefinitions = [
+    { key: 'design', titleEs: 'Diseño y UX', titleEn: 'Design & UX', skills: ['figma', 'figjam', 'illustrator', 'adobe illustrator', 'photoshop', 'adobe photoshop', 'adobe indesign', 'corel draw', 'mockups', 'packaging design', 'cmyk print preparation', 'design thinking', 'desk research', 'benchmarking', 'user interviews', 'user personas', 'empathy maps', 'point of view (pov)', 'information architecture', 'card sorting', 'optimal workshop', 'user flows', 'wireframing', 'interactive prototyping', 'usability testing', 'heuristic evaluation', 'atomic design', 'design system', 'ui kit'] },
+    { key: 'languages', titleEs: 'Lenguajes', titleEn: 'Languages', skills: ['html', 'css', 'javascript', 'typescript'] },
+    { key: 'frameworks', titleEs: 'Frameworks y librerías', titleEn: 'Frameworks & libraries', skills: ['react', 'react hooks', 'next.js', 'next/image y next/link', 'tailwind css', 'tailwind css 4 + postcss', 'framer motion', 'lucide react', 'chakra ui', 'react router dom', 'context api'] },
+    { key: 'platforms', titleEs: 'Plataformas y servicios', titleEn: 'Platforms & services', skills: ['salesforce crm', 'lightning experience', 'salesforce flows', 'custom objects', 'firebase', 'firestore', 'firebase authentication', 'netlify'] },
+    { key: 'ai', titleEs: 'Inteligencia artificial', titleEn: 'Artificial intelligence', skills: ['github copilot'] },
+    { key: 'workflow', titleEs: 'Control de versiones y gestión', titleEn: 'Version control & project management', skills: ['git', 'github', 'trello', 'scrum', 'google workspace'] },
+    { key: 'practices', titleEs: 'Prácticas de desarrollo', titleEn: 'Development practices', skills: ['responsive design'] },
+    { key: 'other', titleEs: 'Otras tecnologías y métodos', titleEn: 'Other technologies & methods', skills: [] },
+] as const;
+
+export function getProjectSkillGroups(skills: string[]): ProjectSkillGroup[] {
+    const groups = skillGroupDefinitions.map(({ key, titleEs, titleEn }) => ({
+        key,
+        titleEs,
+        titleEn,
+        skills: [] as string[],
+    }));
+
+    for (const skill of skills) {
+        const definitionIndex = skillGroupDefinitions.findIndex(({ skills: names }) =>
+            names.some((name) => name === skill.toLowerCase()),
+        );
+        groups[definitionIndex === -1 ? groups.length - 1 : definitionIndex].skills.push(skill);
+    }
+
+    return groups.filter((group) => group.skills.length > 0);
 }
 
 export const portfolioItems: PortfolioItem[] = [
+
+    {
+        id: 9,
+        slug: 'moca',
+        title: 'MOCA',
+        category: 'UX/UI',
+        previewImage: '/images/work/moca/moca-preview-portfolio.jpg',
+        heroImage: '/images/work/moca/moca-show-2.jpg',
+        heroImageAlt: 'Ilustraciones de la mascota Tanuki de MOCA con bebidas y postres',
+        gallery: [
+            '/images/work/moca/moca-matcha-polvo-optimized.jpg',
+            '/images/work/moca/moca-brand-mockup.jpg',
+            '/images/work/moca/moca-cafeteria.jpg',
+            '/images/work/moca/moca-cartel-calle.jpg',
+            '/images/work/moca/moca-matcha-packaging.jpg',
+            '/images/work/moca/moca-piezas-instagram.png',
+            '/images/work/moca/moca-colores.jpg',
+        ],
+        lastGalleryImageIsBranding: false,
+        galleryAlt: [
+            'Producto de matcha en polvo de MOCA',
+            'Mockups de papelería y piezas gráficas de MOCA',
+            'Diseño interior de la cafetería MOCA',
+            'Cartel de MOCA aplicado en la calle',
+            'Packaging de matcha en polvo de MOCA',
+            'Piezas de contenido para Instagram de MOCA',
+            'Paleta de color de la identidad de MOCA',
+        ],
+        galleryLayout: 'moca-grid',
+        description: 'Identidad de marca para MOCA, una cafetería contemporánea especializada en matcha.',
+        descriptionEn: 'Brand identity for MOCA, a contemporary café specializing in matcha.',
+        storySections: [
+            {
+                titleEs: 'Overview',
+                titleEn: 'Overview',
+                bodyEs: 'MOCA es una cafetería contemporánea especializada en matcha, que combina bebidas, café, té y pastelería en una propuesta fresca y actual.\n\nSu identidad fusiona referencias del folclore japonés con una estética moderna y urbana. A través del verde como color distintivo, una mascota propia y recursos ilustrativos, construye un universo visual lúdico, cercano y reconocible.',
+                bodyEn: 'MOCA is a contemporary café specializing in matcha, bringing together drinks, coffee, tea, and pastries in a fresh, modern offering.\n\nIts identity blends Japanese folklore references with a modern, urban aesthetic. A distinctive green palette, original mascot, and illustrations create a playful, approachable, and recognizable visual world.',
+                layout: 'columns',
+            },
+            {
+                titleEs: 'Concepto de marca',
+                titleEn: 'Brand concept',
+                bodyEs: 'El nombre MOCA surge de una reinterpretación de «Mocha», una bebida asociada al mundo del café. Su escritura se simplifica para crear un nombre breve y distintivo.\n\nLa identidad toma al matcha como protagonista, incorporando sus tonos verdes como referencia cromática. Como elemento diferencial, se elige al Tanuki, una criatura del folclore japonés asociada con la buena fortuna y la prosperidad. Su rostro reemplaza la letra «O» del logotipo y se convierte en la mascota de la marca.\n\nEl sistema gráfico se completa con ilustraciones de bebidas, café, matcha, tortas y postres, construyendo una identidad fresca, cercana y con personalidad propia.',
+                bodyEn: 'The name MOCA comes from a reinterpretation of “Mocha,” a drink associated with coffee culture. Its spelling is simplified to create a short, distinctive name.\n\nMatcha takes center stage in the identity, informing its green color palette. The Tanuki, a creature from Japanese folklore associated with good fortune and prosperity, gives the brand a distinctive character. Its face replaces the letter “O” in the logo and becomes the brand mascot.\n\nIllustrations of drinks, coffee, matcha, cakes, and desserts complete the graphic system, creating a fresh, approachable identity with a personality of its own.',
+                layout: 'cards',
+            },
+        ],
+        typographySpecimens: [
+            {
+                family: 'Nunito',
+                weight: 'Black / Bold',
+                lines: [
+                    'A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z',
+                    'a b c d e f g h i j k l m n ñ o p q r s t u v w x y z',
+                    '0 1 2 3 4 5 6 7 8 9',
+                    `. , ; : ¿ ? ¡ ! " ' ( ) @ # $ & / \\ * ^ ~`,
+                ],
+            },
+            {
+                family: 'Puffin Display',
+                weight: 'Black / Bold',
+                lines: [
+                    'a b c d e f g h i j k l m n ñ o p q r s t u v w x y z',
+                    '0 1 2 3 4 5 6 7 8 9',
+                    `. , ; : ¿ ? ¡ ! " ' ( ) @ # $ & / \\ * ^ ~`,
+                ],
+            },
+        ],
+        role: ['Diseñadora gráfica', 'Branding e identidad visual', 'Estrategia de marca: voz, visión y valores'],
+        tools: [],
+    },
+
+    {
+        id: 8,
+        slug: 'steam-girls',
+        title: 'STEAM Girls',
+        category: 'UX/UI',
+        previewImage: '/images/work/steam-girls/steam-girls-banner-preview.jpg',
+        gallery: [
+            '/images/work/steam-girls/stand-steam-girls.jpg',
+            '/images/work/steam-girls/steam-girls-banner-1.jpg',
+            '/images/work/steam-girls/steam-girls-banner-2.jpg',
+            '/images/work/steam-girls/steam-girls-banner-3.jpg',
+            '/images/work/steam-girls/steam-girls-banner-4.jpeg',
+            '/images/work/steam-girls/steam-girls-banner-5.jpeg',
+        ],
+        galleryLayout: 'two-columns',
+        lastGalleryImageIsBranding: false,
+        description: 'Para STEAM Girls, mi comunidad, diseñé un banner para acompañar su presentación en distintos eventos y ayudar a dar visibilidad a la comunidad en esos espacios. STEAM Girls busca acompañar e impulsar a más mujeres y feminidades en tecnología mediante la formación, el networking, la empleabilidad y la colaboración.',
+        descriptionEn: 'For STEAM Girls, my community, I designed a banner for its presence at different events, helping the community stand out in those spaces. STEAM Girls supports and empowers more women and gender-diverse people in technology through learning, networking, employment opportunities, and collaboration.',
+        role: ['Co-fundadora', 'Diseñadora gráfica'],
+        tools: [],
+    },
 
     {
         id: 7,

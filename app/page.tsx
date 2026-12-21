@@ -17,10 +17,16 @@ export const metadata: Metadata = {
 const services = [
   {
     href: '/design',
-    image: '/images/personal/portada-disign-graphic.png',
-    hoverImage: '/images/personal/hover-portada-design.jpg',
     title: 'Diseño',
     titleEn: 'Design',
+    category: '01 / PRODUCTO & UX/UI',
+    categoryEn: '01 / PRODUCT & UX/UI',
+    tags: [
+      { es: 'Diseño UX/UI', en: 'UX/UI Design' },
+      { es: 'Sistemas de diseño', en: 'Design systems' },
+      { es: 'Branding e identidad', en: 'Branding & identity' },
+      { es: 'Prototipado', en: 'Prototyping' },
+    ],
     description:
       'Diseño interfaces claras y cuidadas que unen estética, accesibilidad y objetivos de negocio.',
     descriptionEn:
@@ -28,10 +34,16 @@ const services = [
   },
   {
     href: '/software-developer',
-    image: '/images/personal/portada-software-dev.png',
-    hoverImage: '/images/personal/hover-portada-dev.jpg',
-    title: 'Software development',
+    title: 'Desarrollo de software',
     titleEn: 'Software development',
+    category: '02 / DESARROLLO FRONT-END',
+    categoryEn: '02 / FRONT-END DEVELOPMENT',
+    tags: [
+      { es: 'React & Next.js', en: 'React & Next.js' },
+      { es: 'TypeScript', en: 'TypeScript' },
+      { es: 'Tailwind CSS', en: 'Tailwind CSS' },
+      { es: 'Performance & SEO', en: 'Performance & SEO' },
+    ],
     description:
       'Transformo ideas y diseños en experiencias modernas con React, Next.js y TypeScript.',
     descriptionEn:
@@ -46,6 +58,7 @@ const projects = [
 ];
 
 const blogTranslations: Record<string, { title: string; excerpt: string }> = {
+  'certificado-google-build-dynamic-interfaces-ui-websites': { title: 'Google Certificate: Build Dynamic User Interfaces (UI) for Websites', excerpt: 'On December 8, I completed Google’s Build Dynamic User Interfaces (UI) for Websites certificate, deepening my skills in interface design and user experience.' },
   'certificado-google-ux-design': { title: 'Certification: Google UX Design Foundations', excerpt: 'I completed Google’s Foundations of User Experience (UX) Design certification, strengthening my skills in user research, design thinking, and human-centered design.' },
   'encuentro-openai-agentes-ia-umet': { title: 'Event: OpenAI Build Week', excerpt: 'A day to explore the latest OpenAI developments, connect with the tech community, and keep learning about artificial intelligence.' },
 };
@@ -166,28 +179,17 @@ Besides my professional work, I share projects, things I'm learning, ideas, and 
           {services.map((service) => (
             <article className={styles.serviceCard} key={service.href} data-scroll-reveal>
               <Link href={service.href} className={styles.serviceLink}>
-                <div className={styles.serviceImage}>
-                  <Image
-                    src={service.image}
-                    alt=""
-                    fill
-                    sizes="(max-width: 968px) 100vw, 50vw"
-                    className={`${styles.image} ${styles.imageDefault}`}
-                  />
-
-                  <Image
-                    src={service.hoverImage}
-                    alt=""
-                    fill
-                    sizes="(max-width: 968px) 100vw, 50vw"
-                    className={`${styles.image} ${styles.imageHover}`}
-                    aria-hidden="true"
-                  />
-                </div>
                 <div className={styles.serviceContent}>
+                  <span className={styles.serviceEyebrow}>
+                    <span className={styles.serviceIcon} aria-hidden="true">{service.href === '/design' ? '✳' : '</>'}</span>
+                    <TranslatedText es={service.category} en={service.categoryEn} />
+                  </span>
                   <h2 className={styles.serviceTitle} data-heading="script-title"><TranslatedText es={service.title} en={service.titleEn} /></h2>
                   <p className={styles.serviceDescription}><TranslatedText es={service.description} en={service.descriptionEn} /></p>
-                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /></span>
+                  <ul className={styles.serviceTags} aria-label="Áreas y tecnologías">
+                    {service.tags.map((tag) => <li className={styles.serviceTag} key={tag.es}><TranslatedText es={tag.es} en={tag.en} /></li>)}
+                  </ul>
+                  <span className={styles.serviceLinkText}><TranslatedText es="Conocer más" en="Learn more" /><span aria-hidden="true"> →</span></span>
                 </div>
               </Link>
             </article>

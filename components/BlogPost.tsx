@@ -25,7 +25,7 @@ export default function BlogPost({ slug }: { slug: string }) {
       <h1>{post.title}</h1>
       {post.subtitle && <p className={styles.subtitle}>{post.subtitle}</p>}
       {post.image ? (
-        <div className={styles.featureImage}>
+        <div className={`${styles.featureImage} ${post.imageFit === 'contain' ? styles.containImage : ''}`}>
           <Image src={post.image} alt={`Imagen del artículo: ${post.title}`} fill sizes="(max-width: 800px) 100vw, 800px" priority />
         </div>
       ) : (

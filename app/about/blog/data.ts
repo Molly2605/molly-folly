@@ -6,12 +6,29 @@ export type BlogPost = {
   excerpt: string;
   content: string;
   image?: string;
+  imageFit?: 'contain';
+  imageRatio?: 'dynamicInterfaces' | 'googleUx' | 'aiHero';
   date: string;
   linkedinUrl?: string;
   subtitle?: string;
 };
 
 export const blogPosts: BlogPost[] = [
+  {
+    slug: 'certificado-google-build-dynamic-interfaces-ui-websites',
+    title: 'Certificación: Build Dynamic User Interfaces (UI) for Websites de Google',
+    excerpt: 'El 8 de diciembre completé el certificado Build Dynamic User Interfaces (UI) for Websites de Google. Sigo profundizando mis conocimientos en diseño de interfaces y experiencia de usuario para crear experiencias digitales más dinámicas, intuitivas y centradas en las personas.',
+    content: `El 8 de diciembre completé el certificado **Build Dynamic User Interfaces (UI) for Websites de Google**.
+
+Sigo profundizando mis conocimientos en diseño de interfaces y experiencia de usuario, incorporando nuevas herramientas y habilidades para crear experiencias digitales más dinámicas, intuitivas y centradas en las personas.
+
+¡A seguir aprendiendo y creciendo!`,
+    image: '/images/certificates/build-dynamic-interfaces-websites.png',
+    imageFit: 'contain',
+    imageRatio: 'dynamicInterfaces',
+    date: '8 de diciembre',
+    linkedinUrl: 'https://lnkd.in/p/dprm-c7K',
+  },
   {
     slug: 'steam-girls-community-partner-nerdearla',
     title: 'STEAM Girls Community Partner de Nerdearla',
@@ -94,6 +111,8 @@ Este es apenas el comienzo de un proyecto que queremos hacer crecer con compromi
 
       Esta certificación representa un nuevo paso en mi crecimiento profesional como UX/UI Designer y reafirma mi compromiso con el aprendizaje continuo y la creación de experiencias digitales que aporten valor a las personas.`,
     image: '/images/certificates/google-ux-design.png',
+    imageFit: 'contain',
+    imageRatio: 'googleUx',
     date: '2026',
     linkedinUrl: 'https://www.linkedin.com/feed/update/urn:li:activity:7490844791149355008/',
   },
@@ -134,6 +153,8 @@ Este es apenas el comienzo de un proyecto que queremos hacer crecer con compromi
 
   Me llevo nuevas herramientas y perspectivas para seguir integrando inteligencia artificial dentro de mis procesos de diseño, desarrollo y creación de experiencias digitales.`,
     image: '/images/certificates/bootcamp-certificated-galicia.ia-hero.png',
+    imageFit: 'contain',
+    imageRatio: 'aiHero',
     date: '2026',
     linkedinUrl: 'https://www.linkedin.com/posts/milagros-lasschar-web-designer_inteligenciaartificial-ai-automation-activity-7473153760307920897-ymdU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADXL_esBh38m59a2-ftKuM1os7jJ47Xm6dA',
   },
@@ -305,6 +326,7 @@ Este es apenas el comienzo de un proyecto que queremos hacer crecer con compromi
 ];
 
 const categoryBySlug: Record<string, BlogCategory> = {
+  'certificado-google-build-dynamic-interfaces-ui-websites': 'Formación',
   'steam-girls-community-partner-nerdearla': 'Eventos',
   'steam-girls': 'Eventos',
   'certificado-google-ux-design': 'Formación',

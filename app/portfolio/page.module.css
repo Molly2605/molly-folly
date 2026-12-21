@@ -153,8 +153,16 @@
   height: 100%;
 }
 
+.steamGirlsItem {
+  aspect-ratio: 4 / 5;
+}
+
 .image {
   object-fit: contain;
+}
+
+.imageCover {
+  object-fit: cover;
 }
 
 .overlay {
@@ -217,13 +225,22 @@
   }
 
   .filters {
-    gap: .15rem;
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
     margin-bottom: 3rem;
+    padding: .35rem;
+    border-radius: 1rem;
+    box-sizing: border-box;
   }
 
   .filterButton {
-    font-size: 0.85rem;
-    padding: 0.4rem 1rem;
+    min-width: 0;
+    padding: .65rem .25rem;
+    font-size: clamp(.65rem, 3vw, .8rem);
+    letter-spacing: .02em;
+    white-space: nowrap;
   }
 
   .grid {

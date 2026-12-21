@@ -63,10 +63,11 @@
 .portrait {
   position: relative;
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: 1px solid var(--color-line);
-  border-radius: 54% 46% 39% 61% / 44% 39% 61% 56%;
+  border-radius: 1.25rem;
+  background: var(--color-background);
   box-shadow: 18px 20px 0 color-mix(in srgb, var(--color-surface) 13%, transparent);
 }
 
@@ -80,14 +81,10 @@
 }
 
 :global(html:not([data-contrast='high'])) .portrait {
-  aspect-ratio: 4 / 5;
   border: 3px solid var(--color-surface);
-  border-radius: 1.25rem;
-  background: var(--color-background);
 }
 
 :global(html:not([data-contrast='high'])) .portraitImage {
-  object-fit: contain;
   transition: none;
 }
 

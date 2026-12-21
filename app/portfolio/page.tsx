@@ -48,13 +48,13 @@ export default function Portfolio() {
 
           <section className={styles.grid} aria-live="polite">
             {filteredItems.map((item) => (
-              <Link key={item.id} href={`/portfolio/${item.slug}`} className={styles.item}>
-                <div className={styles.imageContainer}>
+              <Link key={item.id} href={`/portfolio/${item.slug}`} className={`${styles.item} ${item.slug === 'steam-girls' ? styles.steamGirlsItem : ''}`}>
+                <div className={`${styles.imageContainer} ${item.slug === 'steam-girls' ? styles.steamGirlsImage : ''}`}>
                   <Image
                     src={item.previewImage}
                     alt={item.title}
                     fill
-                    className={styles.image}
+                    className={`${styles.image} ${item.slug === 'steam-girls' ? styles.imageCover : ''}`}
                     sizes="(max-width: 768px) 100vw, (max-width: 968px) 50vw, 33vw"
                   />
 
