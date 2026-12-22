@@ -80,6 +80,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             {project.timeline && <div><span><TranslatedText es="Duración" en="Timeline" /></span><p>{project.timeline}</p></div>}
             {project.tools.length > 0 && (
               <section className={styles.skillGroups} aria-label="Project skills">
+                <h2 className={styles.skillSectionTitle}><TranslatedText es="Herramientas y tecnologías" en="Tools and technologies" /></h2>
                 {getProjectSkillGroups(project.tools).map((group) => (
                   <div className={styles.skillGroup} key={group.key}>
                     <h3 className={styles.skillGroupTitle}><TranslatedText es={group.titleEs} en={group.titleEn} /></h3>
