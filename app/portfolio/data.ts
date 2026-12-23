@@ -134,7 +134,7 @@ export const portfolioItems: PortfolioItem[] = [
             },
         ],
         role: ['Diseñadora gráfica', 'Branding e identidad visual', 'Estrategia de marca: voz, visión y valores'],
-        tools: [],
+        tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     },
 
     {
@@ -156,7 +156,7 @@ export const portfolioItems: PortfolioItem[] = [
         description: 'Para STEAM Girls, mi comunidad, diseñé un banner para acompañar su presentación en distintos eventos y ayudar a dar visibilidad a la comunidad en esos espacios. STEAM Girls busca acompañar e impulsar a más mujeres y feminidades en tecnología mediante la formación, el networking, la empleabilidad y la colaboración.',
         descriptionEn: 'For STEAM Girls, my community, I designed a banner for its presence at different events, helping the community stand out in those spaces. STEAM Girls supports and empowers more women and gender-diverse people in technology through learning, networking, employment opportunities, and collaboration.',
         role: ['Co-fundadora', 'Diseñadora gráfica'],
-        tools: [],
+        tools: ['Adobe Illustrator', 'Adobe Photoshop'],
     },
 
     {
