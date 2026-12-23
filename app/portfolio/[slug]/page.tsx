@@ -63,12 +63,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </p>
             <h1 className={styles.title}>{project.title}</h1>
             <p className={styles.description}><TranslatedText es={project.description} en={project.descriptionEn ?? project.description} /></p>
-            {project.heroImage && (
-              <div className={styles.heroRole}>
-                <span><TranslatedText es="Rol" en="Role" /></span>
-                <ul>{project.role.map((role) => <li key={role}>{role}</li>)}</ul>
-              </div>
-            )}
+            <div className={styles.heroRole}>
+              <span><TranslatedText es="Rol" en="Role" /></span>
+              <ul>{project.role.map((role) => <li key={role}>{role}</li>)}</ul>
+            </div>
           </div>
           {project.heroImage && (
             <div className={styles.heroImage}>
@@ -77,12 +75,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           )}
         </section>
 
-        {(!project.heroImage || project.timeline || project.tools.length > 0) && <section className={styles.overview}>
+        {(project.timeline || project.tools.length > 0) && <section className={styles.overview}>
           <aside className={styles.sidebar} aria-label="Project details">
-            {!project.heroImage && <div><span><TranslatedText es="Rol" en="Role" /></span><ul>{project.role.map((role) => <li key={role}>{role}</li>)}</ul></div>}
             {project.timeline && <div><span><TranslatedText es="Duración" en="Timeline" /></span><p>{project.timeline}</p></div>}
             {project.tools.length > 0 && (
               <section className={styles.skillGroups} aria-label="Project skills">
+                <h2 className={styles.skillSectionTitle}><TranslatedText es="Herramientas y tecnologías" en="Tools and technologies" /></h2>
                 {getProjectSkillGroups(project.tools).map((group) => (
                   <div className={styles.skillGroup} key={group.key}>
                     <h3 className={styles.skillGroupTitle}><TranslatedText es={group.titleEs} en={group.titleEn} /></h3>
